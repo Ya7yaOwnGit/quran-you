@@ -17,7 +17,7 @@
       android:layout_height="wrap_content"
       android:background="?attr/colorSurfaceVariant"
       android:padding="12dp"
-      android:textColor="?android:textColorPrimary"
+      android:textColor="?attr/colorOnSurface"
       android:textSize="17sp"
       android:visibility="gone" />
 
