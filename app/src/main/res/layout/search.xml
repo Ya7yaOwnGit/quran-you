@@ -12,6 +12,16 @@
       android:background="?attr/colorSurface"
       android:theme="@style/ToolbarStyle" />
 
+  <com.google.android.material.loadingindicator.LoadingIndicator
+      android:id="@+id/search_loading_indicator"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center_horizontal"
+      android:layout_marginTop="12dp"
+      android:layout_marginBottom="12dp"
+      android:contentDescription="@string/please_wait"
+      android:visibility="gone" />
+
   <TextView
       android:id="@+id/search_warning"
       android:layout_width="match_parent"
