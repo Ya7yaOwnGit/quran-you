@@ -5,12 +5,15 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 
@@ -123,8 +126,18 @@ fun QuranTheme(
   useDarkTheme: Boolean = isSystemInDarkTheme(),
   content: @Composable () -> Unit
 ) {
+  val context = LocalContext.current
   val accent = QuranAccent.current
-  val colors = remember(accent, useDarkTheme) { accentedColors(accent, useDarkTheme) }
+
+  // Android 12+ exposes the user's wallpaper-derived Monet palette. Keep the
+  // existing app palette as a deterministic fallback on Android 10 and 11.
+  val colors = remember(context, accent, useDarkTheme) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      if (useDarkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    } else {
+      accentedColors(accent, useDarkTheme)
+    }
+  }
 
   val quranColors = if (useDarkTheme) {
     darkQuranColors
