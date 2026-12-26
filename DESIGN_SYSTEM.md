@@ -10,6 +10,7 @@ This document tracks the UI modernization of the Quran for Android fork.
 - Reading: preserve the existing page-based Mushaf renderer, fonts, page assets, and reading behavior.
 - Visual restraint: avoid decorative outlines, unnecessary borders, gradient decoration, and excessive nested cards.
 - Motion: use Material motion principles with short, purposeful transitions, spring-based state changes where appropriate, and standard ripple feedback.
+- Expressive controls: morphing-shape buttons with state-aware geometry, animated circular loading indicators, and wavy linear loading/progress indicators. Support determinate and indeterminate states, reduced motion, and accessible progress semantics.
 - Accessibility: preserve readable contrast, touch targets, RTL behavior, font scaling, and TalkBack semantics.
 
 ## Implementation phases
@@ -28,10 +29,12 @@ This document tracks the UI modernization of the Quran for Android fork.
 - [x] Add directional hide/show behavior for the bottom bar during vertical gestures.
 - [x] Apply rounded, semantic ripple surfaces to the home list rows and section headers.
 - [ ] Finish toolbar/search polish, list filtering affordances, and empty-state consistency.
+- [ ] Add reusable morphing-geometry buttons with expressive pressed, selected, loading, and disabled states.
 
 ### 3. Quran reader shell
 - [x] Keep page rendering, Mushaf assets, page navigation, and text selection unchanged during the home redesign.
 - [ ] Modernize reader chrome, toolbars, menus, bottom sheets, and playback controls.
+- [ ] Add animated circular loading and wavy progress/loading indicators to appropriate loading and download states.
 - [ ] Verify Madani and other supported page styles independently.
 
 ### 4. Secondary experiences
@@ -49,9 +52,9 @@ This document tracks the UI modernization of the Quran for Android fork.
 
 ## Build pipeline
 
-- The Madani debug workflow can run on pushes to `redesign/**`, pull requests, or manual dispatch.
+- The Madani debug workflow runs on pushes to `redesign/**`, pull requests, or manual dispatch.
 - A successful `assembleMadaniDebug` step publishes `quran-you-madani-debug` as a downloadable Actions artifact.
-- CI still needs to be enabled for this fork and the current branch needs a successful run before the redesign is considered build-verified.
+- CI is enabled for this fork. The latest branch revision still needs a completed successful build before the redesign is considered build-verified.
 
 ## Current architecture notes
 
