@@ -36,7 +36,6 @@ import com.google.android.material.color.MaterialColors;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
-import com.quran.labs.androidquran.R;
 
 import java.util.Locale;
 
