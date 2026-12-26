@@ -13,9 +13,9 @@
   </style>
 
   <style name="ToolbarStyle" parent="ThemeOverlay.AppCompat.DayNight.ActionBar">
-    <item name="iconTint">@color/toolbar_icon_tint</item>
-    <item name="android:textColorPrimary">@color/toolbar_text</item>
-    <item name="android:textColorSecondary">@color/toolbar_secondary_text</item>
+    <item name="iconTint">?attr/colorOnSurface</item>
+    <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+    <item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>
   </style>
 
   <style name="ToolbarTitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Title" />
