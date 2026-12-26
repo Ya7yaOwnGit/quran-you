@@ -160,6 +160,12 @@ class QuranActivity : AppCompatActivity(),
         leftMargin = insets.left
         rightMargin = insets.right
       }
+      findViewById<View>(R.id.bottom_navigation_container).setPadding(
+        16.dp,
+        8.dp,
+        16.dp,
+        8.dp + insets.bottom
+      )
 
       // if we return WindowInsetsCompat.CONSUMED, the SnackBar won't
       // be properly positioned on Android 29 and below (will be under
@@ -218,12 +224,6 @@ class QuranActivity : AppCompatActivity(),
     val unselectedColor = ColorUtils.blendARGB(iconColor, barColor, 0.22f)
     val selectedPill = if (isDark) ColorUtils.blendARGB(barColor, Color.BLACK, 0.12f)
       else ColorUtils.blendARGB(barColor, primary, 0.16f)
-    val radius = 28f * resources.displayMetrics.density
-    navigation.background = GradientDrawable().apply {
-      shape = GradientDrawable.RECTANGLE
-      cornerRadius = radius
-      setColor(barColor)
-    }
     navigation.elevation = 8f * resources.displayMetrics.density
     navigation.setPalette(
       barColor,
@@ -459,6 +459,8 @@ class QuranActivity : AppCompatActivity(),
       }
     }
   }
+
+  private val Int.dp: Int get() = (this * resources.displayMetrics.density + 0.5f).toInt()
 
   private fun isRtl(): Boolean {
     return QuranUtils.isRtl()
