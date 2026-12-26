@@ -15,7 +15,7 @@ import android.widget.ImageView
 import android.widget.ListView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AlertDialog.Builder
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.fragment.app.DialogFragment
 import com.quran.data.model.bookmark.Tag
 import com.quran.labs.androidquran.QuranApplication
@@ -95,7 +95,7 @@ open class TagBookmarkDialog : DialogFragment() {
   }
 
   override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-    val builder = Builder(requireActivity(), R.style.QuranDialogTheme)
+    val builder = MaterialAlertDialogBuilder(requireActivity(), R.style.QuranDialogTheme)
     builder.setView(createTagsListView())
     builder.setPositiveButton(R.string.dialog_ok) { _: DialogInterface?, _: Int -> }
     builder.setNegativeButton(com.quran.mobile.common.ui.core.R.string.cancel) { _: DialogInterface?, _: Int -> dismiss() }
