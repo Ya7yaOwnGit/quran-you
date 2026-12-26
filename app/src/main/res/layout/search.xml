@@ -1,16 +1,19 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="?attr/colorSurface">
 
-  <androidx.appcompat.widget.Toolbar
+  <com.google.android.material.appbar.MaterialToolbar
+      style="@style/Widget.Material3.Toolbar"
       android:id="@+id/toolbar"
       android:layout_width="match_parent"
       android:layout_height="?attr/actionBarSize"
       android:background="?attr/colorSurface"
-      android:theme="@style/ToolbarStyle" />
+      android:theme="@style/ToolbarStyle" 
+      app:popupTheme="@style/ThemeOverlay.Material3" />
 
   <com.google.android.material.loadingindicator.LoadingIndicator
       android:id="@+id/search_loading_indicator"
