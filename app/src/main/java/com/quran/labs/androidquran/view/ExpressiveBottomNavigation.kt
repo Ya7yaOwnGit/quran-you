@@ -48,7 +48,7 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
   init {
     orientation = HORIZONTAL
     gravity = Gravity.CENTER
-    setPadding(dp(4))
+    setPadding(dp(4), dp(4), dp(4), dp(4))
     clipChildren = false
     clipToPadding = false
     isFocusable = false
