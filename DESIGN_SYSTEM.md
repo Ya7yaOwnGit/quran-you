@@ -49,7 +49,15 @@ This document tracks the UI modernization of the Quran for Android fork.
 - [ ] Finish translation and tafsir surfaces.
 - [ ] Finish settings, downloads, and account screens.
 
-### 5. Validation and release
+### 5. Switches and dialogs
+- [x] Replace boolean settings checkboxes with a custom `MaterialSwitchPreference` backed by the official `MaterialSwitch`; preserve two-state persistence and dependency behavior.
+- [x] Keep multi-select bookmark collection checkboxes as checkboxes because they represent independent selections, not on/off settings.
+- [x] Route legacy AppCompat alert-dialog flows through `MaterialAlertDialogBuilder` and the Material 3 alert-dialog theme overlay.
+- [x] Migrate the remaining Compose Material 2 confirmation dialog to Compose Material 3.
+- [x] Replace the legacy progress dialog with a Material 3 Expressive dialog using the official wavy linear progress indicator.
+- [x] Localize the Quran navigation destination as `قرآن` in Arabic and set the app identity to Quran You.
+
+### 6. Validation and release
 - [ ] Build debug variants with Firebase disabled where appropriate.
 - [ ] Run unit and instrumentation tests available in CI.
 - [ ] Test Android 10 fallback and Android 12+ Monet behavior.
@@ -59,7 +67,7 @@ This document tracks the UI modernization of the Quran for Android fork.
 ## Build pipeline
 
 - The Madani debug workflow runs on pushes to `redesign/**`, pull requests, or manual dispatch.
-- A successful `assembleMadaniDebug` step publishes `quran-you-madani-debug` as a downloadable Actions artifact.
+- A successful `assembleMadaniDebug` step publishes `quran-you-debug` as a downloadable Actions artifact.
 - CI is enabled for this fork. The latest branch revision still needs a completed successful build before the redesign is considered build-verified.
 
 ## Current architecture notes
