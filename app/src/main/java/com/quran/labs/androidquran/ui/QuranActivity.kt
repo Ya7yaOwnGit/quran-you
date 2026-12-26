@@ -571,7 +571,7 @@ class QuranActivity : AppCompatActivity(),
         // not using `is` here because i literally want a View, not a subclass of View.
         // checking top to be 0 is just a second just in case check.
         if (statusGuard::class == View::class && statusGuard.top == 0) {
-          statusGuard.setBackgroundColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface))
+          statusGuard.setBackgroundColor(MaterialColors.getColor(statusGuard, com.google.android.material.R.attr.colorSurface))
         }
       }
     }
