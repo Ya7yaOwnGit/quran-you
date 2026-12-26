@@ -71,7 +71,9 @@ jobs:
           retention-days: 3
 
       - name: Download Previous Debug APK
+        id: previous_apk
         if: github.event_name == 'pull_request'
+        continue-on-error: true
         uses: dawidd6/action-download-artifact@v28
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -79,7 +81,8 @@ jobs:
           name: latest-apk
 
       - name: Run Apk Diff
-        if: github.event_name == 'pull_request'
+        id: run_apk_diff
+        if: github.event_name == 'pull_request' && steps.previous_apk.outcome == 'success'
         run: |
           gh release download -p '*.jar' -R jakewharton/diffuse 0.1.0
           java -jar diffuse-0.1.0-binary.jar diff app-madani-debug.apk app/build/outputs/apk/madani/debug/app-madani-debug.apk > apk_differences.txt
@@ -89,7 +92,7 @@ jobs:
 
       - name: Upload Apk Diff Results
         uses: actions/upload-artifact@v7
-        if: success() && github.event_name == 'pull_request'
+        if: success() && steps.run_apk_diff.outcome == 'success'
         with:
           name: apk_differences
           path: apk_differences_summary.txt
@@ -99,7 +102,9 @@ jobs:
         run: ./gradlew :app:dependencies --configuration madaniReleaseRuntimeClasspath > current_dependencies.txt
 
       - name: Download Previous Dependencies List
+        id: previous_dependencies
         if: github.event_name == 'pull_request'
+        continue-on-error: true
         uses: dawidd6/action-download-artifact@v28
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -107,7 +112,8 @@ jobs:
           name: dependencies
 
       - name: Download and run dependency-diff-tldr
-        if: github.event_name == 'pull_request'
+        id: run_dependency_diff
+        if: github.event_name == 'pull_request' && steps.previous_dependencies.outcome == 'success'
         run: |
           gh release download -p '*.jar' -R careem/dependency-diff-tldr v0.0.2
           echo "Running Dependency Diff"
@@ -117,7 +123,7 @@ jobs:
 
       - name: Upload Dependency Diff Results
         uses: actions/upload-artifact@v7
-        if: success() && github.event_name == 'pull_request'
+        if: success() && steps.run_dependency_diff.outcome == 'success'
         with:
           name: dependency_differences
           path: difference.txt
