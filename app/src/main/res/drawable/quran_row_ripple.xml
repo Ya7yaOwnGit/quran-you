@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="@color/ripple_dark">
-  <item android:id="@android:id/background">
+    android:color="?attr/colorControlHighlight">
+  <item android:id="@android:id/mask">
+    <color android:color="@android:color/white" />
+  </item>
+  <item>
     <shape android:shape="rectangle">
-      <solid android:color="@color/secondary_dark_background" />
+      <solid android:color="?attr/colorSurface" />
     </shape>
   </item>
 </ripple>
