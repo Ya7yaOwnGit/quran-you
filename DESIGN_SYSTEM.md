@@ -19,7 +19,7 @@ This document tracks the UI modernization of the Quran for Android fork.
 - [x] Add Monet dynamic light and dark Compose color schemes on Android 12+.
 - [x] Retain the existing app palette as the Android 10/11 fallback.
 - [x] Move legacy activities to the official Material 3 Expressive DayNight theme family while retaining Android 12+ Monet overlays and semantic surface/content attributes.
-- [ ] Extend semantic theme attributes through the remaining legacy list, dialog, and reader-shell resources.
+- [x] Apply semantic surface/content roles to the home, reader, search, settings, bookmarks, translation, about, and help shells; retain a separate audit for remaining nested legacy widgets.
 - [ ] Add a theme preview/test matrix for light, dark, and dynamic colors.
 
 ### 2. Home and navigation
@@ -28,21 +28,26 @@ This document tracks the UI modernization of the Quran for Android fork.
 - [x] Keep search, settings, jump, and secondary actions in the top toolbar.
 - [x] Add directional hide/show behavior for the bottom bar during vertical gestures.
 - [x] Apply rounded, semantic ripple surfaces to the home list rows and section headers.
-- [ ] Finish toolbar/search polish, list filtering affordances, and empty-state consistency.
+- [x] Replace legacy app bars in the main home, reader, search, settings, bookmarks, translation, about, and help screens with MaterialToolbar using Material 3 typography and toolbar styling.
+- [ ] Finish search-component migration, list filtering affordances, and empty-state consistency.
 - [ ] Apply official M3 Expressive button styles to remaining legacy controls; use custom shape morphing only where the documented component does not provide the required state behavior.
 
 ### 3. Quran reader shell
 - [x] Keep page rendering, Mushaf assets, page navigation, and text selection unchanged during the home redesign.
-- [ ] Modernize reader chrome, toolbars, menus, bottom sheets, and playback controls.
+- [x] Move the reader shell to a Material 3 top app bar and semantic surface colors without changing the page renderer.
+- [ ] Finish reader menus, bottom sheets, and playback controls.
 - [x] Replace the startup migration spinner with the official M3 Expressive wavy linear progress indicator for its indeterminate, potentially long-running operation.
-- [x] Use the official M3 Expressive LoadingIndicator for short Quran search waits, with an accessible description and lifecycle visibility. Continue applying official linear/circular progress indicators to longer or measurable operations.
+- [x] Use the official M3 Expressive LoadingIndicator for short Quran search and page-preview waits, with accessible descriptions and loader-driven visibility.
+- [x] Use the official M3 Expressive wavy linear progress indicator for the startup migration wait.
 - [ ] Verify Madani and other supported page styles independently.
 
 ### 4. Secondary experiences
-- [ ] Bookmarks and reading history.
-- [ ] Audio and reciter selection.
-- [ ] Translation and tafsir surfaces.
-- [ ] Settings, downloads, and account screens.
+- [x] Apply semantic surfaces, row styling, and empty-state foundations to bookmarks and translation manager lists.
+- [x] Apply Material 3 theming to audio panel controls, playback speed, jump dialog, and page-style selection surfaces.
+- [ ] Finish bookmarks and reading-history interaction states.
+- [ ] Finish audio and reciter selection.
+- [ ] Finish translation and tafsir surfaces.
+- [ ] Finish settings, downloads, and account screens.
 
 ### 5. Validation and release
 - [ ] Build debug variants with Firebase disabled where appropriate.
