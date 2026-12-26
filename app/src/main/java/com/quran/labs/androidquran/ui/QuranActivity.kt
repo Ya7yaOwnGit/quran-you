@@ -106,7 +106,6 @@ class QuranActivity : AppCompatActivity(),
   private var bottomNavigationContainer: View? = null
   private val navigationHandler = Handler(Looper.getMainLooper())
   private var gestureDownX = 0f
-  private var gestureDownY = 0f
   private var lastGestureY = 0f
   private var isBottomNavigationVisible = true
   private val showNavigationRunnable = Runnable { setBottomNavigationVisible(true) }
@@ -289,7 +288,6 @@ class QuranActivity : AppCompatActivity(),
     when (event.actionMasked) {
       android.view.MotionEvent.ACTION_DOWN -> {
         gestureDownX = event.x
-        gestureDownY = event.y
         lastGestureY = event.y
       }
       android.view.MotionEvent.ACTION_MOVE -> {
