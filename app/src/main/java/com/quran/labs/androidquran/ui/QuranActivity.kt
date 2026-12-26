@@ -217,20 +217,22 @@ class QuranActivity : AppCompatActivity(),
       android.content.res.Configuration.UI_MODE_NIGHT_YES
     val barColor = MaterialColors.getColor(
       container,
-      if (isDark) com.google.android.material.R.attr.colorPrimaryContainer
+      if (isDark) com.google.android.material.R.attr.colorPrimary
       else com.google.android.material.R.attr.colorSurfaceContainer
     )
     val selectedPill = MaterialColors.getColor(
       container,
-      com.google.android.material.R.attr.colorSecondaryContainer
+      if (isDark) com.google.android.material.R.attr.colorPrimaryContainer
+      else com.google.android.material.R.attr.colorSecondaryContainer
     )
     val selectedForeground = MaterialColors.getColor(
       container,
-      com.google.android.material.R.attr.colorOnSecondaryContainer
+      if (isDark) com.google.android.material.R.attr.colorOnPrimaryContainer
+      else com.google.android.material.R.attr.colorOnSecondaryContainer
     )
     val inactiveForeground = MaterialColors.getColor(
       container,
-      if (isDark) com.google.android.material.R.attr.colorOnPrimaryContainer
+      if (isDark) com.google.android.material.R.attr.colorOnPrimary
       else com.google.android.material.R.attr.colorOnSurfaceVariant
     )
     navigation.elevation = 3f * resources.displayMetrics.density
