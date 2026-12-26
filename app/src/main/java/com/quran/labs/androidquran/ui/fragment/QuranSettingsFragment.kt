@@ -10,7 +10,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
-import androidx.preference.SwitchPreferenceCompat
+import com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
@@ -53,7 +53,7 @@ class QuranSettingsFragment : PreferenceFragmentCompat() {
 
     // handle Arabic names preference
     val arabicPref: Preference? = findPreference(ARABIC_KEY)
-    if (arabicPref is SwitchPreferenceCompat) {
+    if (arabicPref is MaterialSwitchPreference) {
       arabicPref.isChecked = isCurrentlyArabic()
     }
 
