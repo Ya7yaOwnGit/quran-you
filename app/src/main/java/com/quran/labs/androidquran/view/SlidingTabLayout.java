@@ -31,8 +31,8 @@ import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import com.google.android.material.color.MaterialColors;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
@@ -76,7 +76,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
 
   private static final int TITLE_OFFSET_DIPS = 24;
   private static final int TAB_VIEW_PADDING_DIPS = 16;
-  private static final int TAB_VIEW_TEXT_SIZE_SP = 12;
+  private static final int TAB_VIEW_TEXT_SIZE_SP = 14;
 
   private final int mTitleOffset;
   private final int mTabPadding;
@@ -112,11 +112,11 @@ public class SlidingTabLayout extends HorizontalScrollView {
     mTitleOffset = (int) (TITLE_OFFSET_DIPS * density);
     mTabPadding = (int) (TAB_VIEW_PADDING_DIPS * density);
 
-    mSelectedTabColor = ContextCompat.getColor(context, R.color.accent_color);
-    mUnselectedTabColor = ContextCompat.getColor(context, R.color.tab_unselected_color);
+    mSelectedTabColor = MaterialColors.getColor(this, com.google.android.material.R.attr.colorPrimary);
+    mUnselectedTabColor = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant);
 
     mTabStrip = new SlidingTabStrip(context);
-    mTabStrip.setSelectedIndicatorColors(ContextCompat.getColor(context, R.color.indicator_color));
+    mTabStrip.setSelectedIndicatorColors(mSelectedTabColor);
     addView(mTabStrip, LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
   }
 
@@ -184,7 +184,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
     TextView textView = new TextView(context);
     textView.setGravity(Gravity.CENTER);
     textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, TAB_VIEW_TEXT_SIZE_SP);
-    textView.setTypeface(Typeface.DEFAULT_BOLD);
+    textView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
     textView.setSingleLine();
     textView.setTextColor(mUnselectedTabColor);
 
@@ -194,7 +194,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
     getContext().getTheme().resolveAttribute(android.R.attr.selectableItemBackground,
         outValue, true);
     textView.setBackgroundResource(outValue.resourceId);
-    textView.setAllCaps(true);
+    textView.setAllCaps(false);
 
     int padding = mTabPadding;
     textView.setPadding(padding, padding, padding, padding);
@@ -211,7 +211,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
         TypedValue.COMPLEX_UNIT_SP, TAB_VIEW_TEXT_SIZE_SP, metrics);
     final TextPaint paint = new TextPaint();
     paint.setTextSize(fontSize);
-    paint.setTypeface(Typeface.DEFAULT_BOLD);
+    paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
 
     final int tabs = adapter.getCount();
     final int[] titleWidths = new int[tabs];
