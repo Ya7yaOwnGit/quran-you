@@ -4,13 +4,13 @@ This document tracks the UI modernization of the Quran for Android fork.
 
 ## Design decisions
 
-- Visual language: Material 3 Expressive, implemented with native Android UI.
+- Visual language: Material 3 Expressive, using the official `Theme.Material3Expressive.*` theme family and native Android UI components.
 - Color: Android Monet dynamic color on Android 12+.
 - Compatibility: deterministic in-app fallback palette on Android 10 and 11.
 - Reading: preserve the existing page-based Mushaf renderer, fonts, page assets, and reading behavior.
 - Visual restraint: avoid decorative outlines, unnecessary borders, gradient decoration, and excessive nested cards.
-- Motion: use Material motion principles with short, purposeful transitions, spring-based state changes where appropriate, and standard ripple feedback.
-- Expressive controls: morphing-shape buttons with state-aware geometry, animated circular loading indicators, and wavy linear loading/progress indicators. Support determinate and indeterminate states, reduced motion, and accessible progress semantics.
+- Motion: use documented Material motion and component behavior, with short purposeful transitions and standard ripple feedback. Prefer official expressive components over custom imitations.
+- Expressive controls: use official M3 Expressive button styles and the library `LoadingIndicator` for short indeterminate waits. Use official linear/circular progress indicators, including wavy variants, for measurable or longer operations. Support determinate/indeterminate states and accessible progress semantics.
 - Accessibility: preserve readable contrast, touch targets, RTL behavior, font scaling, and TalkBack semantics.
 
 ## Implementation phases
@@ -18,7 +18,7 @@ This document tracks the UI modernization of the Quran for Android fork.
 ### 1. Theme foundation
 - [x] Add Monet dynamic light and dark Compose color schemes on Android 12+.
 - [x] Retain the existing app palette as the Android 10/11 fallback.
-- [x] Connect legacy AppCompat activities to Android 12+ Monet overlays and semantic surface/content theme attributes.
+- [x] Move legacy activities to the official Material 3 Expressive DayNight theme family while retaining Android 12+ Monet overlays and semantic surface/content attributes.
 - [ ] Extend semantic theme attributes through the remaining legacy list, dialog, and reader-shell resources.
 - [ ] Add a theme preview/test matrix for light, dark, and dynamic colors.
 
@@ -29,12 +29,12 @@ This document tracks the UI modernization of the Quran for Android fork.
 - [x] Add directional hide/show behavior for the bottom bar during vertical gestures.
 - [x] Apply rounded, semantic ripple surfaces to the home list rows and section headers.
 - [ ] Finish toolbar/search polish, list filtering affordances, and empty-state consistency.
-- [ ] Add reusable morphing-geometry buttons with expressive pressed, selected, loading, and disabled states.
+- [ ] Apply official M3 Expressive button styles to remaining legacy controls; use custom shape morphing only where the documented component does not provide the required state behavior.
 
 ### 3. Quran reader shell
 - [x] Keep page rendering, Mushaf assets, page navigation, and text selection unchanged during the home redesign.
 - [ ] Modernize reader chrome, toolbars, menus, bottom sheets, and playback controls.
-- [ ] Add animated circular loading and wavy progress/loading indicators to appropriate loading and download states.
+- [ ] Use the official M3 Expressive LoadingIndicator for short waits and official linear/circular (including wavy) progress indicators for longer or measurable download states.
 - [ ] Verify Madani and other supported page styles independently.
 
 ### 4. Secondary experiences
