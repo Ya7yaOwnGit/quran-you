@@ -2,18 +2,20 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="?attr/colorSurface">
   <androidx.appcompat.widget.Toolbar
       android:id="@+id/toolbar"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:background="?attr/colorPrimary"/>
+      android:background="?attr/colorSurface"
+      android:theme="@style/ToolbarStyle"/>
 
   <TextView
       android:id="@+id/search_warning"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:background="@color/header_background"
+      android:background="?attr/colorSurfaceVariant"
       android:padding="12dp"
       android:textColor="?android:textColorPrimary"
       android:textSize="17sp"
@@ -41,5 +43,6 @@
       android:layout_width="match_parent"
       android:layout_height="0dp"
       android:layout_weight="1"
-      android:clipToPadding="false"/>
+      android:clipToPadding="false"
+      android:paddingBottom="8dp"/>
 </LinearLayout>
