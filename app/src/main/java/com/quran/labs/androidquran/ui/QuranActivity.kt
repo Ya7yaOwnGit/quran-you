@@ -3,11 +3,16 @@ package com.quran.labs.androidquran.ui
 import android.app.SearchManager
 import android.content.ComponentName
 import android.content.Context
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -22,6 +27,7 @@ import androidx.appcompat.view.ActionMode
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -59,7 +65,8 @@ import com.quran.labs.androidquran.ui.helpers.QuranRow
 import com.quran.labs.androidquran.util.AudioUtils
 import com.quran.labs.androidquran.util.QuranSettings
 import com.quran.labs.androidquran.util.QuranUtils
-import com.quran.labs.androidquran.view.SlidingTabLayout
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.color.MaterialColors
 import com.quran.mobile.di.ExtraScreenProvider
 import com.quran.mobile.feature.notes.NotesFragment
 import dev.zacsweers.metro.Inject
@@ -97,6 +104,13 @@ class QuranActivity : AppCompatActivity(),
   private var isRtl = false
   private var isPaused = false
   private var searchItem: MenuItem? = null
+  private var bottomNavigation: BottomNavigationView? = null
+  private var bottomNavigationContainer: View? = null
+  private val navigationHandler = Handler(Looper.getMainLooper())
+  private var gestureDownX = 0f
+  private var gestureDownY = 0f
+  private var lastGestureY = 0f
+  private val showNavigationRunnable = Runnable { setBottomNavigationVisible(true) }
   private var supportActionMode: ActionMode? = null
   private val compositeDisposable = CompositeDisposable()
 
@@ -164,8 +178,9 @@ class QuranActivity : AppCompatActivity(),
     pager.offscreenPageLimit = 3
     val pagerAdapter = PagerAdapter(supportFragmentManager)
     pager.adapter = pagerAdapter
-    val indicator = findViewById<SlidingTabLayout>(R.id.indicator)
-    indicator.setViewPager(pager)
+    bottomNavigation = findViewById(R.id.bottom_navigation)
+    bottomNavigationContainer = findViewById(R.id.bottom_navigation_container)
+    configureBottomNavigation(pager)
     val tab = savedInstanceState?.getInt(SI_SELECTED_TAB, SURA_LIST) ?: SURA_LIST
     jumpToPageOnResume = mirrorIfRtl(tab)
 
@@ -189,6 +204,102 @@ class QuranActivity : AppCompatActivity(),
     checkBookmarkMigration()
     updateTranslationsListAsNeeded()
     quranIndexEventLogger.logAnalytics()
+  }
+
+  private fun configureBottomNavigation(pager: ViewPager) {
+    val navigation = bottomNavigation ?: return
+    val container = bottomNavigationContainer ?: return
+    val surface = MaterialColors.getColor(container, com.google.android.material.R.attr.colorSurface)
+    val primary = MaterialColors.getColor(container, com.google.android.material.R.attr.colorPrimary)
+    val isDark = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+      android.content.res.Configuration.UI_MODE_NIGHT_YES
+    val barColor = if (isDark) ColorUtils.blendARGB(primary, Color.WHITE, 0.34f)
+      else ColorUtils.blendARGB(surface, primary, 0.10f)
+    val iconColor = if (isDark) ColorUtils.blendARGB(barColor, Color.BLACK, 0.76f)
+      else MaterialColors.getColor(container, com.google.android.material.R.attr.colorOnSurface)
+    val unselectedColor = ColorUtils.blendARGB(iconColor, barColor, 0.22f)
+    val selectedPill = if (isDark) ColorUtils.blendARGB(barColor, Color.BLACK, 0.12f)
+      else ColorUtils.blendARGB(barColor, primary, 0.16f)
+    val radius = 28f * resources.displayMetrics.density
+    navigation.background = GradientDrawable().apply {
+      shape = GradientDrawable.RECTANGLE
+      cornerRadius = radius
+      setColor(barColor)
+    }
+    navigation.elevation = 8f * resources.displayMetrics.density
+    navigation.itemIconTintList = ColorStateList(
+      arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+      intArrayOf(iconColor, unselectedColor)
+    )
+    navigation.itemTextColor = navigation.itemIconTintList
+    navigation.setItemActiveIndicatorColor(ColorStateList.valueOf(selectedPill))
+    navigation.labelVisibilityMode = BottomNavigationView.LABEL_VISIBILITY_SELECTED
+    navigation.setOnItemSelectedListener { item ->
+      val target = when (item.itemId) {
+        R.id.nav_quran -> SURA_LIST
+        R.id.nav_juz -> JUZ2_LIST
+        R.id.nav_bookmarks -> BOOKMARKS_LIST
+        R.id.nav_notes -> NOTES_LIST
+        else -> return@setOnItemSelectedListener false
+      }
+      setBottomNavigationVisible(true)
+      pager.currentItem = mirrorIfRtl(target)
+      true
+    }
+    pager.addOnPageChangeListener(object : ViewPager.SimpleOnPageChangeListener() {
+      override fun onPageSelected(position: Int) {
+        val itemId = when (mirrorIfRtl(position)) {
+          SURA_LIST -> R.id.nav_quran
+          JUZ2_LIST -> R.id.nav_juz
+          BOOKMARKS_LIST -> R.id.nav_bookmarks
+          else -> R.id.nav_notes
+        }
+        if (navigation.selectedItemId != itemId) navigation.selectedItemId = itemId
+      }
+    })
+    val initialItem = when (mirrorIfRtl(jumpToPageOnResume ?: SURA_LIST)) {
+      SURA_LIST -> R.id.nav_quran
+      JUZ2_LIST -> R.id.nav_juz
+      BOOKMARKS_LIST -> R.id.nav_bookmarks
+      else -> R.id.nav_notes
+    }
+    navigation.selectedItemId = initialItem
+  }
+
+  private fun setBottomNavigationVisible(visible: Boolean) {
+    val container = bottomNavigationContainer ?: return
+    navigationHandler.removeCallbacks(showNavigationRunnable)
+    container.animate().cancel()
+    container.animate()
+      .translationY(if (visible) 0f else container.height.toFloat() + 24f * resources.displayMetrics.density)
+      .alpha(if (visible) 1f else 0f)
+      .setDuration(220L)
+      .start()
+  }
+
+  override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
+    when (event.actionMasked) {
+      android.view.MotionEvent.ACTION_DOWN -> {
+        gestureDownX = event.x
+        gestureDownY = event.y
+        lastGestureY = event.y
+      }
+      android.view.MotionEvent.ACTION_MOVE -> {
+        val dx = event.x - gestureDownX
+        val dy = event.y - gestureDownY
+        if (kotlin.math.abs(dy) > 8f * resources.displayMetrics.density && kotlin.math.abs(dy) > kotlin.math.abs(dx)) {
+          if (event.y < lastGestureY) setBottomNavigationVisible(false) else setBottomNavigationVisible(true)
+          navigationHandler.removeCallbacks(showNavigationRunnable)
+          navigationHandler.postDelayed(showNavigationRunnable, 850L)
+        }
+        lastGestureY = event.y
+      }
+      android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+        navigationHandler.removeCallbacks(showNavigationRunnable)
+        navigationHandler.postDelayed(showNavigationRunnable, 850L)
+      }
+    }
+    return super.dispatchTouchEvent(event)
   }
 
   // also covers a restore after process death, which skips QuranDataActivity
@@ -294,6 +405,7 @@ class QuranActivity : AppCompatActivity(),
     backStackListener?.let {
       supportFragmentManager.removeOnBackStackChangedListener(it)
     }
+    navigationHandler.removeCallbacks(showNavigationRunnable)
     super.onDestroy()
   }
 
@@ -577,6 +689,7 @@ class QuranActivity : AppCompatActivity(),
     private const val SURA_LIST = 0
     private const val JUZ2_LIST = 1
     private const val BOOKMARKS_LIST = 2
+    private const val NOTES_LIST = 3
     private var updatedTranslations = false
   }
 }
