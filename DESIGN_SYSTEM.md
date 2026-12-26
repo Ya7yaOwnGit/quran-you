@@ -17,7 +17,8 @@ This document tracks the UI modernization of the Quran for Android fork.
 ### 1. Theme foundation
 - [x] Add Monet dynamic light and dark Compose color schemes on Android 12+.
 - [x] Retain the existing app palette as the Android 10/11 fallback.
-- [ ] Audit XML/AppCompat theme resources and add matching dynamic-color resources for Android 12+.
+- [x] Connect legacy AppCompat activities to Android 12+ Monet overlays and semantic surface/content theme attributes.
+- [ ] Extend semantic theme attributes through the remaining legacy list, dialog, and reader-shell resources.
 - [ ] Add a theme preview/test matrix for light, dark, and dynamic colors.
 
 ### 2. Home and navigation
