@@ -111,7 +111,7 @@ public class SlidingTabLayout extends HorizontalScrollView {
     mTitleOffset = (int) (TITLE_OFFSET_DIPS * density);
     mTabPadding = (int) (TAB_VIEW_PADDING_DIPS * density);
 
-    mSelectedTabColor = MaterialColors.getColor(this, com.google.android.material.R.attr.colorPrimary);
+    mSelectedTabColor = MaterialColors.getColor(this, androidx.appcompat.R.attr.colorPrimary);
     mUnselectedTabColor = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant);
 
     mTabStrip = new SlidingTabStrip(context);
