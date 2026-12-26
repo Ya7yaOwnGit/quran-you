@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.view.ContextThemeWrapper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ApplicationProvider
@@ -39,7 +40,7 @@ import kotlin.time.Instant
 class BookmarkUIConverterTest {
   @Test
   fun `reused bookmark and highlight rows use the Uthmani typeface only for verse titles`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = ContextThemeWrapper(ApplicationProvider.getApplicationContext<Context>(), R.style.QuranToolBarDayNight)
     val quranInfo = QuranInfo(MadaniDataSource())
     val factory = QuranRowFactory(quranInfo, QuranDisplayData(quranInfo))
     val timestamp = Instant.parse("2023-11-14T22:13:20Z")
@@ -79,7 +80,7 @@ class BookmarkUIConverterTest {
 
   @Test
   fun `list pages show relative dates and widget bookmarks omit them`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = ContextThemeWrapper(ApplicationProvider.getApplicationContext<Context>(), R.style.QuranToolBarDayNight)
     val quranInfo = QuranInfo(MadaniDataSource())
     val factory = QuranRowFactory(quranInfo, QuranDisplayData(quranInfo))
     val addedAt = Instant.fromEpochMilliseconds(System.currentTimeMillis()) - 5.minutes
@@ -95,7 +96,7 @@ class BookmarkUIConverterTest {
 
   @Test
   fun `bookmark rows show labels only when the list supplies them`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = ContextThemeWrapper(ApplicationProvider.getApplicationContext<Context>(), R.style.QuranToolBarDayNight)
     val info = QuranInfo(MadaniDataSource())
     val factory = QuranRowFactory(info, QuranDisplayData(info))
     val bookmark = Bookmark("1", 2, 255, 42, tags = listOf("favorites", "review"))
@@ -118,7 +119,7 @@ class BookmarkUIConverterTest {
 
   @Test
   fun `only collections users can change offer rename and delete`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = ContextThemeWrapper(ApplicationProvider.getApplicationContext<Context>(), R.style.QuranToolBarDayNight)
     val quranInfo = QuranInfo(MadaniDataSource())
     val converter = BookmarkUIConverter(
       QuranRowFactory(quranInfo, QuranDisplayData(quranInfo)),
@@ -138,7 +139,7 @@ class BookmarkUIConverterTest {
 
   @Test
   fun `empty collection rows stay bright when reusing an empty color row`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = ContextThemeWrapper(ApplicationProvider.getApplicationContext<Context>(), R.style.QuranToolBarDayNight)
     val info = QuranInfo(MadaniDataSource())
     val converter = BookmarkUIConverter(QuranRowFactory(info, QuranDisplayData(info)), info)
     val rows = converter.convertToUIResult(context, listOf(
@@ -171,7 +172,7 @@ class BookmarkUIConverterTest {
   @Test
   @Config(qualifiers = "ar")
   fun `collection names are localized for display but kept unchanged for rename`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = ContextThemeWrapper(ApplicationProvider.getApplicationContext<Context>(), R.style.QuranToolBarDayNight)
     val quranInfo = QuranInfo(MadaniDataSource())
     val converter = BookmarkUIConverter(
       QuranRowFactory(quranInfo, QuranDisplayData(quranInfo)),
@@ -191,7 +192,7 @@ class BookmarkUIConverterTest {
 
   @Test
   fun `a renamed pin is announced by its own name, not its slot colour`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = ContextThemeWrapper(ApplicationProvider.getApplicationContext<Context>(), R.style.QuranToolBarDayNight)
     val quranInfo = QuranInfo(MadaniDataSource())
     val factory = QuranRowFactory(quranInfo, QuranDisplayData(quranInfo))
     val timestamp = Instant.fromEpochMilliseconds(System.currentTimeMillis())
@@ -212,7 +213,7 @@ class BookmarkUIConverterTest {
 
   @Test
   fun `reading bookmark rows carry their pin's colour, juz' and when it was placed`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = ContextThemeWrapper(ApplicationProvider.getApplicationContext<Context>(), R.style.QuranToolBarDayNight)
     val quranInfo = QuranInfo(MadaniDataSource())
     val converter = BookmarkUIConverter(
       QuranRowFactory(quranInfo, QuranDisplayData(quranInfo)),
@@ -260,7 +261,7 @@ class BookmarkUIConverterTest {
 
   @Test
   fun `page bookmarks and recent pages name all suras while ayah bookmarks stay specific`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = ContextThemeWrapper(ApplicationProvider.getApplicationContext<Context>(), R.style.QuranToolBarDayNight)
     val quranInfo = QuranInfo(MadaniDataSource())
     val factory = QuranRowFactory(quranInfo, QuranDisplayData(quranInfo))
     val timestamp = Instant.parse("2023-11-14T22:13:20Z")
@@ -280,7 +281,7 @@ class BookmarkUIConverterTest {
 
   @Test
   fun `highlighted ayah rows read by their text when there is one`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = ContextThemeWrapper(ApplicationProvider.getApplicationContext<Context>(), R.style.QuranToolBarDayNight)
     val quranInfo = QuranInfo(MadaniDataSource())
     val factory = QuranRowFactory(quranInfo, QuranDisplayData(quranInfo))
     val highlight =
@@ -301,7 +302,7 @@ class BookmarkUIConverterTest {
   @Test
   @Config(qualifiers = "ar")
   fun `reading bookmarks header and pin names are translated to arabic`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
+    val context = ContextThemeWrapper(ApplicationProvider.getApplicationContext<Context>(), R.style.QuranToolBarDayNight)
     val quranInfo = QuranInfo(MadaniDataSource())
     val factory = QuranRowFactory(quranInfo, QuranDisplayData(quranInfo))
 
