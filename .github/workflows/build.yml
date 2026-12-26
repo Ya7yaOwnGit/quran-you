@@ -71,6 +71,7 @@ jobs:
           retention-days: 3
 
       - name: Download Previous Debug APK
+        if: github.event_name == 'pull_request'
         uses: dawidd6/action-download-artifact@v28
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -78,6 +79,7 @@ jobs:
           name: latest-apk
 
       - name: Run Apk Diff
+        if: github.event_name == 'pull_request'
         run: |
           gh release download -p '*.jar' -R jakewharton/diffuse 0.1.0
           java -jar diffuse-0.1.0-binary.jar diff app-madani-debug.apk app/build/outputs/apk/madani/debug/app-madani-debug.apk > apk_differences.txt
@@ -87,7 +89,7 @@ jobs:
 
       - name: Upload Apk Diff Results
         uses: actions/upload-artifact@v7
-        if: success()
+        if: success() && github.event_name == 'pull_request'
         with:
           name: apk_differences
           path: apk_differences_summary.txt
@@ -97,6 +99,7 @@ jobs:
         run: ./gradlew :app:dependencies --configuration madaniReleaseRuntimeClasspath > current_dependencies.txt
 
       - name: Download Previous Dependencies List
+        if: github.event_name == 'pull_request'
         uses: dawidd6/action-download-artifact@v28
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -104,6 +107,7 @@ jobs:
           name: dependencies
 
       - name: Download and run dependency-diff-tldr
+        if: github.event_name == 'pull_request'
         run: |
           gh release download -p '*.jar' -R careem/dependency-diff-tldr v0.0.2
           echo "Running Dependency Diff"
@@ -113,17 +117,19 @@ jobs:
 
       - name: Upload Dependency Diff Results
         uses: actions/upload-artifact@v7
-        if: success()
+        if: success() && github.event_name == 'pull_request'
         with:
           name: dependency_differences
           path: difference.txt
           retention-days: 1
 
       - name: Write the PR Number
+        if: github.event_name == 'pull_request'
         run: |
           echo ${{ github.event.number }} > pr.txt
 
       - name: Upload PR Number
+        if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v7
         with:
           name: pr
