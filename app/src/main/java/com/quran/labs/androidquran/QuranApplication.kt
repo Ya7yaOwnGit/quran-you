@@ -2,9 +2,9 @@ package com.quran.labs.androidquran
 
 import android.app.Application
 import androidx.core.os.UserManagerCompat
-import com.google.android.material.color.DynamicColors
 import androidx.work.Configuration
 import androidx.work.WorkManager
+import com.google.android.material.color.DynamicColors
 import com.quran.data.di.AppCoroutineScope
 import com.quran.labs.androidquran.common.audio.util.AudioDecoderCapabilities
 import com.quran.labs.androidquran.core.worker.QuranWorkerFactory
