@@ -9,15 +9,14 @@
       android:title="@string/prefs_category_display_settings"
       app:iconSpaceReserved="false">
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="false"
         android:disableDependentsState="false"
         android:key="@string/use_arabic_names"
         android:persistent="false"
         android:summary="@string/prefs_use_arabic_summary_on"
         android:title="@string/prefs_use_arabic_title"
-        app:iconSpaceReserved="false"
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false"/>
 
     <androidx.preference.ListPreference
         android:defaultValue="default"
@@ -35,7 +34,7 @@
         app:allowDividerAbove="false"
         app:iconSpaceReserved="false" />
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="false"
         android:disableDependentsState="false"
         android:key="@string/prefs_lock_orientation"
@@ -43,26 +42,23 @@
         android:summaryOff="@string/prefs_lock_orientation_summary_off"
         android:summaryOn="@string/prefs_lock_orientation_summary_on"
         android:title="@string/prefs_lock_orientation_title"
-        app:iconSpaceReserved="false"
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false"/>
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:dependency="@string/prefs_lock_orientation"
         android:key="@string/prefs_landscape_orientation"
         android:persistent="true"
         android:summaryOff="@string/prefs_landscape_orientation_summary_off"
         android:summaryOn="@string/prefs_landscape_orientation_summary_on"
         android:title="@string/prefs_landscape_orientation_title"
-        app:iconSpaceReserved="false"
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false"/>
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:key="@string/prefs_sura_translated_name"
         android:persistent="true"
         android:summary="@string/prefs_sura_translated_name_summary"
         android:title="@string/prefs_sura_translated_name_title"
-        app:iconSpaceReserved="false"
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false"/>
   </PreferenceCategory>
 
   <PreferenceCategory
@@ -76,41 +72,37 @@
         android:title="@string/prefs_page_type_title"
         app:iconSpaceReserved="false"/>
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="true"
         android:key="@string/prefs_overlay_page_info"
         android:persistent="true"
         android:summary="@string/prefs_overlay_page_info_summary"
         android:title="@string/prefs_overlay_page_info_title"
-        app:iconSpaceReserved="false"
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false"/>
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="true"
         android:key="@string/prefs_display_marker_popup"
         android:persistent="true"
         android:summary="@string/prefs_display_marker_summary"
         android:title="@string/prefs_display_marker_title"
-        app:iconSpaceReserved="false"
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false"/>
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="true"
         android:key="@string/prefs_highlight_bookmarks"
         android:persistent="true"
         android:summary="@string/prefs_highlight_bookmarks_summary"
         android:title="@string/prefs_highlight_bookmarks_title"
-        app:iconSpaceReserved="false"
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false"/>
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="false"
         android:key="@string/prefs_volume_key_navigation"
         android:persistent="true"
         android:summary="@string/prefs_volume_key_navigation_summary"
         android:title="@string/prefs_volume_key_navigation_title"
-        app:iconSpaceReserved="false"
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false"/>
   </PreferenceCategory>
 
   <PreferenceCategory
@@ -118,7 +110,7 @@
       android:title="@string/prefs_category_dual_screen"
       app:iconSpaceReserved="false">
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="@bool/use_tablet_interface_by_default"
         android:disableDependentsState="false"
         android:key="@string/prefs_dual_page_enabled"
@@ -126,18 +118,16 @@
         android:summaryOff="@string/prefs_dual_page_mode_disabled"
         android:summaryOn="@string/prefs_dual_page_mode_enabled"
         android:title="@string/prefs_dual_page_mode_title"
-        app:iconSpaceReserved="false" 
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false" />
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="false"
         android:dependency="@string/prefs_dual_page_enabled"
         android:key="@string/prefs_split_page_and_translation"
         android:persistent="true"
         android:summary="@string/prefs_split_page_and_translation_summary"
         android:title="@string/prefs_split_page_and_translation_title"
-        app:iconSpaceReserved="false" 
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false" />
 
   </PreferenceCategory>
 
@@ -151,23 +141,21 @@
         android:title="@string/prefs_translations"
         app:iconSpaceReserved="false"/>
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="true"
         android:key="@string/prefs_ayah_before_translation"
         android:persistent="true"
         android:summary="@string/prefs_ayah_before_translation_summary"
         android:title="@string/prefs_ayah_before_translation_title"
-        app:iconSpaceReserved="false"
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false"/>
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="false"
         android:key="@string/prefs_use_dyslexic_font"
         android:persistent="true"
         android:summary="@string/prefs_use_dyslexic_font_summary"
         android:title="@string/prefs_use_dyslexic_font_title"
-        app:iconSpaceReserved="false"
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false"/>
 
     <com.quran.labs.androidquran.ui.preference.SeekBarAyahTextSizePreference
         android:defaultValue="15"
@@ -189,14 +177,13 @@
       android:title="@string/prefs_category_download"
       app:iconSpaceReserved="false">
 
-    <androidx.preference.SwitchPreferenceCompat
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="false"
         android:key="@string/prefs_prefer_streaming"
         android:persistent="true"
         android:summary="@string/prefs_streaming_summary"
         android:title="@string/prefs_streaming_title"
-        app:iconSpaceReserved="false"
-        app:widgetLayout="@layout/preference_widget_material_switch"/>
+        app:iconSpaceReserved="false"/>
 
     <ListPreference
         android:defaultValue="1"
