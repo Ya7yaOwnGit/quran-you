@@ -44,7 +44,7 @@
   </style>
 
   <style name="QuranToolBarActionButton" parent="Widget.AppCompat.ActionButton">
-    <item name="android:tint">@color/icon_tint</item>
+    <item name="android:tint">?attr/colorOnSurface</item>
   </style>
 
   <style name="QuranToolBar.Overlay">
