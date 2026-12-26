@@ -1,6 +1,5 @@
 package com.quran.labs.androidquran.view
 
-import android.animation.TimeInterpolator
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -15,7 +14,6 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.core.view.setPadding
 import com.quran.labs.androidquran.R
 
 /**
@@ -115,7 +113,7 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
     iconColor = foreground
     inactiveIconColor = inactive
     rippleColor = ripple
-    background = rounded(barColor, dp(30).toFloat())
+    setBackground(rounded(barColor, dp(30).toFloat()))
     items.forEach { item ->
       item.icon.imageTintList = ColorStateList.valueOf(if (item.tab.id == selectedId) iconColor else inactiveIconColor)
       item.label.setTextColor(iconColor)
@@ -128,7 +126,7 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
     if (animate && selectedId != id) {
       TransitionManager.beginDelayedTransition(this, AutoTransition().apply {
         duration = 240L
-        interpolator = android.view.animation.FastOutSlowInInterpolator()
+        interpolator = android.view.animation.AccelerateDecelerateInterpolator()
       })
     }
     selectedId = id
