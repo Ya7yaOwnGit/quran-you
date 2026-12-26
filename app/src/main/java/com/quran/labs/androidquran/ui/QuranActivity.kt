@@ -3,9 +3,7 @@ package com.quran.labs.androidquran.ui
 import android.app.SearchManager
 import android.content.ComponentName
 import android.content.Context
-import android.content.res.ColorStateList
 import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -65,8 +63,8 @@ import com.quran.labs.androidquran.ui.helpers.QuranRow
 import com.quran.labs.androidquran.util.AudioUtils
 import com.quran.labs.androidquran.util.QuranSettings
 import com.quran.labs.androidquran.util.QuranUtils
-import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.color.MaterialColors
+import com.quran.labs.androidquran.view.ExpressiveBottomNavigation
 import com.quran.mobile.di.ExtraScreenProvider
 import com.quran.mobile.feature.notes.NotesFragment
 import dev.zacsweers.metro.Inject
@@ -104,7 +102,7 @@ class QuranActivity : AppCompatActivity(),
   private var isRtl = false
   private var isPaused = false
   private var searchItem: MenuItem? = null
-  private var bottomNavigation: BottomNavigationView? = null
+  private var bottomNavigation: ExpressiveBottomNavigation? = null
   private var bottomNavigationContainer: View? = null
   private val navigationHandler = Handler(Looper.getMainLooper())
   private var gestureDownX = 0f
@@ -227,24 +225,31 @@ class QuranActivity : AppCompatActivity(),
       setColor(barColor)
     }
     navigation.elevation = 8f * resources.displayMetrics.density
-    navigation.itemIconTintList = ColorStateList(
-      arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-      intArrayOf(iconColor, unselectedColor)
+    navigation.setPalette(
+      barColor,
+      selectedPill,
+      iconColor,
+      unselectedColor,
+      ColorUtils.setAlphaComponent(iconColor, 36)
     )
-    navigation.itemTextColor = navigation.itemIconTintList
-    navigation.setItemActiveIndicatorColor(ColorStateList.valueOf(selectedPill))
-    navigation.labelVisibilityMode = BottomNavigationView.LABEL_VISIBILITY_SELECTED
-    navigation.setOnItemSelectedListener { item ->
-      val target = when (item.itemId) {
+    navigation.setTabs(
+      listOf(
+        ExpressiveBottomNavigation.Tab(R.id.nav_quran, getString(R.string.quran_sura), R.drawable.ic_nav_quran),
+        ExpressiveBottomNavigation.Tab(R.id.nav_juz, getString(R.string.quran_juz2), R.drawable.ic_nav_juz),
+        ExpressiveBottomNavigation.Tab(R.id.nav_bookmarks, getString(R.string.menu_bookmarks), R.drawable.ic_bookmark_outline_24),
+        ExpressiveBottomNavigation.Tab(R.id.nav_notes, getString(NotesR.string.notes_title), R.drawable.ic_nav_notes)
+      )
+    )
+    navigation.onTabSelected = { itemId ->
+      val target = when (itemId) {
         R.id.nav_quran -> SURA_LIST
         R.id.nav_juz -> JUZ2_LIST
         R.id.nav_bookmarks -> BOOKMARKS_LIST
         R.id.nav_notes -> NOTES_LIST
-        else -> return@setOnItemSelectedListener false
+        else -> SURA_LIST
       }
       setBottomNavigationVisible(true)
       pager.currentItem = mirrorIfRtl(target)
-      true
     }
     pager.addOnPageChangeListener(object : ViewPager.SimpleOnPageChangeListener() {
       override fun onPageSelected(position: Int) {
@@ -254,16 +259,16 @@ class QuranActivity : AppCompatActivity(),
           BOOKMARKS_LIST -> R.id.nav_bookmarks
           else -> R.id.nav_notes
         }
-        if (navigation.selectedItemId != itemId) navigation.selectedItemId = itemId
+        navigation.selectTab(itemId, true)
       }
     })
-    val initialItem = when (mirrorIfRtl(jumpToPageOnResume ?: SURA_LIST)) {
+    val initialItem = when (jumpToPageOnResume ?: SURA_LIST) {
       SURA_LIST -> R.id.nav_quran
       JUZ2_LIST -> R.id.nav_juz
       BOOKMARKS_LIST -> R.id.nav_bookmarks
       else -> R.id.nav_notes
     }
-    navigation.selectedItemId = initialItem
+    navigation.selectTab(initialItem, false)
   }
 
   private fun setBottomNavigationVisible(visible: Boolean) {
