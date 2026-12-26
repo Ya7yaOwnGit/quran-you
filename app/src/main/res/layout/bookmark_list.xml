@@ -4,7 +4,8 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="?attr/colorSurface">
 
   <androidx.appcompat.widget.Toolbar
       android:id="@+id/toolbar"
@@ -12,7 +13,7 @@
       android:layout_width="match_parent"
       android:layout_height="?attr/actionBarSize"
       android:theme="@style/ToolbarStyle"
-      app:popupTheme="@style/ThemeOverlay.AppCompat"
+      app:popupTheme="@style/ThemeOverlay.Material3"
       app:titleTextAppearance="@style/ToolbarTitleText" />
 
   <FrameLayout
@@ -24,7 +25,8 @@
         android:id="@+id/recycler_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:clipToPadding="false" />
+        android:clipToPadding="false"
+        android:paddingBottom="8dp" />
 
     <TextView
         android:id="@+id/empty_state"
@@ -34,7 +36,7 @@
         android:paddingStart="32dp"
         android:paddingEnd="32dp"
         android:gravity="center"
-        android:textColor="@color/sura_details_color"
+        android:textColor="?attr/colorOnSurfaceVariant"
         android:textSize="16sp"
         android:visibility="gone" />
   </FrameLayout>
