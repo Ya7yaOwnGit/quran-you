@@ -108,6 +108,7 @@ class QuranActivity : AppCompatActivity(),
   private var gestureDownX = 0f
   private var gestureDownY = 0f
   private var lastGestureY = 0f
+  private var isBottomNavigationVisible = true
   private val showNavigationRunnable = Runnable { setBottomNavigationVisible(true) }
   private var supportActionMode: ActionMode? = null
   private val compositeDisposable = CompositeDisposable()
@@ -272,6 +273,8 @@ class QuranActivity : AppCompatActivity(),
   }
 
   private fun setBottomNavigationVisible(visible: Boolean) {
+    if (isBottomNavigationVisible == visible) return
+    isBottomNavigationVisible = visible
     val container = bottomNavigationContainer ?: return
     navigationHandler.removeCallbacks(showNavigationRunnable)
     container.animate().cancel()
