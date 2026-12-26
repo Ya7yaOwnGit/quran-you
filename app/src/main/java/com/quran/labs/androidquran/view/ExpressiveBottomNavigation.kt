@@ -15,11 +15,10 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.shape.ShapeAppearanceModel
-import com.quran.labs.androidquran.R
 
 /**
- * A compact, expressive destination bar. The active destination grows into a
- * horizontal icon-and-label pill; inactive destinations remain icon-only.
+ * Content-sized expressive destination bar. The selected destination grows to
+ * fit its label while inactive destinations retain a 48dp touch target.
  */
 class ExpressiveBottomNavigation @JvmOverloads constructor(
   context: Context,
@@ -32,7 +31,6 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
   private data class TabItem(
     val tab: Tab,
     val frame: FrameLayout,
-    val content: LinearLayout,
     val icon: ImageView,
     val label: TextView
   )
@@ -60,6 +58,8 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
     items.clear()
     tabs.forEach { tab ->
       val frame = FrameLayout(context).apply {
+        minimumWidth = dp(48)
+        minimumHeight = dp(48)
         isClickable = true
         isFocusable = true
         contentDescription = tab.title
@@ -73,18 +73,21 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
       val content = LinearLayout(context).apply {
         orientation = HORIZONTAL
         gravity = Gravity.CENTER
-        setPadding(dp(10), 0, dp(10), 0)
+        minimumWidth = dp(48)
+        setPadding(dp(12), 0, dp(12), 0)
+        clipChildren = false
+        clipToPadding = false
       }
       val icon = ImageView(context).apply {
         setImageResource(tab.iconRes)
-        scaleType = ImageView.ScaleType.CENTER_INSIDE
+        scaleType = ImageView.ScaleType.FIT_CENTER
         layoutParams = LinearLayout.LayoutParams(dp(24), dp(24))
       }
       val label = TextView(context).apply {
         text = tab.title
         textSize = 12f
         setTextColor(iconColor)
-        typeface = android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL)
+        typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
         maxLines = 1
         includeFontPadding = false
         visibility = View.GONE
@@ -95,9 +98,12 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
       }
       content.addView(icon)
       content.addView(label)
-      frame.addView(content, FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-      items += TabItem(tab, frame, content, icon, label)
-      addView(frame, LayoutParams(0, LayoutParams.MATCH_PARENT, 1f))
+      frame.addView(
+        content,
+        FrameLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT, Gravity.CENTER)
+      )
+      items += TabItem(tab, frame, icon, label)
+      addView(frame, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT))
     }
     if (tabs.isNotEmpty()) selectTab(tabs.first().id, false)
   }
@@ -133,9 +139,6 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
     selectedId = id
     items.forEach { item ->
       val selected = item.tab.id == id
-      val params = item.frame.layoutParams as LayoutParams
-      params.weight = if (selected) 1.55f else 1f
-      item.frame.layoutParams = params
       item.frame.isSelected = selected
       item.frame.contentDescription = item.tab.title
       item.icon.imageTintList = ColorStateList.valueOf(if (selected) iconColor else inactiveIconColor)
@@ -146,7 +149,9 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
         if (selected) rounded(selectedColor) else null,
         rounded(Color.WHITE)
       )
+      item.frame.requestLayout()
     }
+    requestLayout()
   }
 
   private fun rounded(color: Int) = MaterialShapeDrawable(
