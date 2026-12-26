@@ -18,7 +18,8 @@
       android:layout_height="wrap_content"
       android:background="?attr/colorSurface">
 
-    <androidx.appcompat.widget.Toolbar
+    <com.google.android.material.appbar.MaterialToolbar
+        style="@style/Widget.Material3.Toolbar"
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
@@ -32,7 +33,7 @@
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:visibility="gone" />
-    </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.MaterialToolbar>
   </FrameLayout>
 
   <com.quran.mobile.feature.audiobar.AudioBarWrapper
