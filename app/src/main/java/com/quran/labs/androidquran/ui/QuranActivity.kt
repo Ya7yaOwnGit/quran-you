@@ -217,7 +217,7 @@ class QuranActivity : AppCompatActivity(),
       android.content.res.Configuration.UI_MODE_NIGHT_YES
     val barColor = MaterialColors.getColor(
       container,
-      if (isDark) com.google.android.material.R.attr.colorPrimary
+      if (isDark) androidx.appcompat.R.attr.colorPrimary
       else com.google.android.material.R.attr.colorSurfaceContainer
     )
     val selectedPill = MaterialColors.getColor(
