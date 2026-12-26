@@ -182,11 +182,11 @@ class QuranActivity : AppCompatActivity(),
     pager.offscreenPageLimit = 3
     val pagerAdapter = PagerAdapter(supportFragmentManager)
     pager.adapter = pagerAdapter
+    val tab = savedInstanceState?.getInt(SI_SELECTED_TAB, SURA_LIST) ?: SURA_LIST
+    jumpToPageOnResume = mirrorIfRtl(tab)
     bottomNavigation = findViewById(R.id.bottom_navigation)
     bottomNavigationContainer = findViewById(R.id.bottom_navigation_container)
     configureBottomNavigation(pager)
-    val tab = savedInstanceState?.getInt(SI_SELECTED_TAB, SURA_LIST) ?: SURA_LIST
-    jumpToPageOnResume = mirrorIfRtl(tab)
 
     if (savedInstanceState != null) {
       showedTranslationUpgradeDialog = savedInstanceState.getBoolean(
