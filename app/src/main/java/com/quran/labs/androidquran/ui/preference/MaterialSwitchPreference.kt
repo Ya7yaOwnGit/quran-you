@@ -29,8 +29,12 @@ class MaterialSwitchPreference @JvmOverloads constructor(
     switch.isChecked = isChecked
     switch.isEnabled = isEnabled
     switch.contentDescription = title
-    switch.setOnCheckedChangeListener { _, checked ->
-      setChecked(checked)
+    switch.setOnCheckedChangeListener { button, checked ->
+      if (callChangeListener(checked)) {
+        setChecked(checked)
+      } else {
+        button.isChecked = isChecked
+      }
     }
   }
 }
