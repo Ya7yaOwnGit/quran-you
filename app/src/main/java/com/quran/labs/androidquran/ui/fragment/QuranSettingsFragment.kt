@@ -10,7 +10,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
-import androidx.preference.CheckBoxPreference
+import androidx.preference.SwitchPreferenceCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
@@ -53,7 +53,7 @@ class QuranSettingsFragment : PreferenceFragmentCompat() {
 
     // handle Arabic names preference
     val arabicPref: Preference? = findPreference(ARABIC_KEY)
-    if (arabicPref is CheckBoxPreference) {
+    if (arabicPref is SwitchPreferenceCompat) {
       arabicPref.isChecked = isCurrentlyArabic()
     }
 
