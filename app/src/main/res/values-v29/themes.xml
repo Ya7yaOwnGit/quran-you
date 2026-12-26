@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <style name="Quran" parent="Theme.AppCompat">
+  <style name="Quran" parent="Theme.Material3Expressive.DayNight">
     <item name="quranAccent">@color/accent_navy_gold</item>
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="spinnerStyle">?attr/actionDropDownStyle</item>
@@ -9,7 +9,7 @@
     <item name="android:forceDarkAllowed">false</item>
   </style>
 
-  <style name="QuranToolBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+  <style name="QuranToolBar" parent="Theme.Material3Expressive.DayNight.NoActionBar">
     <item name="android:windowBackground">@color/surface</item>
     <item name="quranAccent">@color/accent_navy_gold</item>
     <item name="colorAccent">?attr/quranAccent</item>
@@ -20,7 +20,7 @@
     <item name="android:forceDarkAllowed">false</item>
   </style>
 
-  <style name="QuranDialog" parent="Theme.AppCompat.DayNight.Dialog">
+  <style name="QuranDialog" parent="Theme.Material3Expressive.DayNight.Dialog">
     <item name="quranAccent">@color/accent_navy_gold</item>
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="android:forceDarkAllowed">false</item>
