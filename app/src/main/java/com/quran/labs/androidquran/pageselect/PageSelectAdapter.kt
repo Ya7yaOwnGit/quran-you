@@ -59,7 +59,7 @@ class PageSelectAdapter(val inflater: LayoutInflater,
       loadingIndicator.visibility = View.GONE
       readImage(data.previewImage.path, WeakReference(image))
     } else {
-      progressBar.visibility = View.VISIBLE
+      loadingIndicator.visibility = View.VISIBLE
       image.setImageBitmap(null)
     }
   }
