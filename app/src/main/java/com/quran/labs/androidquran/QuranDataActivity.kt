@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.text.TextUtils
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.app.ActivityCompat.OnRequestPermissionsResultCallback
@@ -222,7 +223,7 @@ class QuranDataActivity : AppCompatActivity(), SimpleDownloadListener, OnRequest
 
   private fun showMigrationDialog() {
     if (updateDialog == null) {
-      val migrationDialog = AlertDialog.Builder(this)
+      val migrationDialog = MaterialAlertDialogBuilder(this)
         .setView(R.layout.migration_upgrade)
         .setCancelable(false)
         .create()
@@ -298,7 +299,7 @@ class QuranDataActivity : AppCompatActivity(), SimpleDownloadListener, OnRequest
   }
 
   private fun showFatalErrorDialog(errorId: Int) {
-    val builder = AlertDialog.Builder(this)
+    val builder = MaterialAlertDialogBuilder(this)
     builder.setMessage(errorId)
     builder.setCancelable(false)
     builder.setPositiveButton(
@@ -471,7 +472,7 @@ class QuranDataActivity : AppCompatActivity(), SimpleDownloadListener, OnRequest
       R.string.downloadPrompt
     }
 
-    val dialog = AlertDialog.Builder(this)
+    val dialog = MaterialAlertDialogBuilder(this)
     dialog.setMessage(message)
     dialog.setCancelable(false)
     dialog.setPositiveButton(
