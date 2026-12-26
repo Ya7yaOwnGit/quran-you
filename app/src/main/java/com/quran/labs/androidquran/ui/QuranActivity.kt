@@ -3,7 +3,6 @@ package com.quran.labs.androidquran.ui
 import android.app.SearchManager
 import android.content.ComponentName
 import android.content.Context
-import android.graphics.Color
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -106,6 +105,7 @@ class QuranActivity : AppCompatActivity(),
   private var bottomNavigationContainer: View? = null
   private val navigationHandler = Handler(Looper.getMainLooper())
   private var gestureDownX = 0f
+  private var gestureDownY = 0f
   private var lastGestureY = 0f
   private var isBottomNavigationVisible = true
   private val showNavigationRunnable = Runnable { setBottomNavigationVisible(true) }
@@ -213,24 +213,33 @@ class QuranActivity : AppCompatActivity(),
   private fun configureBottomNavigation(pager: ViewPager) {
     val navigation = bottomNavigation ?: return
     val container = bottomNavigationContainer ?: return
-    val surface = MaterialColors.getColor(container, com.google.android.material.R.attr.colorSurface)
-    val primary = MaterialColors.getColor(container, com.google.android.material.R.attr.colorPrimary)
     val isDark = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
       android.content.res.Configuration.UI_MODE_NIGHT_YES
-    val barColor = if (isDark) ColorUtils.blendARGB(primary, Color.WHITE, 0.34f)
-      else ColorUtils.blendARGB(surface, primary, 0.10f)
-    val iconColor = if (isDark) ColorUtils.blendARGB(barColor, Color.BLACK, 0.76f)
-      else MaterialColors.getColor(container, com.google.android.material.R.attr.colorOnSurface)
-    val unselectedColor = ColorUtils.blendARGB(iconColor, barColor, 0.22f)
-    val selectedPill = if (isDark) ColorUtils.blendARGB(barColor, Color.BLACK, 0.12f)
-      else ColorUtils.blendARGB(barColor, primary, 0.16f)
-    navigation.elevation = 8f * resources.displayMetrics.density
+    val barColor = MaterialColors.getColor(
+      container,
+      if (isDark) com.google.android.material.R.attr.colorPrimaryContainer
+      else com.google.android.material.R.attr.colorSurfaceContainer
+    )
+    val selectedPill = MaterialColors.getColor(
+      container,
+      com.google.android.material.R.attr.colorSecondaryContainer
+    )
+    val selectedForeground = MaterialColors.getColor(
+      container,
+      com.google.android.material.R.attr.colorOnSecondaryContainer
+    )
+    val inactiveForeground = MaterialColors.getColor(
+      container,
+      if (isDark) com.google.android.material.R.attr.colorOnPrimaryContainer
+      else com.google.android.material.R.attr.colorOnSurfaceVariant
+    )
+    navigation.elevation = 3f * resources.displayMetrics.density
     navigation.setPalette(
       barColor,
       selectedPill,
-      iconColor,
-      unselectedColor,
-      ColorUtils.setAlphaComponent(iconColor, 36)
+      selectedForeground,
+      inactiveForeground,
+      ColorUtils.setAlphaComponent(selectedForeground, 36)
     )
     navigation.setTabs(
       listOf(
@@ -288,6 +297,7 @@ class QuranActivity : AppCompatActivity(),
     when (event.actionMasked) {
       android.view.MotionEvent.ACTION_DOWN -> {
         gestureDownX = event.x
+        gestureDownY = event.y
         lastGestureY = event.y
       }
       android.view.MotionEvent.ACTION_MOVE -> {
