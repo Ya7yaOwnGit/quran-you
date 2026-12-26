@@ -22,12 +22,15 @@ This document tracks the UI modernization of the Quran for Android fork.
 - [ ] Add a theme preview/test matrix for light, dark, and dynamic colors.
 
 ### 2. Home and navigation
-- [ ] Modernize the XML-based home screen without changing its fragment and ViewPager navigation contracts.
-- [ ] Update toolbar, tabs, list rows, search, and empty states.
-- [ ] Introduce expressive navigation and touch feedback without excessive decoration.
+- [x] Replace the top tab strip with an expanding, horizontal icon-and-label floating destination bar.
+- [x] Keep the four existing ViewPager destinations and their fragment contracts; synchronize swipes and tab selection.
+- [x] Keep search, settings, jump, and secondary actions in the top toolbar.
+- [x] Add directional hide/show behavior for the bottom bar during vertical gestures.
+- [x] Apply rounded, semantic ripple surfaces to the home list rows and section headers.
+- [ ] Finish toolbar/search polish, list filtering affordances, and empty-state consistency.
 
 ### 3. Quran reader shell
-- [ ] Keep page rendering, Mushaf assets, page navigation, and text selection unchanged.
+- [x] Keep page rendering, Mushaf assets, page navigation, and text selection unchanged during the home redesign.
 - [ ] Modernize reader chrome, toolbars, menus, bottom sheets, and playback controls.
 - [ ] Verify Madani and other supported page styles independently.
 
@@ -43,6 +46,12 @@ This document tracks the UI modernization of the Quran for Android fork.
 - [ ] Test Android 10 fallback and Android 12+ Monet behavior.
 - [ ] Verify Arabic/RTL layouts, accessibility, and Quran page rendering.
 - [ ] Preserve upstream attribution and all applicable source/data/font licenses.
+
+## Build pipeline
+
+- The Madani debug workflow can run on pushes to `redesign/**`, pull requests, or manual dispatch.
+- A successful `assembleMadaniDebug` step publishes `quran-you-madani-debug` as a downloadable Actions artifact.
+- CI still needs to be enabled for this fork and the current branch needs a successful run before the redesign is considered build-verified.
 
 ## Current architecture notes
 
