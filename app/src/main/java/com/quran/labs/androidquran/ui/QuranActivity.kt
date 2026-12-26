@@ -18,7 +18,7 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AlertDialog.Builder
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.view.ActionMode
 import androidx.appcompat.widget.SearchView
@@ -245,7 +245,7 @@ class QuranActivity : AppCompatActivity(),
     )
     navigation.setTabs(
       listOf(
-        ExpressiveBottomNavigation.Tab(R.id.nav_quran, getString(R.string.nav_quran), R.drawable.ic_nav_quran),
+        ExpressiveBottomNavigation.Tab(R.id.nav_quran, getString(R.string.nav_quran), R.drawable.ic_menu_book_24),
         ExpressiveBottomNavigation.Tab(R.id.nav_juz, getString(R.string.quran_juz2), R.drawable.ic_nav_juz),
         ExpressiveBottomNavigation.Tab(R.id.nav_bookmarks, getString(R.string.menu_bookmarks), R.drawable.ic_bookmark_outline_24),
         ExpressiveBottomNavigation.Tab(R.id.nav_notes, getString(NotesR.string.notes_title), R.drawable.ic_nav_notes)
@@ -345,7 +345,7 @@ class QuranActivity : AppCompatActivity(),
     val failure = legacyBookmarksMigrator.failure.value ?: return
     if (failure.dismissed || isFinishing) return
     val dismiss = DialogInterface.OnClickListener { _, _ -> legacyBookmarksMigrator.dismiss(failure) }
-    val dialog = Builder(this)
+    val dialog = MaterialAlertDialogBuilder(this)
       .setTitle(failure.titleRes)
       .setMessage(failure.message(resources))
       .setOnCancelListener { legacyBookmarksMigrator.dismiss(failure) }
@@ -616,7 +616,7 @@ class QuranActivity : AppCompatActivity(),
   private fun showTranslationsUpgradeDialog() {
     showedTranslationUpgradeDialog = true
 
-    val builder = Builder(this)
+    val builder = MaterialAlertDialogBuilder(this)
     builder.setMessage(R.string.translation_updates_available)
     builder.setCancelable(false)
     builder.setPositiveButton(R.string.translation_dialog_yes) { dialog: DialogInterface, _: Int ->
