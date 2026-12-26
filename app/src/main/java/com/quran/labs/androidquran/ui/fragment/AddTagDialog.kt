@@ -6,6 +6,7 @@ import android.content.Context
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.fragment.app.DialogFragment
 import com.google.android.material.textfield.TextInputEditText
 import com.quran.data.model.bookmark.Tag
@@ -74,7 +75,7 @@ class AddTagDialog : DialogFragment() {
     @SuppressLint("InflateParams")
     val layout = inflater.inflate(R.layout.tag_dialog, null)
 
-    val builder = AlertDialog.Builder(activity, R.style.QuranDialogTheme)
+    val builder = MaterialAlertDialogBuilder(activity, R.style.QuranDialogTheme
     builder.setTitle(if (id == null) AyahBookmarkR.string.ayahbookmark_new_collection else R.string.edit_tag)
 
     val text = layout.findViewById<TextInputEditText>(R.id.tag_name)
