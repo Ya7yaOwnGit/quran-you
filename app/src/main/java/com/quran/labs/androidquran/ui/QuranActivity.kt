@@ -273,7 +273,8 @@ class QuranActivity : AppCompatActivity(),
         navigation.selectTab(itemId, true)
       }
     })
-    val initialItem = when (mirrorIfRtl(jumpToPageOnResume ?: SURA_LIST)) {
+    // jumpToPageOnResume was already mirrored when it was restored in onCreate.
+    val initialItem = when (jumpToPageOnResume ?: SURA_LIST) {
       SURA_LIST -> R.id.nav_quran
       JUZ2_LIST -> R.id.nav_juz
       BOOKMARKS_LIST -> R.id.nav_bookmarks
