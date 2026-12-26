@@ -34,7 +34,8 @@ This document tracks the UI modernization of the Quran for Android fork.
 ### 3. Quran reader shell
 - [x] Keep page rendering, Mushaf assets, page navigation, and text selection unchanged during the home redesign.
 - [ ] Modernize reader chrome, toolbars, menus, bottom sheets, and playback controls.
-- [ ] Use the official M3 Expressive LoadingIndicator for short waits and official linear/circular (including wavy) progress indicators for longer or measurable download states.
+- [x] Replace the startup migration spinner with the official M3 Expressive wavy linear progress indicator for its indeterminate, potentially long-running operation.
+- [ ] Use the official M3 Expressive LoadingIndicator for short waits and official linear/circular (including wavy) progress indicators for other applicable loading and download states.
 - [ ] Verify Madani and other supported page styles independently.
 
 ### 4. Secondary experiences
