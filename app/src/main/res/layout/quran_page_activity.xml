@@ -5,37 +5,33 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:keepScreenOn="true"
-    >
+    android:background="?attr/colorSurface">
 
   <androidx.viewpager.widget.NonRestoringViewPager
-      android:layout_width="match_parent"
-      android:layout_height="match_parent"
       android:id="@+id/quran_pager"
-      />
+      android:layout_width="match_parent"
+      android:layout_height="match_parent" />
 
   <FrameLayout
       android:id="@+id/toolbar_area"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:background="@color/toolbar"
-      >
+      android:background="?attr/colorSurface">
+
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="?attr/actionBarSize"
+        android:layout_height="?attr/actionBarSize"
         android:theme="@style/ToolbarStyle"
-        app:popupTheme="@style/ThemeOverlay.AppCompat.DayNight"
+        app:popupTheme="@style/ThemeOverlay.Material3"
         app:titleTextAppearance="@style/ToolbarTitleText"
-        app:subtitleTextAppearance="@style/ToolbarSubtitleText"
-        android:elevation="4dp"
-        >
+        app:subtitleTextAppearance="@style/ToolbarSubtitleText">
+
       <com.quran.labs.androidquran.view.QuranSpinner
           android:id="@+id/spinner"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
-          android:visibility="gone"
-          />
+          android:visibility="gone" />
     </androidx.appcompat.widget.Toolbar>
   </FrameLayout>
 
@@ -44,13 +40,11 @@
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_gravity="bottom"
-      android:visibility="gone"
-      />
+      android:visibility="gone" />
 
   <com.quran.mobile.feature.ayahmenu.AyahMenuWrapper
       android:id="@+id/ayah_menu"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:visibility="invisible"
-      />
+      android:visibility="invisible" />
 </FrameLayout>
