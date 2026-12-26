@@ -13,7 +13,6 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import com.google.android.material.shape.CornerFamily
 import com.google.android.material.shape.MaterialShapeDrawable
 import com.google.android.material.shape.ShapeAppearanceModel
 import com.quran.labs.androidquran.R
@@ -115,7 +114,7 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
     iconColor = foreground
     inactiveIconColor = inactive
     rippleColor = ripple
-    setBackground(rounded(barColor, dp(30).toFloat()))
+    setBackground(rounded(barColor))
     items.forEach { item ->
       item.icon.imageTintList = ColorStateList.valueOf(if (item.tab.id == selectedId) iconColor else inactiveIconColor)
       item.label.setTextColor(iconColor)
@@ -144,16 +143,18 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
       item.label.alpha = if (selected) 1f else 0f
       item.frame.background = RippleDrawable(
         ColorStateList.valueOf(rippleColor),
-        if (selected) rounded(selectedColor, dp(24).toFloat()) else null,
-        rounded(Color.WHITE, dp(24).toFloat())
+        if (selected) rounded(selectedColor) else null,
+        rounded(Color.WHITE)
       )
     }
   }
 
-  private fun rounded(color: Int, radius: Float) = MaterialShapeDrawable(
-    ShapeAppearanceModel.builder()
-      .setAllCorners(CornerFamily.ROUNDED, radius)
-      .build()
+  private fun rounded(color: Int) = MaterialShapeDrawable(
+    ShapeAppearanceModel.builder(
+      context,
+      com.google.android.material.R.style.ShapeAppearance_Material3_Corner_Full,
+      0
+    ).build()
   ).apply {
     fillColor = ColorStateList.valueOf(color)
   }
