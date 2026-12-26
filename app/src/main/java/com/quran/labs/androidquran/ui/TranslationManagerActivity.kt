@@ -8,7 +8,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.ViewGroup
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.view.ActionMode
 import androidx.appcompat.widget.Toolbar
@@ -390,7 +390,7 @@ class TranslationManagerActivity : AppCompatActivity(), SimpleDownloadListener,
   private fun removeItem(translationRowData: TranslationRowData) {
     val selectedItem = translationRowData as TranslationItem
     val msg = String.format(getString(R.string.remove_dlg_msg), selectedItem.name())
-    val builder = AlertDialog.Builder(this)
+    val builder = MaterialAlertDialogBuilder(this)
     builder.setTitle(R.string.remove_dlg_title)
       .setMessage(msg)
       .setPositiveButton(
