@@ -3,7 +3,6 @@ package com.quran.labs.androidquran.view
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.transition.AutoTransition
 import android.transition.TransitionManager
@@ -14,6 +13,9 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.google.android.material.shape.CornerFamily
+import com.google.android.material.shape.MaterialShapeDrawable
+import com.google.android.material.shape.ShapeAppearanceModel
 import com.quran.labs.androidquran.R
 
 /**
@@ -148,10 +150,12 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
     }
   }
 
-  private fun rounded(color: Int, radius: Float) = GradientDrawable().apply {
-    shape = GradientDrawable.RECTANGLE
-    cornerRadius = radius
-    setColor(color)
+  private fun rounded(color: Int, radius: Float) = MaterialShapeDrawable(
+    ShapeAppearanceModel.builder()
+      .setAllCorners(CornerFamily.ROUNDED, radius)
+      .build()
+  ).apply {
+    fillColor = ColorStateList.valueOf(color)
   }
 
   private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
