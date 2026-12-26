@@ -234,7 +234,7 @@ class QuranActivity : AppCompatActivity(),
     )
     navigation.setTabs(
       listOf(
-        ExpressiveBottomNavigation.Tab(R.id.nav_quran, getString(R.string.quran_sura), R.drawable.ic_nav_quran),
+        ExpressiveBottomNavigation.Tab(R.id.nav_quran, getString(R.string.nav_quran), R.drawable.ic_nav_quran),
         ExpressiveBottomNavigation.Tab(R.id.nav_juz, getString(R.string.quran_juz2), R.drawable.ic_nav_juz),
         ExpressiveBottomNavigation.Tab(R.id.nav_bookmarks, getString(R.string.menu_bookmarks), R.drawable.ic_bookmark_outline_24),
         ExpressiveBottomNavigation.Tab(R.id.nav_notes, getString(NotesR.string.notes_title), R.drawable.ic_nav_notes)
