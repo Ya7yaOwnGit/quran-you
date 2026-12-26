@@ -74,7 +74,7 @@ app/build/outputs/apk/madani/debug/app-madani-debug.apk
 ./gradlew testMadaniDebug testReleaseUnitTest -PdisableFirebase
 ```
 
-The same build and validation tasks are used by the repository's [GitHub Actions workflow](https://github.com/Ya7yaOwnGit/quran-you/actions/workflows/build.yml). Check the workflow run for the exact result and downloadable artifact for a particular commit.
+The same build and validation tasks are used by the repository's [GitHub Actions workflow](https://github.com/Ya7yaOwnGit/quran-you/actions/workflows/build.yml). Successful runs publish a branded `quran-you-debug.apk` artifact. Check the workflow run for the exact result and downloadable artifact for a particular commit.
 
 ### Android Studio
 
