@@ -77,13 +77,13 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
       val icon = ImageView(context).apply {
         setImageResource(tab.iconRes)
         scaleType = ImageView.ScaleType.CENTER_INSIDE
-        layoutParams = LinearLayout.LayoutParams(dp(22), dp(22))
+        layoutParams = LinearLayout.LayoutParams(dp(24), dp(24))
       }
       val label = TextView(context).apply {
         text = tab.title
         textSize = 12f
         setTextColor(iconColor)
-        typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
+        typeface = android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL)
         maxLines = 1
         includeFontPadding = false
         visibility = View.GONE
@@ -136,7 +136,7 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
       params.weight = if (selected) 1.55f else 1f
       item.frame.layoutParams = params
       item.frame.isSelected = selected
-      item.frame.contentDescription = if (selected) "${item.tab.title}, selected" else item.tab.title
+      item.frame.contentDescription = item.tab.title
       item.icon.imageTintList = ColorStateList.valueOf(if (selected) iconColor else inactiveIconColor)
       item.label.visibility = if (selected) View.VISIBLE else View.GONE
       item.label.alpha = if (selected) 1f else 0f
