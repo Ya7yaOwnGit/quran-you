@@ -297,6 +297,12 @@ class QuranActivity : AppCompatActivity(),
   }
 
   override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
+    val accessibilityManager = getSystemService(android.content.Context.ACCESSIBILITY_SERVICE)
+      as? android.view.accessibility.AccessibilityManager
+    if (accessibilityManager?.isTouchExplorationEnabled == true) {
+      setBottomNavigationVisible(true)
+      return super.dispatchTouchEvent(event)
+    }
     when (event.actionMasked) {
       android.view.MotionEvent.ACTION_DOWN -> {
         gestureDownX = event.x
