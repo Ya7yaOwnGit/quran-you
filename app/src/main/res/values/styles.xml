@@ -26,7 +26,7 @@
 
   <style name="NotificationTitle" parent="android:TextAppearance.StatusBar.EventContent.Title" />
 
-  <style name="QuranDialogTheme" parent="Theme.Material3Expressive.DayNight.Dialog.Alert">
+  <style name="QuranDialogTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="android:backgroundDimAmount">0.3</item>
   </style>
