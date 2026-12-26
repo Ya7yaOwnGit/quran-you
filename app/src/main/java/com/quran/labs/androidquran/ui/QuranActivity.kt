@@ -262,7 +262,7 @@ class QuranActivity : AppCompatActivity(),
         navigation.selectTab(itemId, true)
       }
     })
-    val initialItem = when (jumpToPageOnResume ?: SURA_LIST) {
+    val initialItem = when (mirrorIfRtl(jumpToPageOnResume ?: SURA_LIST)) {
       SURA_LIST -> R.id.nav_quran
       JUZ2_LIST -> R.id.nav_juz
       BOOKMARKS_LIST -> R.id.nav_bookmarks
@@ -558,7 +558,7 @@ class QuranActivity : AppCompatActivity(),
         // not using `is` here because i literally want a View, not a subclass of View.
         // checking top to be 0 is just a second just in case check.
         if (statusGuard::class == View::class && statusGuard.top == 0) {
-          statusGuard.setBackgroundColor(ContextCompat.getColor(this, R.color.toolbar))
+          statusGuard.setBackgroundColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface))
         }
       }
     }
