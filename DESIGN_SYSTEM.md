@@ -1,0 +1,52 @@
+# Quran You design system
+
+This document tracks the UI modernization of the Quran for Android fork.
+
+## Design decisions
+
+- Visual language: Material 3 Expressive, implemented with native Android UI.
+- Color: Android Monet dynamic color on Android 12+.
+- Compatibility: deterministic in-app fallback palette on Android 10 and 11.
+- Reading: preserve the existing page-based Mushaf renderer, fonts, page assets, and reading behavior.
+- Visual restraint: avoid decorative outlines, unnecessary borders, gradient decoration, and excessive nested cards.
+- Motion: use Material motion principles with short, purposeful transitions, spring-based state changes where appropriate, and standard ripple feedback.
+- Accessibility: preserve readable contrast, touch targets, RTL behavior, font scaling, and TalkBack semantics.
+
+## Implementation phases
+
+### 1. Theme foundation
+- [x] Add Monet dynamic light and dark Compose color schemes on Android 12+.
+- [x] Retain the existing app palette as the Android 10/11 fallback.
+- [ ] Audit XML/AppCompat theme resources and add matching dynamic-color resources for Android 12+.
+- [ ] Add a theme preview/test matrix for light, dark, and dynamic colors.
+
+### 2. Home and navigation
+- [ ] Modernize the XML-based home screen without changing its fragment and ViewPager navigation contracts.
+- [ ] Update toolbar, tabs, list rows, search, and empty states.
+- [ ] Introduce expressive navigation and touch feedback without excessive decoration.
+
+### 3. Quran reader shell
+- [ ] Keep page rendering, Mushaf assets, page navigation, and text selection unchanged.
+- [ ] Modernize reader chrome, toolbars, menus, bottom sheets, and playback controls.
+- [ ] Verify Madani and other supported page styles independently.
+
+### 4. Secondary experiences
+- [ ] Bookmarks and reading history.
+- [ ] Audio and reciter selection.
+- [ ] Translation and tafsir surfaces.
+- [ ] Settings, downloads, and account screens.
+
+### 5. Validation and release
+- [ ] Build debug variants with Firebase disabled where appropriate.
+- [ ] Run unit and instrumentation tests available in CI.
+- [ ] Test Android 10 fallback and Android 12+ Monet behavior.
+- [ ] Verify Arabic/RTL layouts, accessibility, and Quran page rendering.
+- [ ] Preserve upstream attribution and all applicable source/data/font licenses.
+
+## Current architecture notes
+
+The application is hybrid: the Compose theme foundation lives in
+`common/ui/core`, while the main index screen is currently built from
+traditional Android Views and XML. The Quran page reader is a separate
+page-rendering system. Modernization should therefore proceed screen by
+screen rather than replacing the reader or migrating the entire app at once.
