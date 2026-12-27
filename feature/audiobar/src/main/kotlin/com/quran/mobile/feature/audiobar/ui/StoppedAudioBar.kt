@@ -5,15 +5,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import com.quran.labs.androidquran.common.ui.core.LocalQuranColors
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 import com.quran.labs.androidquran.common.ui.core.QuranIcons
 import com.quran.labs.androidquran.common.ui.core.QuranTheme
 import com.quran.mobile.feature.audiobar.R
@@ -34,17 +34,22 @@ internal fun StoppedAudioBar(
       Icon(QuranIcons.PlayArrow, contentDescription = stringResource(R.string.audio_play))
     }
 
-    TextButton(
+    FilledTonalButton(
       modifier = Modifier.weight(1f),
+      shape = RoundedCornerShape(18.dp),
       onClick = { eventSink(AudioBarUiEvent.StoppedPlaybackEvent.ChangeQari) }
     ) {
       Text(
         text = stringResource(state.qariNameResource),
-        color = LocalQuranColors.current.defaultTextColor
+        style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
+        color = androidx.compose.material3.MaterialTheme.colorScheme.onSecondaryContainer
       )
       Spacer(modifier = Modifier.weight(1f))
-      Icon(QuranIcons.ExpandMore, contentDescription = null, tint =
-        LocalQuranColors.current.defaultTextColor)
+      Icon(
+        QuranIcons.ExpandMore,
+        contentDescription = null,
+        tint = androidx.compose.material3.MaterialTheme.colorScheme.onSecondaryContainer
+      )
     }
 
     if (state.enableRecording) {
