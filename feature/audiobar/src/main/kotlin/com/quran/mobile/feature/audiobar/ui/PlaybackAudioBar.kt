@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -202,64 +201,64 @@ internal fun AudioBar(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
       ) {
-      FilledTonalIconButton(
-        shape = RoundedCornerShape(14.dp),
-        modifier = Modifier.width(40.dp).weight(1f),
-        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Stop) }
-      ) {
-        Icon(QuranIcons.Stop, contentDescription = stringResource(R.string.audio_stop), modifier = Modifier.width(40.dp))
-      }
+        FilledTonalIconButton(
+          modifier = Modifier.weight(1f),
+          shape = RoundedCornerShape(14.dp),
+          onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Stop) }
+        ) {
+          Icon(QuranIcons.Stop, contentDescription = stringResource(R.string.audio_stop))
+        }
 
-      FilledTonalIconButton(
-        shape = RoundedCornerShape(14.dp),
-        modifier = Modifier.width(40.dp).weight(1f),
-        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Rewind) }
-      ) {
-        Icon(QuranIcons.FastRewind, contentDescription = stringResource(R.string.audio_previous_ayah), modifier = Modifier.width(40.dp))
-      }
+        FilledTonalIconButton(
+          modifier = Modifier.weight(1f),
+          shape = RoundedCornerShape(14.dp),
+          onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Rewind) }
+        ) {
+          Icon(QuranIcons.FastRewind, contentDescription = stringResource(R.string.audio_previous_ayah))
+        }
 
-      actionButton()
+        actionButton()
 
-      FilledTonalIconButton(
-        shape = RoundedCornerShape(14.dp),
-        modifier = Modifier.width(40.dp).weight(1f),
-        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.FastForward) }
-      ) {
-        Icon(QuranIcons.FastForward, contentDescription = stringResource(R.string.audio_next_ayah), modifier = Modifier.width(40.dp))
-      }
+        FilledTonalIconButton(
+          modifier = Modifier.weight(1f),
+          shape = RoundedCornerShape(14.dp),
+          onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.FastForward) }
+        ) {
+          Icon(QuranIcons.FastForward, contentDescription = stringResource(R.string.audio_next_ayah))
+        }
 
-      val infinity = stringResource(id = com.quran.mobile.common.ui.core.R.string.infinity)
-      RepeatableButton(
-        icon = QuranIcons.Repeat,
-        contentDescription = stringResource(R.string.audio_repeat),
-        values = REPEAT_VALUES,
-        value = state.repeat,
-        defaultValue = 0,
-        modifier = Modifier.width(40.dp).weight(1f),
-        format = { if (it > -1) it.toString() else infinity }
-      ) {
-        sink(AudioBarUiEvent.CommonPlaybackEvent.SetRepeat(it))
-      }
+        val infinity = stringResource(id = com.quran.mobile.common.ui.core.R.string.infinity)
+        RepeatableButton(
+          icon = QuranIcons.Repeat,
+          contentDescription = stringResource(R.string.audio_repeat),
+          values = REPEAT_VALUES,
+          value = state.repeat,
+          defaultValue = 0,
+          modifier = Modifier.weight(1f),
+          format = { if (it > -1) it.toString() else infinity }
+        ) {
+          sink(AudioBarUiEvent.CommonPlaybackEvent.SetRepeat(it))
+        }
 
-      RepeatableButton(
-        icon = QuranIcons.Speed,
-        contentDescription = stringResource(R.string.audio_playback_speed),
-        values = SPEED_VALUES,
-        value = state.speed,
-        defaultValue = 1.0f,
-        modifier = Modifier.width(40.dp).weight(1f),
-        format = { it.toString() }
-      ) {
-        sink(AudioBarUiEvent.CommonPlaybackEvent.SetSpeed(it))
-      }
+        RepeatableButton(
+          icon = QuranIcons.Speed,
+          contentDescription = stringResource(R.string.audio_playback_speed),
+          values = SPEED_VALUES,
+          value = state.speed,
+          defaultValue = 1.0f,
+          modifier = Modifier.weight(1f),
+          format = { it.toString() }
+        ) {
+          sink(AudioBarUiEvent.CommonPlaybackEvent.SetSpeed(it))
+        }
 
-      FilledTonalIconButton(
-        modifier = Modifier.width(40.dp).weight(1f),
-        shape = RoundedCornerShape(14.dp),
-        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.ShowSettings) }
-      ) {
-        Icon(QuranIcons.Settings, contentDescription = stringResource(R.string.audio_options))
-      }
+        FilledTonalIconButton(
+          modifier = Modifier.weight(1f),
+          shape = RoundedCornerShape(14.dp),
+          onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.ShowSettings) }
+        ) {
+          Icon(QuranIcons.Settings, contentDescription = stringResource(R.string.audio_options))
+        }
       }
     }
   }
