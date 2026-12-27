@@ -55,6 +55,7 @@ import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.text.TextOutput
 import androidx.media3.exoplayer.video.VideoRendererEventListener
 import com.quran.data.core.QuranInfo
+import com.quran.data.model.SuraAyah
 import com.quran.labs.androidquran.QuranApplication
 import com.quran.labs.androidquran.R
 import com.quran.labs.androidquran.common.audio.model.playback.AudioRequest
@@ -153,6 +154,7 @@ class AudioService : Service(), Player.Listener {
   private var displayIcon: Bitmap? = null
   private var gaplessSuraData: SuraTimings = SuraTimings.EMPTY
   private var currentWord: Int? = null
+  private var shouldPauseAfterSeek = false
   private val compositeDisposable = CompositeDisposable()
   private lateinit var scope: CoroutineScope
 
@@ -406,27 +408,46 @@ class AudioService : Service(), Player.Listener {
       val localQueue = audioQueue
       val localPlayer = player
       val request = audioRequest
-      if (localQueue != null && localPlayer != null && request?.isGapless() == true &&
-        request.start.sura == request.end.sura && gaplessSura == localQueue.getCurrentSura()
-      ) {
-        val sura = localQueue.getCurrentSura()
-        val startAyah = request.start.ayah
-        val endAyah = request.end.ayah
-        val timings = gaplessSuraData.ayahTimings
-        val startMs = timings[startAyah]
-        val endMs = if (endAyah + 1 < timings.size) timings[endAyah + 1] else timings[999]
-        if (endMs > startMs) {
-          val targetPosition = startMs + ((endMs - startMs).toFloat() * progress).toLong()
-          val targetAyah = (startAyah..endAyah)
-            .findLast { timings[it] <= targetPosition } ?: startAyah
-          localQueue.playAt(sura, targetAyah, true)
-          localPlayer.seekTo(targetPosition)
-          currentWord = null
-          serviceHandler.removeMessages(MSG_UPDATE_AUDIO_POS)
-          notifyAyahChanged()
-          if (state == State.Playing) {
-            serviceHandler.sendEmptyMessageDelayed(MSG_UPDATE_AUDIO_POS, 200)
+      if (localQueue != null && localPlayer != null && request != null) {
+        val startOrdinal = ayahOrdinal(request.start.sura, request.start.ayah)
+        val endOrdinal = ayahOrdinal(request.end.sura, request.end.ayah)
+        val totalAyahs = (endOrdinal - startOrdinal + 1).coerceAtLeast(1)
+        val scaledPosition = progress * totalAyahs
+        val targetOffset = if (progress >= 1f) totalAyahs - 1 else scaledPosition.toInt()
+        val target = ayahAtOrdinal(startOrdinal + targetOffset)
+        val withinAyah = if (progress >= 1f) 1f else (scaledPosition - targetOffset).coerceIn(0f, 1f)
+
+        if (request.isGapless() && request.start.sura == request.end.sura &&
+          gaplessSura == target.sura
+        ) {
+          val timings = gaplessSuraData.ayahTimings
+          val startMs = timings[request.start.ayah]
+          val endIndex = (request.end.ayah + 1).coerceAtMost(999)
+          val endMs = timings[endIndex]
+          if (endMs > startMs) {
+            val targetPosition = startMs + ((endMs - startMs).toFloat() * progress).toLong()
+            val targetAyah = (request.start.ayah..request.end.ayah)
+              .findLast { timings[it] <= targetPosition } ?: request.start.ayah
+            localQueue.playAt(target.sura, targetAyah, true)
+            localPlayer.seekTo(targetPosition)
+            currentWord = null
+            serviceHandler.removeMessages(MSG_UPDATE_AUDIO_POS)
+            notifyAyahChanged()
+            if (state == State.Playing) {
+              serviceHandler.sendEmptyMessageDelayed(MSG_UPDATE_AUDIO_POS, 200)
+            }
           }
+        } else if (target.sura == localQueue.getCurrentSura() &&
+          target.ayah == localQueue.getCurrentAyah() && localPlayer.duration > 0
+        ) {
+          localPlayer.seekTo((localPlayer.duration * withinAyah).toLong())
+          currentWord = null
+          notifyAyahChanged()
+        } else {
+          localQueue.playAt(target.sura, target.ayah, true)
+          shouldPauseAfterSeek = state == State.Paused
+          serviceHandler.removeMessages(MSG_UPDATE_AUDIO_POS)
+          playAudio()
         }
       }
     } else if (ACTION_UPDATE_SETTINGS == action) {
@@ -811,14 +832,41 @@ class AudioService : Service(), Player.Listener {
               ((player?.currentPosition ?: startMs) - startMs).toFloat()
                 .div(duration).coerceIn(0f, 1f)
             } else 0f
-          } else 0f,
-          seekable = localAudioRequest.isGapless() &&
-            localAudioRequest.start.sura == localAudioRequest.end.sura &&
-            gaplessSura == localAudioQueue.getCurrentSura()
+          } else {
+            val startOrdinal = ayahOrdinal(localAudioRequest.start.sura, localAudioRequest.start.ayah)
+            val endOrdinal = ayahOrdinal(localAudioRequest.end.sura, localAudioRequest.end.ayah)
+            val currentOrdinal = ayahOrdinal(
+              localAudioQueue.getCurrentSura(), localAudioQueue.getCurrentAyah()
+            )
+            val count = (endOrdinal - startOrdinal + 1).coerceAtLeast(1)
+            ((currentOrdinal - startOrdinal).toFloat() / count).coerceIn(0f, 1f)
+          },
+          seekable = ayahOrdinal(localAudioRequest.end.sura, localAudioRequest.end.ayah) >=
+            ayahOrdinal(localAudioRequest.start.sura, localAudioRequest.start.ayah)
         )
       }
     }
     audioStatusRepository.updateAyahPlayback(audioStatus)
+  }
+
+  private fun ayahOrdinal(sura: Int, ayah: Int): Int {
+    var ordinal = ayah - 1
+    for (currentSura in 1 until sura) {
+      ordinal += quranInfo.getNumberOfAyahs(currentSura)
+    }
+    return ordinal
+  }
+
+  private fun ayahAtOrdinal(ordinal: Int): SuraAyah {
+    var remaining = ordinal
+    for (sura in 1..114) {
+      val ayahCount = quranInfo.getNumberOfAyahs(sura)
+      if (remaining < ayahCount) {
+        return SuraAyah(sura, remaining + 1)
+      }
+      remaining -= ayahCount
+    }
+    return SuraAyah(114, quranInfo.getNumberOfAyahs(114))
   }
 
   private fun State.asPlayingPlaybackStatus(): PlaybackStatus {
@@ -871,6 +919,16 @@ class AudioService : Service(), Player.Listener {
     if (shouldStop) {
       processStopRequest()
       shouldStop = false
+      return
+    }
+
+    if (shouldPauseAfterSeek) {
+      shouldPauseAfterSeek = false
+      player.pause()
+      state = State.Paused
+      setState(PlaybackStateCompat.STATE_PAUSED)
+      updateAudioPlaybackStatus()
+      pauseNotification()
       return
     }
 
