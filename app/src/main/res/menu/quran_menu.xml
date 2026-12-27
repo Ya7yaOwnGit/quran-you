@@ -13,10 +13,6 @@
           android:icon="@drawable/ic_goto_quran"
           android:title="@string/menu_back_to_page"
           app:showAsAction="ifRoom" />
-    <item android:id="@+id/search"
-          android:icon="@drawable/ic_ab_search"
-          android:title="@string/menu_search"
-          app:showAsAction="always" />
     <item android:id="@+id/page_theme"
           android:icon="@drawable/ic_page_theme"
           android:title="@string/prefs_page_theme_title"

@@ -30,7 +30,6 @@ import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.color.MaterialColors
 import androidx.appcompat.widget.Toolbar
 import androidx.core.app.ActivityCompat
 import androidx.core.content.res.ResourcesCompat
@@ -1169,30 +1168,9 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     super.onCreateOptionsMenu(menu)
     val inflater = menuInflater
     inflater.inflate(R.menu.quran_menu, menu)
-    val item = menu.findItem(R.id.search)
-    val searchButton = MaterialButton(this).apply {
-      layoutParams = ViewGroup.LayoutParams(dp(48), dp(48))
-      setIconResource(R.drawable.ic_ab_search)
-      iconSize = dp(24)
-      iconPadding = 0
-      cornerRadius = dp(16)
-      insetTop = 0
-      insetBottom = 0
-      minWidth = dp(48)
-      minHeight = dp(48)
-      contentDescription = getString(R.string.menu_search)
-      backgroundTintList = android.content.res.ColorStateList.valueOf(
-        MaterialColors.getColor(this@PagerActivity, com.google.android.material.R.attr.colorPrimary, "PagerActivity")
-      )
-      iconTint = android.content.res.ColorStateList.valueOf(
-        MaterialColors.getColor(this@PagerActivity, com.google.android.material.R.attr.colorOnPrimary, "PagerActivity")
-      )
-      setOnClickListener {
-        startActivity(Intent(this@PagerActivity, SearchActivity::class.java))
-      }
+    findViewById<MaterialButton>(R.id.reader_search_button)?.setOnClickListener {
+      startActivity(Intent(this, SearchActivity::class.java))
     }
-    item.actionView = searchButton
-    item.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
 
     val bookmarkItem = menu.findItem(R.id.favorite_item)
     (bookmarkItem.actionView as PageBookmarkWrapper).bind(
