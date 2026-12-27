@@ -148,6 +148,9 @@ class QuranActivity : AppCompatActivity(),
 
     registerBackPressedCallbacks()
     setContentView(R.layout.quran_index)
+    findViewById<View>(R.id.home_search_button).setOnClickListener {
+      startActivity(Intent(this, SearchActivity::class.java))
+    }
     isRtl = isRtl()
 
     val root = findViewById<ViewGroup>(R.id.root)

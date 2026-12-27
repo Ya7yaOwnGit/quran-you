@@ -41,24 +41,6 @@
     </com.google.android.material.appbar.MaterialToolbar>
   </FrameLayout>
 
-  <com.google.android.material.button.MaterialButton
-      android:id="@+id/reader_search_button"
-      style="@style/Widget.Material3.Button.Icon"
-      android:layout_width="52dp"
-      android:layout_height="52dp"
-      android:layout_gravity="bottom|start"
-      android:layout_marginStart="16dp"
-      android:layout_marginBottom="88dp"
-      android:minWidth="52dp"
-      android:minHeight="52dp"
-      android:contentDescription="@string/menu_search"
-      android:backgroundTint="?attr/colorPrimary"
-      app:icon="@drawable/ic_ab_search"
-      app:iconTint="?attr/colorOnPrimary"
-      app:iconSize="24dp"
-      app:cornerRadius="17dp"
-      android:insetTop="0dp"
-      android:insetBottom="0dp" />
 
   <com.quran.mobile.feature.audiobar.AudioBarWrapper
       android:id="@+id/audio_area"

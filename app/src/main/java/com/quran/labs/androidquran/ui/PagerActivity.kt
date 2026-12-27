@@ -29,7 +29,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.button.MaterialButton
 import androidx.appcompat.widget.Toolbar
 import androidx.core.app.ActivityCompat
 import androidx.core.content.res.ResourcesCompat
@@ -64,7 +63,6 @@ import com.quran.labs.androidquran.HelpActivity
 import com.quran.labs.androidquran.QuranApplication
 import com.quran.labs.androidquran.QuranPreferenceActivity
 import com.quran.labs.androidquran.R
-import com.quran.labs.androidquran.SearchActivity
 import com.quran.labs.androidquran.common.audio.model.QariItem
 import com.quran.labs.androidquran.common.audio.model.QariItem.Companion.fromQari
 import com.quran.labs.androidquran.common.audio.model.playback.AudioRequest
@@ -1168,10 +1166,6 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     super.onCreateOptionsMenu(menu)
     val inflater = menuInflater
     inflater.inflate(R.menu.quran_menu, menu)
-    findViewById<MaterialButton>(R.id.reader_search_button)?.setOnClickListener {
-      startActivity(Intent(this, SearchActivity::class.java))
-    }
-
     val bookmarkItem = menu.findItem(R.id.favorite_item)
     (bookmarkItem.actionView as PageBookmarkWrapper).bind(
       provider = this,
