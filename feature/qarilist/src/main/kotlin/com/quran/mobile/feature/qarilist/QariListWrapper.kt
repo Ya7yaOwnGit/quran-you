@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SheetValue
@@ -143,7 +143,7 @@ class QariListWrapper(
         // a drag would cancel the opening animation and leave the list hidden
         sheetSwipeEnabled = hasExpanded.value,
         sheetDragHandle = null,
-        sheetShape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
+        sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         containerColor = Color.Transparent,
         sheetContainerColor = MaterialTheme.colorScheme.surface,
         sheetContentColor = MaterialTheme.colorScheme.contentColorFor(MaterialTheme.colorScheme.background),
@@ -161,7 +161,7 @@ class QariListWrapper(
                 )
               },
               navigationIcon = {
-                IconButton(onClick = { closeDialog() }) {
+                FilledTonalIconButton(onClick = { closeDialog() }) {
                   Icon(
                     imageVector = QuranIcons.Close,
                     contentDescription = stringResource(R.string.qarilist_dismiss)
@@ -172,6 +172,7 @@ class QariListWrapper(
 
             OutlinedTextField(
               value = searchQuery,
+              shape = RoundedCornerShape(22.dp),
               onValueChange = { searchQuery = it },
               modifier = Modifier
                 .fillMaxWidth()
@@ -182,7 +183,7 @@ class QariListWrapper(
               },
               trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
-                  IconButton(onClick = { searchQuery = "" }) {
+                  FilledTonalIconButton(onClick = { searchQuery = "" }) {
                     Icon(imageVector = QuranIcons.Close, contentDescription = null)
                   }
                 }
