@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -20,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.AbstractComposeView
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.unit.dp
@@ -56,8 +54,9 @@ class AudioBarWrapper @JvmOverloads constructor(
       val eventListeners = remember(audioBarPresenter) { audioBarPresenter.eventListeners() }
 
       Card(
-        shape = CardDefaults.shape.topOnly(),
-        modifier = Modifier.fillMaxWidth()
+        shape = RoundedCornerShape(24.dp),
+        border = CardDefaults.outlinedCardBorder(),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
       ) {
         AudioBar(
           flow,
@@ -76,14 +75,4 @@ class AudioBarWrapper @JvmOverloads constructor(
     }
   }
 
-  private fun Shape.topOnly(): Shape {
-    return if (this is RoundedCornerShape) {
-      this.copy(
-        bottomStart = CornerSize(0.dp),
-        bottomEnd = CornerSize(0.dp)
-      )
-    } else {
-      this
-    }
-  }
 }
