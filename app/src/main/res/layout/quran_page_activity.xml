@@ -16,7 +16,7 @@
       android:id="@+id/toolbar_area"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:background="?attr/colorSurface">
+      android:background="@android:color/transparent">
 
     <com.google.android.material.appbar.MaterialToolbar
         style="@style/Widget.Material3.Toolbar"
