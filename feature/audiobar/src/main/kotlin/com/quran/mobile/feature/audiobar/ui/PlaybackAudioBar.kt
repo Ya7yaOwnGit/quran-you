@@ -159,7 +159,7 @@ private fun WavySeekBar(
         .height(18.dp)
     ) {
       val centerY = size.height / 2f
-      val amplitude = 2.2.dp.toPx()
+      val amplitude = (2.2f + 0.7f * kotlin.math.sin(wavePhase)).dp.toPx()
       val stroke = 3.dp.toPx()
       fun wave(endFraction: Float): Path {
         val path = Path()
