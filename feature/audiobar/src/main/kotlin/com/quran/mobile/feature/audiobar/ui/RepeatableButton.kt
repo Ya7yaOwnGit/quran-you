@@ -3,7 +3,7 @@ package com.quran.mobile.feature.audiobar.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.RoundedCornerShape
 import com.quran.labs.androidquran.common.ui.core.QuranIcons
 import com.quran.labs.androidquran.common.ui.core.QuranTheme
 
@@ -31,7 +32,8 @@ fun <T> RepeatableButton(
 ) {
   Box(contentAlignment = Alignment.Center, modifier = modifier) {
     val formattedValue = format(value)
-    IconButton(
+    FilledTonalIconButton(
+      shape = RoundedCornerShape(14.dp),
       onClick = {
         val index = (values.indexOf(value) + 1) % values.size
         onValueChanged(values[index])
