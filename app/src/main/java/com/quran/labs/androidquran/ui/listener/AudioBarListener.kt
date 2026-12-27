@@ -9,6 +9,7 @@ interface AudioBarListener {
   fun onPreviousPressed()
   fun onStopPressed()
   fun setPlaybackSpeed(speed: Float)
+  fun onSeekTo(progress: Float)
   fun onCancelPressed(stopDownload: Boolean)
   fun setRepeatCount(repeatCount: Int)
   fun onAcceptPressed()
