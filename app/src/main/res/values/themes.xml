@@ -9,7 +9,7 @@
     <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
-    <item name="spinnerStyle">?attr/actionDropDownStyle</item>
+    <item name="spinnerStyle">@style/QuranSpinnerStyle</item>
     <item name="spinnerDropDownItemStyle">@style/SherlockDropDownItem</item>
     <item name="spinnerItemStyle">@style/SherlockSpinnerItem</item>
   </style>
@@ -23,7 +23,7 @@
     <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
-    <item name="spinnerStyle">?attr/actionDropDownStyle</item>
+    <item name="spinnerStyle">@style/QuranSpinnerStyle</item>
     <item name="spinnerDropDownItemStyle">@style/SherlockDropDownItem</item>
     <item name="spinnerItemStyle">@style/SherlockSpinnerItem</item>
   </style>
@@ -40,7 +40,7 @@
     <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
     <item name="iconTint">?attr/colorOnSurface</item>
     <item name="windowActionModeOverlay">true</item>
-    <item name="spinnerStyle">?attr/actionDropDownStyle</item>
+    <item name="spinnerStyle">@style/QuranSpinnerStyle</item>
     <item name="spinnerDropDownItemStyle">@style/SherlockDropDownItem</item>
     <item name="spinnerItemStyle">@style/SherlockSpinnerItem</item>
   </style>
