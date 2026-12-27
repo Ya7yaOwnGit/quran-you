@@ -127,6 +127,8 @@ private fun WavySeekBar(
   LaunchedEffect(progress) {
     if (!isDragging) sliderValue = progress.coerceIn(0f, 1f)
   }
+  val trackColor = MaterialTheme.colorScheme.surfaceVariant
+  val progressColor = MaterialTheme.colorScheme.primary
   Box(
     modifier = Modifier
       .fillMaxWidth()
@@ -153,12 +155,12 @@ private fun WavySeekBar(
       }
       drawPath(
         wave(1f),
-        color = MaterialTheme.colorScheme.surfaceVariant,
+        color = trackColor,
         style = Stroke(width = stroke, cap = StrokeCap.Round)
       )
       drawPath(
         wave(sliderValue),
-        color = MaterialTheme.colorScheme.primary,
+        color = progressColor,
         style = Stroke(width = stroke, cap = StrokeCap.Round)
       )
     }
