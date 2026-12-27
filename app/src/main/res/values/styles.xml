@@ -76,6 +76,10 @@
     <item name="android:textStyle">bold</item>
   </style>
 
+  <style name="ThemeOverlay.Quran.PopupMenu" parent="ThemeOverlay.Material3">
+    <item name="android:popupBackground">@drawable/m3_dropdown_background</item>
+  </style>
+
   <style name="QuranSpinnerStyle" parent="Widget.AppCompat.Spinner">
     <item name="android:popupBackground">@drawable/m3_dropdown_background</item>
   </style>
