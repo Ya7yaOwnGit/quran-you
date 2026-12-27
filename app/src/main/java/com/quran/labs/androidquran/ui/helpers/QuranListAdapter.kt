@@ -1,8 +1,6 @@
 package com.quran.labs.androidquran.ui.helpers
 
 import android.content.Context
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.graphics.PorterDuff
 import android.util.SparseBooleanArray
 import android.view.LayoutInflater
@@ -204,10 +202,10 @@ class QuranListAdapter(
 
   private fun bindHeader(holder: NumberedHolder, pos: Int) {
     val item = elements[pos]
-    // Juz section headers sit between surahs; keep them flat instead of using
-    // the rounded card background shared by other list headers.
+    // Juz section headers sit between surahs; use a square Material surface
+    // with a full-bleed ripple instead of the rounded card background.
     holder.itemView.background = if (item.rowType == QuranRow.HEADER) {
-      ColorDrawable(Color.TRANSPARENT)
+      ContextCompat.getDrawable(context, R.drawable.list_header_background_square)
     } else {
       ContextCompat.getDrawable(context, R.drawable.list_header_background)
     }
