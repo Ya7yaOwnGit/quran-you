@@ -8,7 +8,9 @@ sealed class AudioStatus {
     val currentAyah: SuraAyah,
     val audioRequest: AudioRequest,
     val playbackStatus: PlaybackStatus,
-    val currentWord: Int? = null
+    val currentWord: Int? = null,
+    val progress: Float = 0f,
+    val seekable: Boolean = false
   ) : AudioStatus()
 }
 
