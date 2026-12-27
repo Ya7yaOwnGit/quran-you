@@ -14,9 +14,9 @@
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:singleLine="true"
-      android:textAppearance="@style/TextAppearance.AppCompat.Medium"
-      android:textColor="?android:attr/textColorPrimary"
-      android:textSize="16sp"
+      android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
+      android:textColor="?attr/colorOnSurface"
+      android:textSize="14sp"
       android:ellipsize="marquee"
       android:fadingEdge="horizontal"
       />
@@ -25,8 +25,8 @@
       android:id="@android:id/summary"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:textAppearance="@style/TextAppearance.AppCompat.Small"
-      android:textColor="?android:attr/textColorSecondary"
+      android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+      android:textColor="?attr/colorOnSurfaceVariant"
       android:maxLines="4"
       />
 
@@ -43,6 +43,8 @@
         android:layout_weight="1"
         android:layout_gravity="center_vertical"
         android:paddingVertical="8dp"
+        android:progressTint="?attr/colorPrimary"
+        android:thumbTint="?attr/colorPrimary"
         />
 
     <TextView
