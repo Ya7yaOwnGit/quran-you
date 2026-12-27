@@ -17,7 +17,9 @@ internal sealed class AudioBarState {
 
   data class Paused(
     override val repeat: Int,
-    override val speed: Float
+    override val speed: Float,
+    override val progress: Float = 0f,
+    override val seekable: Boolean = false
   ) : ActivePlayback()
 
   data class Stopped(
