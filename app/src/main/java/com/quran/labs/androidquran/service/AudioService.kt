@@ -637,6 +637,10 @@ class AudioService : Service(), Player.Listener {
         200L
       }
       serviceHandler.sendEmptyMessageDelayed(MSG_UPDATE_AUDIO_POS, uiUpdateDelay)
+    } else if (localPlayer != null && localAudioQueue != null && state == State.Playing) {
+      // Non-gapless playback also needs regular position updates for the seek bar.
+      notifyAyahChanged()
+      serviceHandler.sendEmptyMessageDelayed(MSG_UPDATE_AUDIO_POS, 200)
     }
   }
 
@@ -840,8 +844,16 @@ class AudioService : Service(), Player.Listener {
             val currentOrdinal = ayahOrdinal(
               localAudioQueue.getCurrentSura(), localAudioQueue.getCurrentAyah()
             )
-            val count = (endOrdinal - startOrdinal).coerceAtLeast(1)
-            ((currentOrdinal - startOrdinal).toFloat() / count).coerceIn(0f, 1f)
+            val totalAyahs = (endOrdinal - startOrdinal + 1).coerceAtLeast(1)
+            val currentAyahProgress = player?.let { currentPlayer ->
+              if (currentPlayer.duration > 0) {
+                (currentPlayer.currentPosition.toFloat() / currentPlayer.duration).coerceIn(0f, 1f)
+              } else {
+                0f
+              }
+            } ?: 0f
+            ((currentOrdinal - startOrdinal + currentAyahProgress) / totalAyahs)
+              .coerceIn(0f, 1f)
           },
           seekable = ayahOrdinal(localAudioRequest.end.sura, localAudioRequest.end.ayah) >=
             ayahOrdinal(localAudioRequest.start.sura, localAudioRequest.start.ayah)
@@ -944,7 +956,7 @@ class AudioService : Service(), Player.Listener {
       processUpdatePlaybackSpeed(speed)
     }
 
-    if (audioRequest?.isGapless() == true && !playerOverride) {
+    if (!playerOverride) {
       Timber.d("configAndStartExoPlayer: restarting position updates")
       serviceHandler.sendEmptyMessageDelayed(MSG_UPDATE_AUDIO_POS, 200)
     }
