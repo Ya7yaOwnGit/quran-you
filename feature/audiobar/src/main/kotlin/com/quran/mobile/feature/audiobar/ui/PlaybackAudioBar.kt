@@ -69,16 +69,26 @@ private fun ExpressivePlayPauseButton(
   onClick: () -> Unit
 ) {
   val corner = remember { Animatable(16f) }
+  val counterCorner = remember { Animatable(16f) }
   LaunchedEffect(isPlaying) {
     corner.animateTo(25f, animationSpec = tween(180))
+    counterCorner.animateTo(7f, animationSpec = tween(180))
     corner.animateTo(16f, animationSpec = tween(260))
+    counterCorner.animateTo(16f, animationSpec = tween(260))
   }
 
   IconButton(
     onClick = onClick,
     modifier = Modifier
       .size(52.dp)
-      .clip(RoundedCornerShape(corner.value.dp))
+      .clip(
+        RoundedCornerShape(
+          topStart = corner.value.dp,
+          bottomEnd = corner.value.dp,
+          topEnd = counterCorner.value.dp,
+          bottomStart = counterCorner.value.dp
+        )
+      )
       .background(MaterialTheme.colorScheme.primaryContainer)
   ) {
     Icon(
