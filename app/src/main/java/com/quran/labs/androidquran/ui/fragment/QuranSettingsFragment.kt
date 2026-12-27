@@ -123,6 +123,10 @@ class QuranSettingsFragment : PreferenceFragmentCompat() {
             TypedValue.COMPLEX_UNIT_SP,
             14f
           )
+          view.findViewById<TextView>(android.R.id.summary)?.setTextSize(
+            TypedValue.COMPLEX_UNIT_SP,
+            12f
+          )
         }
 
         override fun onChildViewDetachedFromWindow(view: View) = Unit
