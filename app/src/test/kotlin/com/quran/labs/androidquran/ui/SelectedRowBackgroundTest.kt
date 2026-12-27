@@ -44,7 +44,7 @@ class SelectedRowBackgroundTest {
       val expected = if (id == R.drawable.transparent_item_background) {
         accent
       } else {
-        MaterialColors.getColor(context, com.google.android.material.R.attr.colorSecondaryContainer, 0)
+        MaterialColors.getColor(context, com.google.android.material.R.attr.colorSecondaryContainer, "SelectedRowBackgroundTest")
       }
       assertWithMessage(context.resources.getResourceEntryName(id)).that(color).isEqualTo(expected)
     }
