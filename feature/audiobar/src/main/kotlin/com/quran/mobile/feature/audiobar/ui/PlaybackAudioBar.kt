@@ -2,6 +2,8 @@ package com.quran.mobile.feature.audiobar.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
@@ -9,12 +11,22 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -22,6 +34,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
+import kotlin.math.sin
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import com.quran.labs.androidquran.common.ui.core.QuranIcons
@@ -100,6 +115,64 @@ private fun ExpressivePlayPauseButton(
 }
 
 @Composable
+@Composable
+private fun WavySeekBar(
+  progress: Float,
+  enabled: Boolean,
+  onSeek: (Float) -> Unit
+) {
+  var sliderValue by remember(progress) { mutableFloatStateOf(progress.coerceIn(0f, 1f)) }
+  Box(
+    modifier = Modifier
+      .fillMaxWidth()
+      .height(34.dp),
+    contentAlignment = Alignment.Center
+  ) {
+    Canvas(
+      modifier = Modifier
+        .fillMaxWidth()
+        .height(18.dp)
+    ) {
+      val centerY = size.height / 2f
+      val amplitude = 2.2.dp.toPx()
+      val stroke = 3.dp.toPx()
+      fun wave(endFraction: Float): Path {
+        val path = Path()
+        val endX = size.width * endFraction.coerceIn(0f, 1f)
+        for (step in 0..120) {
+          val x = endX * step / 120f
+          val y = centerY + sin(x / size.width * 8f * Math.PI).toFloat() * amplitude
+          if (step == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        return path
+      }
+      drawPath(
+        wave(1f),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        style = Stroke(width = stroke, cap = StrokeCap.Round)
+      )
+      drawPath(
+        wave(progress),
+        color = MaterialTheme.colorScheme.primary,
+        style = Stroke(width = stroke, cap = StrokeCap.Round)
+      )
+    }
+    Slider(
+      value = sliderValue,
+      onValueChange = { sliderValue = it },
+      onValueChangeFinished = { onSeek(sliderValue) },
+      enabled = enabled,
+      modifier = Modifier.fillMaxWidth(),
+      colors = SliderDefaults.colors(
+        activeTrackColor = Color.Transparent,
+        inactiveTrackColor = Color.Transparent,
+        disabledActiveTrackColor = Color.Transparent,
+        disabledInactiveTrackColor = Color.Transparent
+      )
+    )
+  }
+}
+
 internal fun AudioBar(
   state: AudioBarState.ActivePlayback,
   sink: (AudioBarUiEvent.CommonPlaybackEvent) -> Unit,
@@ -107,11 +180,17 @@ internal fun AudioBar(
   actionButton: @Composable RowScope.() -> Unit
 ) {
   CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-    Row(
-      horizontalArrangement = Arrangement.SpaceEvenly,
-      verticalAlignment = Alignment.CenterVertically,
-      modifier = modifier
-    ) {
+    Column(modifier = modifier.fillMaxWidth()) {
+      WavySeekBar(
+        progress = state.progress,
+        enabled = state.seekable,
+        onSeek = { sink(AudioBarUiEvent.CommonPlaybackEvent.SeekTo(it)) }
+      )
+      Row(
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth()
+      ) {
       IconButton(
         modifier = Modifier.width(40.dp).weight(1f),
         onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Stop) }
@@ -160,11 +239,13 @@ internal fun AudioBar(
         sink(AudioBarUiEvent.CommonPlaybackEvent.SetSpeed(it))
       }
 
-      IconButton(
+      FilledTonalIconButton(
         modifier = Modifier.width(40.dp).weight(1f),
+        shape = RoundedCornerShape(14.dp),
         onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.ShowSettings) }
       ) {
         Icon(QuranIcons.Settings, contentDescription = stringResource(R.string.audio_options))
+      }
       }
     }
   }
