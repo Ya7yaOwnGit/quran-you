@@ -1,20 +1,29 @@
 package com.quran.mobile.feature.audiobar.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import com.quran.labs.androidquran.common.ui.core.QuranIcons
 import com.quran.labs.androidquran.common.ui.core.QuranTheme
 import com.quran.mobile.feature.audiobar.R
@@ -29,13 +38,11 @@ internal fun PlayingAudioBar(
   modifier: Modifier = Modifier
 ) {
   AudioBar(state, eventSink, modifier) {
-    IconButton(
-      modifier = Modifier
-        .width(40.dp)
-        .weight(1f),
-      onClick = { playbackEventSink(AudioBarUiEvent.PlayingPlaybackEvent.Pause) }) {
-      Icon(QuranIcons.Pause, contentDescription = stringResource(R.string.audio_pause))
-    }
+    ExpressivePlayPauseButton(
+      isPlaying = true,
+      contentDescription = stringResource(R.string.audio_pause),
+      onClick = { playbackEventSink(AudioBarUiEvent.PlayingPlaybackEvent.Pause) }
+    )
   }
 }
 
@@ -47,13 +54,38 @@ internal fun PausedAudioBar(
   modifier: Modifier = Modifier
 ) {
   AudioBar(state = state, eventSink, modifier = modifier) {
-    IconButton(
-      modifier = Modifier
-        .width(40.dp)
-        .weight(1f),
-      onClick = { pausedEventSink(AudioBarUiEvent.PausedPlaybackEvent.Play) }) {
-      Icon(QuranIcons.PlayArrow, contentDescription = stringResource(R.string.audio_play))
-    }
+    ExpressivePlayPauseButton(
+      isPlaying = false,
+      contentDescription = stringResource(R.string.audio_play),
+      onClick = { pausedEventSink(AudioBarUiEvent.PausedPlaybackEvent.Play) }
+    )
+  }
+}
+
+@Composable
+private fun ExpressivePlayPauseButton(
+  isPlaying: Boolean,
+  contentDescription: String,
+  onClick: () -> Unit
+) {
+  val corner = remember { Animatable(16f) }
+  LaunchedEffect(isPlaying) {
+    corner.animateTo(25f, animationSpec = tween(180))
+    corner.animateTo(16f, animationSpec = tween(260))
+  }
+
+  IconButton(
+    onClick = onClick,
+    modifier = Modifier
+      .size(52.dp)
+      .clip(RoundedCornerShape(corner.value.dp))
+      .background(MaterialTheme.colorScheme.primaryContainer)
+  ) {
+    Icon(
+      imageVector = if (isPlaying) QuranIcons.Pause else QuranIcons.PlayArrow,
+      contentDescription = contentDescription,
+      tint = MaterialTheme.colorScheme.onPrimaryContainer
+    )
   }
 }
 
@@ -71,37 +103,26 @@ internal fun AudioBar(
       modifier = modifier
     ) {
       IconButton(
-        modifier = Modifier
-          .width(40.dp)
-          .weight(1f),
-        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Stop) }) {
+        modifier = Modifier.width(40.dp).weight(1f),
+        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Stop) }
+      ) {
         Icon(QuranIcons.Stop, contentDescription = stringResource(R.string.audio_stop), modifier = Modifier.width(40.dp))
       }
 
       IconButton(
-        modifier = Modifier
-          .width(40.dp)
-          .weight(1f),
-        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Rewind) }) {
-        Icon(
-          QuranIcons.FastRewind,
-          contentDescription = stringResource(R.string.audio_previous_ayah),
-          modifier = Modifier.width(40.dp)
-        )
+        modifier = Modifier.width(40.dp).weight(1f),
+        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Rewind) }
+      ) {
+        Icon(QuranIcons.FastRewind, contentDescription = stringResource(R.string.audio_previous_ayah), modifier = Modifier.width(40.dp))
       }
 
       actionButton()
 
       IconButton(
-        modifier = Modifier
-          .width(40.dp)
-          .weight(1f),
-        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.FastForward) }) {
-        Icon(
-          QuranIcons.FastForward,
-          contentDescription = stringResource(R.string.audio_next_ayah),
-          modifier = Modifier.width(40.dp)
-        )
+        modifier = Modifier.width(40.dp).weight(1f),
+        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.FastForward) }
+      ) {
+        Icon(QuranIcons.FastForward, contentDescription = stringResource(R.string.audio_next_ayah), modifier = Modifier.width(40.dp))
       }
 
       val infinity = stringResource(id = com.quran.mobile.common.ui.core.R.string.infinity)
@@ -111,16 +132,8 @@ internal fun AudioBar(
         values = REPEAT_VALUES,
         value = state.repeat,
         defaultValue = 0,
-        modifier = Modifier
-          .width(40.dp)
-          .weight(1f),
-        format = {
-          if (it > -1) {
-            it.toString()
-          } else {
-            infinity
-          }
-        }
+        modifier = Modifier.width(40.dp).weight(1f),
+        format = { if (it > -1) it.toString() else infinity }
       ) {
         sink(AudioBarUiEvent.CommonPlaybackEvent.SetRepeat(it))
       }
@@ -131,19 +144,16 @@ internal fun AudioBar(
         values = SPEED_VALUES,
         value = state.speed,
         defaultValue = 1.0f,
-        modifier = Modifier
-          .width(40.dp)
-          .weight(1f),
+        modifier = Modifier.width(40.dp).weight(1f),
         format = { it.toString() }
       ) {
         sink(AudioBarUiEvent.CommonPlaybackEvent.SetSpeed(it))
       }
 
       IconButton(
-        modifier = Modifier
-          .width(40.dp)
-          .weight(1f),
-        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.ShowSettings) }) {
+        modifier = Modifier.width(40.dp).weight(1f),
+        onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.ShowSettings) }
+      ) {
         Icon(QuranIcons.Settings, contentDescription = stringResource(R.string.audio_options))
       }
     }
@@ -158,10 +168,7 @@ private val SPEED_VALUES = listOf(0.5f, 0.75f, 1.0f, 1.25f, 1.5f)
 private fun PlayingAudioBarPreview() {
   QuranTheme {
     PlayingAudioBar(
-      state = AudioBarState.Playing(
-        repeat = 0,
-        speed = 1.0f
-      ),
+      state = AudioBarState.Playing(repeat = 0, speed = 1.0f),
       eventSink = {},
       playbackEventSink = {}
     )
@@ -173,10 +180,7 @@ private fun PlayingAudioBarPreview() {
 private fun PausedAudioBarPreview() {
   QuranTheme {
     PausedAudioBar(
-      state = AudioBarState.Paused(
-        repeat = 1,
-        speed = 0.5f
-      ),
+      state = AudioBarState.Paused(repeat = 1, speed = 0.5f),
       eventSink = {},
       pausedEventSink = {}
     )
