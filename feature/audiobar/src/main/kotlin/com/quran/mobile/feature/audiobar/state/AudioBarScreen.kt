@@ -4,11 +4,15 @@ internal sealed class AudioBarState {
   sealed class ActivePlayback : AudioBarState() {
     abstract val repeat: Int
     abstract val speed: Float
+    abstract val progress: Float
+    abstract val seekable: Boolean
   }
 
   data class Playing(
     override val repeat: Int,
-    override val speed: Float
+    override val speed: Float,
+    override val progress: Float = 0f,
+    override val seekable: Boolean = false
   ) : ActivePlayback()
 
   data class Paused(
@@ -67,6 +71,7 @@ internal sealed class AudioBarUiEvent(val audioBarEvent: AudioBarEvent) {
     data object Rewind : CommonPlaybackEvent(AudioBarEvent.Rewind)
     data object FastForward : CommonPlaybackEvent(AudioBarEvent.FastForward)
     data class SetSpeed(val speed: Float) : CommonPlaybackEvent(AudioBarEvent.SetSpeed(speed))
+    data class SeekTo(val progress: Float) : CommonPlaybackEvent(AudioBarEvent.SeekTo(progress))
     data class SetRepeat(val repeat: Int) : CommonPlaybackEvent(AudioBarEvent.SetRepeat(repeat))
     data object ShowSettings : CommonPlaybackEvent(AudioBarEvent.ShowSettings)
   }
