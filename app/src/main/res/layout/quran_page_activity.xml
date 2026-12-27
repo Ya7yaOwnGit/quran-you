@@ -57,8 +57,8 @@
       app:iconTint="?attr/colorOnPrimary"
       app:iconSize="24dp"
       app:cornerRadius="17dp"
-      app:insetTop="0dp"
-      app:insetBottom="0dp" />
+      android:insetTop="0dp"
+      android:insetBottom="0dp" />
 
   <com.quran.mobile.feature.audiobar.AudioBarWrapper
       android:id="@+id/audio_area"
