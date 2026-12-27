@@ -2,33 +2,29 @@ package com.quran.mobile.feature.audiobar.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.VerticalDivider
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.quran.labs.androidquran.common.ui.core.QuranIcons
 import com.quran.labs.androidquran.common.ui.core.QuranTheme
 import com.quran.mobile.feature.audiobar.R
 import com.quran.mobile.feature.audiobar.state.AudioBarUiEvent
+
+private val ControlShape = RoundedCornerShape(14.dp)
 
 @Composable
 internal fun RecitationListeningAudioBar(
@@ -37,7 +33,10 @@ internal fun RecitationListeningAudioBar(
   modifier: Modifier = Modifier
 ) {
   RecitationAudioBar(eventSink, true, modifier = modifier) {
-    IconButton(onClick = { listeningEventSink(AudioBarUiEvent.RecitationListeningEvent.HideVerses) }) {
+    FilledTonalIconButton(
+      onClick = { listeningEventSink(AudioBarUiEvent.RecitationListeningEvent.HideVerses) },
+      shape = ControlShape
+    ) {
       Icon(QuranIcons.MenuBook, contentDescription = stringResource(R.string.audio_toggle_verses))
     }
   }
@@ -50,11 +49,17 @@ internal fun RecitationPlayingAudioBar(
   modifier: Modifier = Modifier
 ) {
   RecitationAudioBar(eventSink, false, modifier = modifier) {
-    IconButton(onClick = { playingEventSink(AudioBarUiEvent.RecitationPlayingEvent.EndSession) }) {
+    FilledTonalIconButton(
+      onClick = { playingEventSink(AudioBarUiEvent.RecitationPlayingEvent.EndSession) },
+      shape = ControlShape
+    ) {
       Icon(QuranIcons.Close, contentDescription = stringResource(R.string.audio_end_recitation))
     }
 
-    IconButton(onClick = { playingEventSink(AudioBarUiEvent.RecitationPlayingEvent.PauseRecitation) }) {
+    FilledTonalIconButton(
+      onClick = { playingEventSink(AudioBarUiEvent.RecitationPlayingEvent.PauseRecitation) },
+      shape = ControlShape
+    ) {
       Icon(QuranIcons.Pause, contentDescription = stringResource(R.string.audio_pause))
     }
   }
@@ -67,11 +72,17 @@ internal fun RecitationStoppedAudioBar(
   modifier: Modifier = Modifier
 ) {
   RecitationAudioBar(eventSink, false, modifier = modifier) {
-    IconButton(onClick = { stoppedEventSink(AudioBarUiEvent.RecitationStoppedEvent.EndSession) }) {
+    FilledTonalIconButton(
+      onClick = { stoppedEventSink(AudioBarUiEvent.RecitationStoppedEvent.EndSession) },
+      shape = ControlShape
+    ) {
       Icon(QuranIcons.Close, contentDescription = stringResource(R.string.audio_end_recitation))
     }
 
-    IconButton(onClick = { stoppedEventSink(AudioBarUiEvent.RecitationStoppedEvent.PlayRecitation) }) {
+    FilledTonalIconButton(
+      onClick = { stoppedEventSink(AudioBarUiEvent.RecitationStoppedEvent.PlayRecitation) },
+      shape = ControlShape
+    ) {
       Icon(QuranIcons.PlayArrow, contentDescription = stringResource(R.string.audio_play))
     }
   }
@@ -86,39 +97,39 @@ internal fun RecitationAudioBar(
 ) {
   Row(
     verticalAlignment = Alignment.CenterVertically,
-    modifier = modifier.height(IntrinsicSize.Min)
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    modifier = modifier
   ) {
     actions()
 
-    VerticalDivider(thickness = Dp.Hairline)
-
     Spacer(modifier = Modifier.weight(1f))
 
-    VerticalDivider(thickness = Dp.Hairline)
-
-    IconButton(onClick = { eventSink(AudioBarUiEvent.CommonRecordingEvent.Transcript) }) {
+    FilledTonalIconButton(
+      onClick = { eventSink(AudioBarUiEvent.CommonRecordingEvent.Transcript) },
+      shape = ControlShape
+    ) {
       Icon(QuranIcons.Chat, contentDescription = stringResource(R.string.audio_recitation_transcript))
     }
 
-    VerticalDivider(thickness = Dp.Hairline)
-
     Box(
       modifier = Modifier
-        .minimumInteractiveComponentSize()
-        .size(40.dp)
-        .clip(CircleShape)
-        .background(color = Color.Transparent)
+        .size(48.dp)
+        .clip(ControlShape)
+        .background(
+          if (isRecitationActive) MaterialTheme.colorScheme.primaryContainer
+          else MaterialTheme.colorScheme.surfaceContainerHighest
+        )
         .combinedClickable(
           role = Role.Button,
           onClick = { eventSink(AudioBarUiEvent.CommonRecordingEvent.Recitation) },
-          onLongClick = { eventSink(AudioBarUiEvent.CommonRecordingEvent.RecitationLongPress) },
+          onLongClick = { eventSink(AudioBarUiEvent.CommonRecordingEvent.RecitationLongPress) }
         ),
       contentAlignment = Alignment.Center
     ) {
       val tint = if (isRecitationActive) {
-        MaterialTheme.colorScheme.primary
+        MaterialTheme.colorScheme.onPrimaryContainer
       } else {
-        LocalContentColor.current
+        MaterialTheme.colorScheme.onSurface
       }
       val micLabel = if (isRecitationActive) R.string.audio_stop_reciting else R.string.audio_recite
       Icon(QuranIcons.Mic, contentDescription = stringResource(micLabel), tint = tint)
@@ -130,10 +141,7 @@ internal fun RecitationAudioBar(
 @Composable
 private fun RecitationListeningAudioBarPreview() {
   QuranTheme {
-    RecitationListeningAudioBar(
-      eventSink = {},
-      listeningEventSink = {},
-    )
+    RecitationListeningAudioBar(eventSink = {}, listeningEventSink = {})
   }
 }
 
@@ -141,10 +149,7 @@ private fun RecitationListeningAudioBarPreview() {
 @Composable
 private fun RecitationPlayingAudioBarPreview() {
   QuranTheme {
-    RecitationPlayingAudioBar(
-      eventSink = {},
-      playingEventSink = {},
-    )
+    RecitationPlayingAudioBar(eventSink = {}, playingEventSink = {})
   }
 }
 
@@ -152,9 +157,6 @@ private fun RecitationPlayingAudioBarPreview() {
 @Composable
 private fun RecitationStoppedAudioBarPreview() {
   QuranTheme {
-    RecitationStoppedAudioBar(
-      eventSink = {},
-      stoppedEventSink = {},
-    )
+    RecitationStoppedAudioBar(eventSink = {}, stoppedEventSink = {})
   }
 }
