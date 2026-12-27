@@ -41,6 +41,11 @@ import androidx.compose.foundation.layout.Box
 import kotlin.math.sin
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import com.quran.labs.androidquran.common.ui.core.QuranIcons
 import com.quran.labs.androidquran.common.ui.core.QuranTheme
 import com.quran.mobile.feature.audiobar.R
@@ -54,7 +59,7 @@ internal fun PlayingAudioBar(
   playbackEventSink: (AudioBarUiEvent.PlayingPlaybackEvent) -> Unit,
   modifier: Modifier = Modifier
 ) {
-  AudioBar(state, eventSink, modifier) {
+  AudioBar(state, eventSink, modifier, isPlaying = true) {
     ExpressivePlayPauseButton(
       isPlaying = true,
       contentDescription = stringResource(R.string.audio_pause),
@@ -70,7 +75,7 @@ internal fun PausedAudioBar(
   pausedEventSink: (AudioBarUiEvent.PausedPlaybackEvent) -> Unit,
   modifier: Modifier = Modifier
 ) {
-  AudioBar(state = state, eventSink, modifier = modifier) {
+  AudioBar(state = state, eventSink, modifier = modifier, isPlaying = false) {
     ExpressivePlayPauseButton(
       isPlaying = false,
       contentDescription = stringResource(R.string.audio_play),
@@ -97,7 +102,7 @@ private fun ExpressivePlayPauseButton(
   IconButton(
     onClick = onClick,
     modifier = Modifier
-      .size(52.dp)
+      .size(64.dp)
       .clip(
         RoundedCornerShape(
           topStart = corner.value.dp,
@@ -111,7 +116,8 @@ private fun ExpressivePlayPauseButton(
     Icon(
       imageVector = if (isPlaying) QuranIcons.Pause else QuranIcons.PlayArrow,
       contentDescription = contentDescription,
-      tint = MaterialTheme.colorScheme.onPrimaryContainer
+      tint = MaterialTheme.colorScheme.onPrimaryContainer,
+      modifier = Modifier.size(30.dp)
     )
   }
 }
@@ -120,8 +126,20 @@ private fun ExpressivePlayPauseButton(
 private fun WavySeekBar(
   progress: Float,
   enabled: Boolean,
+  isPlaying: Boolean,
   onSeek: (Float) -> Unit
 ) {
+  val waveTransition = rememberInfiniteTransition(label = "recitation-wave")
+  val animatedPhase by waveTransition.animateFloat(
+    initialValue = 0f,
+    targetValue = (2f * Math.PI).toFloat(),
+    animationSpec = infiniteRepeatable(
+      animation = tween(durationMillis = 1500, easing = LinearEasing),
+      repeatMode = RepeatMode.Restart
+    ),
+    label = "wave-phase"
+  )
+  val wavePhase = if (isPlaying) animatedPhase else 0f
   var sliderValue by remember { mutableFloatStateOf(progress.coerceIn(0f, 1f)) }
   var isDragging by remember { mutableStateOf(false) }
   LaunchedEffect(progress) {
@@ -148,7 +166,7 @@ private fun WavySeekBar(
         val endX = size.width * endFraction.coerceIn(0f, 1f)
         for (step in 0..120) {
           val x = endX * step / 120f
-          val y = centerY + sin(x / size.width * 8f * Math.PI).toFloat() * amplitude
+          val y = centerY + sin(x / size.width * 8f * Math.PI + wavePhase).toFloat() * amplitude
           if (step == 0) path.moveTo(x, y) else path.lineTo(x, y)
         }
         return path
@@ -191,6 +209,7 @@ internal fun AudioBar(
   state: AudioBarState.ActivePlayback,
   sink: (AudioBarUiEvent.CommonPlaybackEvent) -> Unit,
   modifier: Modifier = Modifier,
+  isPlaying: Boolean,
   actionButton: @Composable RowScope.() -> Unit
 ) {
   CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -198,10 +217,11 @@ internal fun AudioBar(
       WavySeekBar(
         progress = state.progress,
         enabled = state.seekable,
+        isPlaying = isPlaying,
         onSeek = { sink(AudioBarUiEvent.CommonPlaybackEvent.SeekTo(it)) }
       )
       Row(
-        horizontalArrangement = Arrangement.SpaceEvenly,
+        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
       ) {
@@ -220,8 +240,6 @@ internal fun AudioBar(
         ) {
           Icon(QuranIcons.FastRewind, contentDescription = stringResource(R.string.audio_previous_ayah))
         }
-
-        actionButton()
 
         FilledTonalIconButton(
           modifier = Modifier.weight(1f),
@@ -263,6 +281,8 @@ internal fun AudioBar(
         ) {
           Icon(QuranIcons.Settings, contentDescription = stringResource(R.string.audio_options))
         }
+
+        actionButton()
       }
     }
   }

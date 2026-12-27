@@ -18,6 +18,7 @@ class JuzView(
 ) : Drawable() {
 
   private var radius = 0
+  private val itemGap = 2f * context.resources.displayMetrics.density
   private var circleY = 0
   private val percentage: Int
   private var textOffset = 0f
@@ -74,7 +75,9 @@ class JuzView(
     super.setBounds(left, top, right, bottom)
     radius = 0
     circleY = (top + bottom) / 2
-    progressRect = RectF(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat())
+    progressRect = RectF(
+      left + itemGap, top + itemGap, right - itemGap, bottom - itemGap
+    )
   }
 
   override fun draw(canvas: Canvas) {

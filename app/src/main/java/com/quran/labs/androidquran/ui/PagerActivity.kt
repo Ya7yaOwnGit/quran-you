@@ -1,8 +1,6 @@
 package com.quran.labs.androidquran.ui
 
 import android.Manifest
-import android.app.SearchManager
-import android.content.ComponentName
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.SharedPreferences
@@ -31,7 +29,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.SearchView
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.color.MaterialColors
 import androidx.appcompat.widget.Toolbar
 import androidx.core.app.ActivityCompat
 import androidx.core.content.res.ResourcesCompat
@@ -194,6 +193,8 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
   AudioBarInjector, AyahBookmarkWrapperInjector, ReadingBookmarkSheetWrapperInjector,
   ActivityCompat.OnRequestPermissionsResultCallback, AudioPresenterScreen,
   ReadingBookmarkPresenter.Screen {
+  private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
+
   private var lastPopupTime: Long = 0
   private var isActionBarHidden = true
   private var shouldReconnect = false
@@ -1169,14 +1170,29 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     val inflater = menuInflater
     inflater.inflate(R.menu.quran_menu, menu)
     val item = menu.findItem(R.id.search)
-    val searchView = item.actionView as SearchView
-    val searchManager = getSystemService(SEARCH_SERVICE) as SearchManager
-    searchView.queryHint = getString(R.string.search_hint)
-    searchView.setSearchableInfo(
-      searchManager.getSearchableInfo(
-        ComponentName(this, SearchActivity::class.java)
+    val searchButton = MaterialButton(this).apply {
+      layoutParams = ViewGroup.LayoutParams(dp(48), dp(48))
+      setIconResource(R.drawable.ic_ab_search)
+      iconSize = dp(24)
+      iconPadding = 0
+      cornerRadius = dp(16)
+      insetTop = 0
+      insetBottom = 0
+      minWidth = dp(48)
+      minHeight = dp(48)
+      contentDescription = getString(R.string.menu_search)
+      backgroundTintList = android.content.res.ColorStateList.valueOf(
+        MaterialColors.getColor(this@PagerActivity, com.google.android.material.R.attr.colorPrimary, "PagerActivity")
       )
-    )
+      iconTint = android.content.res.ColorStateList.valueOf(
+        MaterialColors.getColor(this@PagerActivity, com.google.android.material.R.attr.colorOnPrimary, "PagerActivity")
+      )
+      setOnClickListener {
+        startActivity(Intent(this@PagerActivity, SearchActivity::class.java))
+      }
+    }
+    item.actionView = searchButton
+    item.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
 
     val bookmarkItem = menu.findItem(R.id.favorite_item)
     (bookmarkItem.actionView as PageBookmarkWrapper).bind(
