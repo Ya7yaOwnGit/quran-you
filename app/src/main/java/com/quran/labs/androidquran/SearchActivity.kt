@@ -71,6 +71,7 @@ class SearchActivity : AppCompatActivity(), SimpleDownloadListener,
   private var viewIntentJob: Job? = null
 
   private lateinit var messageView: TextView
+  private lateinit var loadingIndicator: View
   private lateinit var warningView: TextView
   private lateinit var buttonGetTranslations: Button
 
@@ -102,6 +103,7 @@ class SearchActivity : AppCompatActivity(), SimpleDownloadListener,
     (application as QuranApplication)
       .applicationComponent.inject(this)
     setContentView(R.layout.search)
+    loadingIndicator = findViewById(R.id.search_loading_indicator)
 
     val root = findViewById<ViewGroup>(R.id.root)
     ViewCompat.setOnApplyWindowInsetsListener(root) { _, windowInsets ->
@@ -246,6 +248,7 @@ class SearchActivity : AppCompatActivity(), SimpleDownloadListener,
   }
 
   override fun onLoadFinished(loader: Loader<Cursor?>, cursor: Cursor?) {
+    loadingIndicator.visibility = View.GONE
     val containsArabic = QuranUtils.doesStringContainArabic(query)
     val missingArabicDatabase = containsArabic &&
         !quranFileUtils.hasTranslation(QuranDataProvider.QURAN_ARABIC_DATABASE)
@@ -309,6 +312,7 @@ class SearchActivity : AppCompatActivity(), SimpleDownloadListener,
   }
 
   override fun onLoaderReset(loader: Loader<Cursor?>) {
+    loadingIndicator.visibility = View.GONE
     adapter?.swapCursor(null)
   }
 
@@ -391,6 +395,7 @@ class SearchActivity : AppCompatActivity(), SimpleDownloadListener,
   }
 
   private fun showResults(query: String?) {
+    loadingIndicator.visibility = View.VISIBLE
     val args = Bundle()
     args.putString(EXTRA_QUERY, query)
     LoaderManager.getInstance<SearchActivity?>(this).restartLoader<Cursor?>(0, args, this)

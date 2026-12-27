@@ -2,7 +2,6 @@ package com.quran.labs.androidquran.ui.fragment
 
 import android.app.Activity
 import android.app.Dialog
-import android.app.ProgressDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -15,8 +14,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import android.widget.TextView
 import androidx.annotation.StringRes
-import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
@@ -341,7 +341,7 @@ class QuranAdvancedSettingsFragment : PreferenceFragmentCompat() {
   ) {
     val context: Context? = activity
     if (context != null) {
-      val b = AlertDialog.Builder(context)
+      val b = MaterialAlertDialogBuilder(context)
         .setTitle(R.string.warning)
         .setMessage(message)
         .setPositiveButton(R.string.dialog_ok) { currentDialog: DialogInterface, _: Int ->
@@ -376,10 +376,13 @@ class QuranAdvancedSettingsFragment : PreferenceFragmentCompat() {
     val context = context
     if (context != null) {
       lifecycle.coroutineScope.launch {
-        val progressDialog: ProgressDialog = ProgressDialog(activity).apply {
-          setMessage(appContext.getString(R.string.prefs_copying_app_files))
-          setCancelable(false)
-        }
+        val progressView = LayoutInflater.from(context).inflate(R.layout.dialog_progress_m3, null)
+        progressView.findViewById<TextView>(R.id.progress_message).text =
+          appContext.getString(R.string.prefs_copying_app_files)
+        val progressDialog = MaterialAlertDialogBuilder(context)
+          .setView(progressView)
+          .setCancelable(false)
+          .create()
         progressDialog.show()
         dialog = progressDialog
 

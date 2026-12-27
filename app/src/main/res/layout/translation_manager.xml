@@ -1,21 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/root"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="?attr/colorSurface">
 
-  <androidx.appcompat.widget.Toolbar
+  <com.google.android.material.appbar.MaterialToolbar
       android:id="@+id/toolbar"
+      style="@style/ToolBarArea"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
+      android:layout_height="?attr/actionBarSize"
       android:theme="@style/ToolbarStyle"
-      android:background="?attr/colorPrimary"/>
+      android:background="?attr/colorSurface"
+      app:popupTheme="@style/ThemeOverlay.Material3"
+      app:titleTextAppearance="@style/ToolbarTitleText" />
 
   <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
       android:id="@+id/translation_swipe_refresh"
       android:layout_width="match_parent"
-      android:layout_height="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
       android:keepScreenOn="true">
 
     <androidx.recyclerview.widget.RecyclerView
@@ -23,6 +29,10 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:scrollbars="vertical" />
+        android:scrollbars="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp" />
   </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 </LinearLayout>

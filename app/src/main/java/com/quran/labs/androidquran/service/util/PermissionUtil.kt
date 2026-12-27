@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.quran.labs.androidquran.R
@@ -48,7 +49,7 @@ object PermissionUtil {
     onAccept: (() -> Unit),
     onDecline: (() -> Unit)
   ): AlertDialog {
-    val builder = AlertDialog.Builder(context)
+    val builder = MaterialAlertDialogBuilder(context)
     builder.setMessage(R.string.post_notification_permission)
       .setPositiveButton(R.string.downloadPrompt_ok) { dialog, _ ->
         dialog.dismiss()

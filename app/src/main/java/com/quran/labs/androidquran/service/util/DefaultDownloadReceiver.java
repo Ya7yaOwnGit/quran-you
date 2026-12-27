@@ -1,6 +1,7 @@
 package com.quran.labs.androidquran.service.util;
 
-import android.app.ProgressDialog;
+import android.view.LayoutInflater;
+import android.widget.TextView;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -8,6 +9,9 @@ import android.content.Intent;
 import android.os.Handler;
 import android.os.Message;
 
+import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.quran.labs.androidquran.R;
 import com.quran.labs.androidquran.service.QuranDownloadService;
 
@@ -18,7 +22,9 @@ public class DefaultDownloadReceiver extends BroadcastReceiver {
 
   private final int mDownloadType;
   private SimpleDownloadListener mListener;
-  private ProgressDialog mProgressDialog;
+  private AlertDialog mProgressDialog;
+  private TextView mProgressMessage;
+  private LinearProgressIndicator mProgressIndicator;
   private final Context mContext;
   private boolean mDidReceiveBroadcast;
   private boolean mCanCancelDownload;
@@ -146,6 +152,8 @@ public class DefaultDownloadReceiver extends BroadcastReceiver {
         // no op
       }
       mProgressDialog = null;
+      mProgressMessage = null;
+      mProgressIndicator = null;
     }
   }
 
@@ -162,20 +170,30 @@ public class DefaultDownloadReceiver extends BroadcastReceiver {
 
   private void makeProgressDialog() {
     if (mProgressDialog == null) {
-      mProgressDialog = new ProgressDialog(mContext);
-      mProgressDialog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
-      mProgressDialog.setCancelable(mCanCancelDownload);
-      mProgressDialog.setCanceledOnTouchOutside(false);
+      android.view.View content = LayoutInflater.from(mContext)
+          .inflate(R.layout.dialog_download_progress_m3, null);
+      mProgressMessage = content.findViewById(R.id.download_progress_message);
+      mProgressIndicator = content.findViewById(R.id.download_progress_indicator);
+      mProgressMessage.setText(R.string.downloading_message);
+
+      MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(mContext)
+          .setTitle(com.quran.mobile.common.download.R.string.downloading)
+          .setView(content)
+          .setCancelable(mCanCancelDownload);
+
       if (mCanCancelDownload) {
-        mProgressDialog.setOnCancelListener(dialog -> cancelDownload());
-        mProgressDialog.setButton(DialogInterface.BUTTON_NEGATIVE,
-            mContext.getString(com.quran.mobile.common.ui.core.R.string.cancel),
+        builder.setNegativeButton(
+            com.quran.mobile.common.ui.core.R.string.cancel,
             (dialog, which) -> cancelDownload());
       }
 
-      mProgressDialog.setTitle(com.quran.mobile.common.download.R.string.downloading);
-      mProgressDialog.setMessage(mContext.getString(
-          R.string.downloading_message));
+      mProgressDialog = builder.create();
+      mProgressDialog.setCanceledOnTouchOutside(false);
+      mProgressDialog.setOnCancelListener(dialog -> {
+        if (mCanCancelDownload) {
+          cancelDownload();
+        }
+      });
     }
   }
 
@@ -195,15 +213,14 @@ public class DefaultDownloadReceiver extends BroadcastReceiver {
         mProgressDialog.show();
       }
       if (progress == -1) {
-        int titleId = com.quran.mobile.common.download.R.string.downloading;
-        mProgressDialog.setIndeterminate(true);
-        mProgressDialog.setMessage(mContext.getString(titleId));
+        mProgressIndicator.setIndeterminate(true);
+        mProgressMessage.setText(
+            com.quran.mobile.common.download.R.string.downloading);
         return;
       }
 
-      mProgressDialog.setIndeterminate(false);
-      mProgressDialog.setMax(100);
-      mProgressDialog.setProgress(progress);
+      mProgressIndicator.setIndeterminate(false);
+      mProgressIndicator.setProgressCompat(progress, true);
 
       DecimalFormat df = new DecimalFormat("###.00");
       int mb = 1024 * 1024;
@@ -225,7 +242,7 @@ public class DefaultDownloadReceiver extends BroadcastReceiver {
         message = String.format(mContext.getString(com.quran.mobile.feature.downloadmanager.R.string.download_sura_ayah_progress),
             currentSura, currentAyah);
       }
-      mProgressDialog.setMessage(message);
+      mProgressMessage.setText(message);
     }
   }
 
@@ -239,22 +256,18 @@ public class DefaultDownloadReceiver extends BroadcastReceiver {
         mProgressDialog.show();
       }
       if (progress == -1) {
-        int titleId = R.string.extracting_title;
-        mProgressDialog.setIndeterminate(true);
-        mProgressDialog.setMessage(mContext.getString(titleId));
+        mProgressIndicator.setIndeterminate(true);
+        mProgressMessage.setText(R.string.extracting_title);
         return;
       }
 
-      mProgressDialog.setIndeterminate(false);
-      mProgressDialog.setMax(100);
-      mProgressDialog.setProgress(progress);
-
-      mProgressDialog.setMessage(mContext.getString(R.string.extracting_title));
+      mProgressIndicator.setIndeterminate(false);
+      mProgressIndicator.setProgressCompat(progress, true);
 
       String message = String.format(
           mContext.getString(R.string.process_progress),
           processedFiles, totalFiles);
-      mProgressDialog.setMessage(message);
+      mProgressMessage.setText(message);
     }
   }
 
@@ -266,7 +279,7 @@ public class DefaultDownloadReceiver extends BroadcastReceiver {
       if (!mProgressDialog.isShowing()) {
         mProgressDialog.show();
       }
-      mProgressDialog.setMessage(mContext.getString(msgId));
+      mProgressMessage.setText(msgId);
     }
   }
 
@@ -275,6 +288,8 @@ public class DefaultDownloadReceiver extends BroadcastReceiver {
     if (mListener == null && mProgressDialog != null) {
       mProgressDialog.dismiss();
       mProgressDialog = null;
+      mProgressMessage = null;
+      mProgressIndicator = null;
     } else if (mListener != null) {
       makeProgressDialog();
     }

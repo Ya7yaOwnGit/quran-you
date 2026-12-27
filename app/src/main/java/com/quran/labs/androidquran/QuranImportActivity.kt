@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import com.quran.data.model.bookmark.BookmarkData
@@ -58,7 +59,7 @@ class QuranImportActivity : AppCompatActivity(), ActivityCompat.OnRequestPermiss
       R.string.import_data_with_reading_bookmarks
     }
     val dialogMessage = getString(messageId, bookmarkData.bookmarks.size, bookmarkData.tags.size)
-    val builder = AlertDialog.Builder(this).apply {
+    val builder = MaterialAlertDialogBuilder(this).apply {
       setMessage(dialogMessage)
       setPositiveButton(R.string.import_data) { _, _ ->
         presenter.importData(bookmarkData)
@@ -83,7 +84,7 @@ class QuranImportActivity : AppCompatActivity(), ActivityCompat.OnRequestPermiss
   }
 
   private fun showErrorInternal(@StringRes messageId: Int) {
-    val builder = AlertDialog.Builder(this).apply {
+    val builder = MaterialAlertDialogBuilder(this).apply {
       setMessage(messageId)
       setPositiveButton(android.R.string.ok) { _, _ -> finish() }
     }

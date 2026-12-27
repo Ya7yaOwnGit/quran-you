@@ -29,6 +29,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.Toolbar
@@ -961,7 +962,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
 
   fun showGetRequiredFilesDialog() {
     if (canShowUi() && promptDialog == null) {
-      val builder = AlertDialog.Builder(this)
+      val builder = MaterialAlertDialogBuilder(this)
       builder.setMessage(R.string.download_extra_data)
         .setPositiveButton(
           R.string.downloadPrompt_ok
@@ -1913,7 +1914,7 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
       startingSuraList
     }
 
-    val builder = AlertDialog.Builder(this)
+    val builder = MaterialAlertDialogBuilder(this)
       .setTitle(getString(R.string.playback_prompt_title))
       .setAdapter(adapter) { dialog: DialogInterface, i: Int ->
         if (i == 0) {

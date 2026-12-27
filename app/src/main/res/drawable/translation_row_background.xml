@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_activated="true">
-      <shape>
-        <solid android:color="@color/accent_color_dark" />
-      </shape>
-    </item>
-    <item android:state_pressed="true" android:drawable="@color/ripple_dark"/>
-    <item android:drawable="@drawable/abc_item_background_holo_dark" />
+  <item android:state_activated="true">
+    <shape android:shape="rectangle">
+      <corners android:radius="12dp" />
+      <solid android:color="?attr/colorSecondaryContainer" />
+    </shape>
+  </item>
+  <item android:drawable="@drawable/quran_row_ripple" />
 </selector>

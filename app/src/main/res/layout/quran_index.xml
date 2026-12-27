@@ -4,34 +4,46 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="?attr/colorSurface">
 
   <LinearLayout
       android:id="@+id/toolbar_area"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:orientation="vertical"
-      android:background="@color/toolbar">
-
-    <androidx.appcompat.widget.Toolbar
+      android:background="?attr/colorSurface">
+    <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         style="@style/ToolBarArea"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:theme="@style/ToolbarStyle"
-        app:popupTheme="@style/ThemeOverlay.AppCompat"
+        app:popupTheme="@style/ThemeOverlay.Material3Expressive"
         app:subtitleTextAppearance="@style/ToolbarSubtitleText"
         app:titleTextAppearance="@style/ToolbarTitleText" />
-
-    <com.quran.labs.androidquran.view.SlidingTabLayout
-        android:id="@+id/indicator"
-        style="@style/ToolBarArea"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
   </LinearLayout>
 
   <com.quran.labs.androidquran.view.QuranViewPager
       android:id="@+id/index_pager"
       android:layout_width="match_parent"
-      android:layout_height="match_parent" />
+      android:layout_height="0dp"
+      android:layout_weight="1" />
+
+  <FrameLayout
+      android:id="@+id/bottom_navigation_container"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:paddingStart="16dp"
+      android:paddingTop="8dp"
+      android:paddingEnd="16dp"
+      android:paddingBottom="8dp"
+      android:clipChildren="false"
+      android:clipToPadding="false">
+    <com.quran.labs.androidquran.view.ExpressiveBottomNavigation
+        android:id="@+id/bottom_navigation"
+        android:layout_width="wrap_content"
+        android:layout_height="64dp"
+        android:layout_gravity="center" />
+  </FrameLayout>
 </LinearLayout>

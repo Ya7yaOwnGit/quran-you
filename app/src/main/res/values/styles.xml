@@ -3,30 +3,30 @@
 
   <style name="TitleText">
     <item name="android:textSize">16sp</item>
-    <item name="android:textColor">@color/title_color</item>
+    <item name="android:textColor">?attr/colorOnSurface</item>
     <item name="android:lines">1</item>
     <item name="android:maxLines">1</item>
   </style>
 
   <style name="ToolBarArea">
-    <item name="android:elevation">4dp</item>
+    <item name="android:elevation">0dp</item>
   </style>
 
-  <style name="ToolbarStyle" parent="ThemeOverlay.AppCompat.DayNight.ActionBar">
-    <item name="iconTint">@color/toolbar_icon_tint</item>
-    <item name="android:textColorPrimary">@color/toolbar_text</item>
-    <item name="android:textColorSecondary">@color/toolbar_secondary_text</item>
+  <style name="ToolbarStyle" parent="ThemeOverlay.Material3">
+    <item name="iconTint">?attr/colorOnSurface</item>
+    <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+    <item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>
   </style>
 
-  <style name="ToolbarTitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Title" />
+  <style name="ToolbarTitleText" parent="TextAppearance.Material3.TitleLarge" />
 
-  <style name="ToolbarSubtitleText" parent="TextAppearance.Widget.AppCompat.Toolbar.Subtitle" />
+  <style name="ToolbarSubtitleText" parent="TextAppearance.Material3.BodyMedium" />
 
   <style name="NotificationText" parent="android:TextAppearance.StatusBar.EventContent" />
 
   <style name="NotificationTitle" parent="android:TextAppearance.StatusBar.EventContent.Title" />
 
-  <style name="QuranDialogTheme" parent="Theme.AppCompat.DayNight.Dialog.Alert">
+  <style name="QuranDialogTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="android:backgroundDimAmount">0.3</item>
   </style>
@@ -50,13 +50,13 @@
   </style>
 
   <style name="PageTypeTitle">
-    <item name="android:textColor">@android:color/white</item>
+    <item name="android:textColor">?attr/colorOnSurface</item>
     <item name="android:textSize">18sp</item>
     <item name="android:textStyle">bold</item>
   </style>
 
   <style name="PageTypeDescription">
-    <item name="android:textColor">#aaaaaa</item>
+    <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     <item name="android:textSize">16sp</item>
   </style>
 
@@ -71,8 +71,13 @@
   </style>
 
   <style name="PanelLabel">
-    <item name="android:textColor">@color/panel_label</item>
-    <item name="android:textSize">16sp</item>
+    <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    <item name="android:textSize">14sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+
+  <style name="QuranSpinnerStyle" parent="Widget.AppCompat.Spinner">
+    <item name="android:popupBackground">@drawable/m3_dropdown_background</item>
   </style>
 
   <style name="SherlockDropDownItem">
@@ -83,8 +88,8 @@
   </style>
 
   <style name="SherlockDropDownItemText">
-    <item name="android:textColor">@color/sherlock_primary_text_disable</item>
-    <item name="android:textSize">16sp</item>
+    <item name="android:textColor">?attr/colorOnSurface</item>
+    <item name="android:textSize">14sp</item>
     <item name="android:textStyle">normal</item>
   </style>
 
@@ -95,8 +100,8 @@
   </style>
 
   <style name="SherlockSpinnerItemText">
-    <item name="android:textColor">@color/sherlock_primary_text</item>
-    <item name="android:textSize">16sp</item>
+    <item name="android:textColor">?attr/colorOnSurface</item>
+    <item name="android:textSize">14sp</item>
     <item name="android:textStyle">normal</item>
   </style>
 

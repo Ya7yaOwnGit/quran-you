@@ -1,50 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-  <style name="Quran" parent="Theme.AppCompat">
-    <item name="quranAccent">@color/accent_navy_gold</item>
+  <style name="Quran" parent="Theme.Material3Expressive.DayNight">
+    <item name="colorSurface">@color/surface</item>
+    <item name="colorOnSurface">@color/title_color</item>
+    <item name="colorOnSurfaceVariant">@color/sura_details_color</item>
+    <item name="colorPrimary">@color/accent_navy_gold</item>
+    <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
-    <item name="spinnerStyle">?attr/actionDropDownStyle</item>
+    <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
+    <item name="spinnerStyle">@style/QuranSpinnerStyle</item>
     <item name="spinnerDropDownItemStyle">@style/SherlockDropDownItem</item>
     <item name="spinnerItemStyle">@style/SherlockSpinnerItem</item>
   </style>
 
-  <style name="QuranToolBar" parent="Theme.AppCompat.DayNight.NoActionBar">
-    <item name="android:windowBackground">@color/surface</item>
-    <item name="quranAccent">@color/accent_navy_gold</item>
+  <style name="QuranToolBar" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+    <item name="colorSurface">@color/surface</item>
+    <item name="colorOnSurface">@color/title_color</item>
+    <item name="colorOnSurfaceVariant">@color/sura_details_color</item>
+    <item name="colorPrimary">@color/accent_navy_gold</item>
+    <item name="android:windowBackground">?attr/colorSurface</item>
+    <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
-    <item name="windowActionModeOverlay">true</item>
-    <item name="spinnerStyle">?attr/actionDropDownStyle</item>
+    <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
+    <item name="spinnerStyle">@style/QuranSpinnerStyle</item>
     <item name="spinnerDropDownItemStyle">@style/SherlockDropDownItem</item>
     <item name="spinnerItemStyle">@style/SherlockSpinnerItem</item>
   </style>
 
-  <style name="QuranToolBarDayNight" parent="Theme.AppCompat.DayNight.NoActionBar">
-    <item name="android:windowBackground">@color/surface</item>
-    <item name="actionModeBackground">@color/toolbar</item>
-    <item name="quranAccent">@color/accent_navy_gold</item>
+  <style name="QuranToolBarDayNight" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+    <item name="colorSurface">@color/surface</item>
+    <item name="colorOnSurface">@color/title_color</item>
+    <item name="colorOnSurfaceVariant">@color/sura_details_color</item>
+    <item name="colorPrimary">@color/accent_navy_gold</item>
+    <item name="android:windowBackground">?attr/colorSurface</item>
+    <item name="actionModeBackground">?attr/colorSurface</item>
+    <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
-    <item name="colorPrimary">@color/toolbar</item>
-    <item name="iconTint">@color/icon_tint</item>
+    <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
+    <item name="iconTint">?attr/colorOnSurface</item>
     <item name="windowActionModeOverlay">true</item>
-    <item name="spinnerStyle">?attr/actionDropDownStyle</item>
+    <item name="spinnerStyle">@style/QuranSpinnerStyle</item>
     <item name="spinnerDropDownItemStyle">@style/SherlockDropDownItem</item>
     <item name="spinnerItemStyle">@style/SherlockSpinnerItem</item>
   </style>
 
   <style name="QuranToolBarActionButton" parent="Widget.AppCompat.ActionButton">
-    <item name="android:tint">@color/icon_tint</item>
+    <item name="android:tint">?attr/colorOnSurface</item>
   </style>
 
   <style name="QuranToolBar.Overlay">
     <item name="windowActionBarOverlay">true</item>
-    <item name="android:statusBarColor">@color/toolbar</item>
-    <item name="android:navigationBarColor">@color/toolbar</item>
+    <item name="android:statusBarColor">?attr/colorSurface</item>
+    <item name="android:navigationBarColor">?attr/colorSurface</item>
     <item name="actionButtonStyle">@style/QuranToolBarActionButton</item>
     <item name="actionModeCloseButtonStyle">@style/QuranToolBarActionButton</item>
   </style>
 
-  <style name="QuranDialog" parent="Theme.AppCompat.DayNight.Dialog">
+  <style name="QuranDialog" parent="Theme.Material3Expressive.DayNight.Dialog">
+    <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
     <item name="quranAccent">@color/accent_navy_gold</item>
     <item name="colorAccent">?attr/quranAccent</item>
   </style>

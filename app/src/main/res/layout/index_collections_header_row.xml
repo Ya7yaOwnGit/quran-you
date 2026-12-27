@@ -2,11 +2,11 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="48dp"
+    android:layout_height="52dp"
     android:background="@drawable/list_header_background"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="16dp"
+    android:paddingStart="20dp"
     android:paddingEnd="0dp">
 
   <TextView
@@ -16,8 +16,9 @@
       android:layout_weight="1"
       android:ellipsize="end"
       android:maxLines="1"
-      android:textColor="@color/header_text_color"
-      android:textSize="16sp" />
+      android:textColor="?attr/colorOnSurfaceVariant"
+      android:textSize="14sp"
+      android:textStyle="bold" />
 
   <ImageButton
       android:id="@+id/add_collection"
@@ -26,5 +27,5 @@
       android:background="?attr/selectableItemBackgroundBorderless"
       android:contentDescription="@string/ayahbookmark_new_collection"
       android:src="@drawable/ic_new"
-      app:tint="@color/accent_color" />
+      app:tint="?attr/colorPrimary" />
 </LinearLayout>

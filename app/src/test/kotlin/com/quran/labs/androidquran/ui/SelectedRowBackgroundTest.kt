@@ -6,6 +6,7 @@ import android.graphics.drawable.StateListDrawable
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.content.ContextCompat
 import com.google.common.truth.Truth.assertWithMessage
+import com.google.android.material.color.MaterialColors
 import com.quran.labs.androidquran.R
 import com.quran.labs.androidquran.base.TestApplication
 import org.junit.Test
@@ -18,11 +19,11 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 class SelectedRowBackgroundTest {
   @Test
-  fun `selected rows use the accent color`() = assertAccent()
+  fun `selected rows use semantic container colors`() = assertAccent()
 
   @Test
   @Config(qualifiers = "night")
-  fun `selected rows use the accent color at night`() = assertAccent()
+  fun `selected rows use semantic container colors at night`() = assertAccent()
 
   private fun assertAccent() {
     val context = ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.QuranToolBarDayNight)
@@ -40,7 +41,12 @@ class SelectedRowBackgroundTest {
         is GradientDrawable -> current.color?.defaultColor
         else -> null
       }
-      assertWithMessage(context.resources.getResourceEntryName(id)).that(color).isEqualTo(accent)
+      val expected = if (id == R.drawable.transparent_item_background) {
+        accent
+      } else {
+        MaterialColors.getColor(context, com.google.android.material.R.attr.colorSecondaryContainer, "SelectedRowBackgroundTest")
+      }
+      assertWithMessage(context.resources.getResourceEntryName(id)).that(color).isEqualTo(expected)
     }
   }
 }

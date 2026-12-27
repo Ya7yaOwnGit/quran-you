@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.viewpager.widget.PagerAdapter
 import androidx.viewpager.widget.ViewPager
@@ -55,12 +54,12 @@ class PageSelectAdapter(val inflater: LayoutInflater,
     view.findViewById<FloatingActionButton>(R.id.fab).setOnClickListener(listener)
 
     val image = view.findViewById<ImageView>(R.id.preview)
-    val progressBar = view.findViewById<ProgressBar>(R.id.progress_bar)
+    val loadingIndicator = view.findViewById<View>(R.id.progress_bar)
     if (data.previewImage != null) {
-      progressBar.visibility = View.GONE
+      loadingIndicator.visibility = View.GONE
       readImage(data.previewImage.path, WeakReference(image))
     } else {
-      progressBar.visibility = View.VISIBLE
+      loadingIndicator.visibility = View.VISIBLE
       image.setImageBitmap(null)
     }
   }

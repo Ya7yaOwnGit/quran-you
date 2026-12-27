@@ -20,7 +20,7 @@ import android.widget.Filter
 import android.widget.Filterable
 import android.widget.TextView
 import androidx.annotation.LayoutRes
-import androidx.appcompat.app.AlertDialog.Builder
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.fragment.app.DialogFragment
 import com.quran.common.search.SearchTextUtil
 import com.quran.data.core.QuranInfo
@@ -54,7 +54,7 @@ class JumpFragment : DialogFragment() {
     @SuppressLint("InflateParams")
     val layout = inflater.inflate(R.layout.jump_dialog, null)
 
-    val builder = Builder(activity, R.style.QuranDialogTheme)
+    val builder = MaterialAlertDialogBuilder(activity, R.style.QuranDialogTheme)
     builder.setTitle(activity.getString(R.string.menu_jump))
 
     // Sura chooser

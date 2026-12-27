@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <item name="nav_quran" type="id" />
+  <item name="nav_juz" type="id" />
+  <item name="nav_bookmarks" type="id" />
+  <item name="nav_notes" type="id" />
+</resources>

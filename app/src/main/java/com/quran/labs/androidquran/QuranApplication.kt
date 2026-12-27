@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.core.os.UserManagerCompat
 import androidx.work.Configuration
 import androidx.work.WorkManager
+import com.google.android.material.color.DynamicColors
 import com.quran.data.di.AppCoroutineScope
 import com.quran.labs.androidquran.common.audio.util.AudioDecoderCapabilities
 import com.quran.labs.androidquran.core.worker.QuranWorkerFactory
@@ -39,6 +40,9 @@ open class QuranApplication : Application(), QuranApplicationComponentProvider, 
 
   override fun onCreate() {
     super.onCreate()
+    // Apply Android 12+ wallpaper-derived colors to legacy View/AppCompat activities.
+    // DynamicColors is a no-op on older Android versions, which keep the resource fallback palette.
+    DynamicColors.applyToActivitiesIfAvailable(this)
     setupTimber()
     applicationComponent = initializeInjector()
     applicationComponent.inject(this)
