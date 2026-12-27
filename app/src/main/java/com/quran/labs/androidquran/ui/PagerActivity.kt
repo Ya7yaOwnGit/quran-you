@@ -1623,6 +1623,14 @@ class PagerActivity : AppCompatActivity(), AudioBarListener, OnBookmarkTagsUpdat
     )
   }
 
+  override fun onSeekTo(progress: Float) {
+    val intent = Intent(this, AudioService::class.java).apply {
+      action = AudioService.ACTION_SEEK_TO
+      putExtra(AudioService.EXTRA_SEEK_PROGRESS, progress.coerceIn(0f, 1f))
+    }
+    startService(intent)
+  }
+
   override fun setPlaybackSpeed(speed: Float) {
     val lastAudioRequest = audioStatusRepositoryBridge.audioRequest()
     if (lastAudioRequest != null) {
