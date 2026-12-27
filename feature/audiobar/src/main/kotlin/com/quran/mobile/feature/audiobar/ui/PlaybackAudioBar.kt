@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
@@ -115,7 +116,6 @@ private fun ExpressivePlayPauseButton(
 }
 
 @Composable
-@Composable
 private fun WavySeekBar(
   progress: Float,
   enabled: Boolean,
@@ -191,14 +191,16 @@ internal fun AudioBar(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
       ) {
-      IconButton(
+      FilledTonalIconButton(
+        shape = RoundedCornerShape(14.dp),
         modifier = Modifier.width(40.dp).weight(1f),
         onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Stop) }
       ) {
         Icon(QuranIcons.Stop, contentDescription = stringResource(R.string.audio_stop), modifier = Modifier.width(40.dp))
       }
 
-      IconButton(
+      FilledTonalIconButton(
+        shape = RoundedCornerShape(14.dp),
         modifier = Modifier.width(40.dp).weight(1f),
         onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Rewind) }
       ) {
@@ -207,7 +209,8 @@ internal fun AudioBar(
 
       actionButton()
 
-      IconButton(
+      FilledTonalIconButton(
+        shape = RoundedCornerShape(14.dp),
         modifier = Modifier.width(40.dp).weight(1f),
         onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.FastForward) }
       ) {
