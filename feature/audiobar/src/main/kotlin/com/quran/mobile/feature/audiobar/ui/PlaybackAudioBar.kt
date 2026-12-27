@@ -21,6 +21,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -121,7 +122,11 @@ private fun WavySeekBar(
   enabled: Boolean,
   onSeek: (Float) -> Unit
 ) {
-  var sliderValue by remember(progress) { mutableFloatStateOf(progress.coerceIn(0f, 1f)) }
+  var sliderValue by remember { mutableFloatStateOf(progress.coerceIn(0f, 1f)) }
+  var isDragging by remember { mutableStateOf(false) }
+  LaunchedEffect(progress) {
+    if (!isDragging) sliderValue = progress.coerceIn(0f, 1f)
+  }
   Box(
     modifier = Modifier
       .fillMaxWidth()
@@ -159,8 +164,14 @@ private fun WavySeekBar(
     }
     Slider(
       value = sliderValue,
-      onValueChange = { sliderValue = it },
-      onValueChangeFinished = { onSeek(sliderValue) },
+      onValueChange = {
+        isDragging = true
+        sliderValue = it
+      },
+      onValueChangeFinished = {
+        onSeek(sliderValue)
+        isDragging = false
+      },
       enabled = enabled,
       modifier = Modifier.fillMaxWidth(),
       colors = SliderDefaults.colors(
