@@ -2,6 +2,8 @@ package com.quran.labs.androidquran.ui.fragment
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.TypedValue
+import android.widget.TextView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,6 +12,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
+import androidx.recyclerview.widget.RecyclerView
 import com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
@@ -113,6 +116,18 @@ class QuranSettingsFragment : PreferenceFragmentCompat() {
     val view = super.onCreateView(inflater, container, savedInstanceState)
     val recyclerView = listView
     recyclerView.clipToPadding = false
+    recyclerView.addOnChildAttachStateChangeListener(
+      object : RecyclerView.OnChildAttachStateChangeListener {
+        override fun onChildViewAttachedToWindow(view: View) {
+          view.findViewById<TextView>(android.R.id.title)?.setTextSize(
+            TypedValue.COMPLEX_UNIT_SP,
+            14f
+          )
+        }
+
+        override fun onChildViewDetachedFromWindow(view: View) = Unit
+      }
+    )
     ViewCompat.setOnApplyWindowInsetsListener(recyclerView) { view, windowInsets ->
       val insets = windowInsets.getInsets(
         WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
