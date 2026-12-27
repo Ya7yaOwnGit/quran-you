@@ -204,7 +204,7 @@ class QuranListAdapter(
     val item = elements[pos]
     // Juz section headers sit between surahs; use a square Material surface
     // with a full-bleed ripple instead of the rounded card background.
-    holder.itemView.background = if (item.rowType == QuranRow.HEADER) {
+    holder.itemView.background = if (item.juzType != null || item.rowType == QuranRow.HEADER) {
       ContextCompat.getDrawable(context, R.drawable.list_header_background_square)
     } else {
       ContextCompat.getDrawable(context, R.drawable.list_header_background)
