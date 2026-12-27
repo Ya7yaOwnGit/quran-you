@@ -186,6 +186,7 @@ private fun WavySeekBar(
   }
 }
 
+@Composable
 internal fun AudioBar(
   state: AudioBarState.ActivePlayback,
   sink: (AudioBarUiEvent.CommonPlaybackEvent) -> Unit,
