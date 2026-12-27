@@ -133,12 +133,16 @@ class AudioBarPresenter @Inject constructor(
 
           PlaybackStatus.PLAYING -> AudioBarState.Playing(
             audioStatus.audioRequest.repeatInfo,
-            audioStatus.audioRequest.playbackSpeed
+            audioStatus.audioRequest.playbackSpeed,
+            audioStatus.progress,
+            audioStatus.seekable
           )
 
           PlaybackStatus.PAUSED -> AudioBarState.Paused(
             audioStatus.audioRequest.repeatInfo,
-            audioStatus.audioRequest.playbackSpeed
+            audioStatus.audioRequest.playbackSpeed,
+            audioStatus.progress,
+            audioStatus.seekable
           )
         }
       }
