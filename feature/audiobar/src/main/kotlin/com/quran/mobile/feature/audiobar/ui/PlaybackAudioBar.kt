@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -156,7 +157,7 @@ private fun WavySeekBar(
         style = Stroke(width = stroke, cap = StrokeCap.Round)
       )
       drawPath(
-        wave(progress),
+        wave(sliderValue),
         color = MaterialTheme.colorScheme.primary,
         style = Stroke(width = stroke, cap = StrokeCap.Round)
       )
