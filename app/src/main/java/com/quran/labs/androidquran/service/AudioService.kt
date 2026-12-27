@@ -378,6 +378,7 @@ class AudioService : Service(), Player.Listener {
         updateAudioPlaybackStatus()
       }
     } else if (ACTION_PLAYBACK == action) {
+      shouldPauseAfterSeek = false
       val updatedAudioRequest = intent.getParcelableExtra<AudioRequest>(EXTRA_PLAY_INFO)
       if (updatedAudioRequest != null) {
         audioRequest = updatedAudioRequest
@@ -762,6 +763,7 @@ class AudioService : Service(), Player.Listener {
   }
 
   private fun processStopRequest(force: Boolean = false) {
+    shouldPauseAfterSeek = false
     setState(PlaybackStateCompat.STATE_STOPPED)
     serviceHandler.removeMessages(MSG_UPDATE_AUDIO_POS)
     currentWord = null
