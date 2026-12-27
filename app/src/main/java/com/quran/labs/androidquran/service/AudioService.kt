@@ -401,6 +401,34 @@ class AudioService : Service(), Player.Listener {
       processStopRequest()
     } else if (ACTION_REWIND == action) {
       processRewindRequest()
+    } else if (ACTION_SEEK_TO == action) {
+      val progress = intent.getFloatExtra(EXTRA_SEEK_PROGRESS, 0f).coerceIn(0f, 1f)
+      val localQueue = audioQueue
+      val localPlayer = player
+      val request = audioRequest
+      if (localQueue != null && localPlayer != null && request?.isGapless() == true &&
+        request.start.sura == request.end.sura && gaplessSura == localQueue.getCurrentSura()
+      ) {
+        val sura = localQueue.getCurrentSura()
+        val startAyah = request.start.ayah
+        val endAyah = request.end.ayah
+        val timings = gaplessSuraData.ayahTimings
+        val startMs = timings[startAyah]
+        val endMs = if (endAyah + 1 < timings.size) timings[endAyah + 1] else timings[999]
+        if (endMs > startMs) {
+          val targetPosition = (startMs + (endMs - startMs) * progress).toLong()
+          val targetAyah = (startAyah..endAyah)
+            .findLast { timings[it] <= targetPosition } ?: startAyah
+          localQueue.playAt(sura, targetAyah, true)
+          localPlayer.seekTo(targetPosition)
+          currentWord = null
+          serviceHandler.removeMessages(MSG_UPDATE_AUDIO_POS)
+          notifyAyahChanged()
+          if (state == State.Playing) {
+            serviceHandler.sendEmptyMessageDelayed(MSG_UPDATE_AUDIO_POS, 200)
+          }
+        }
+      }
     } else if (ACTION_UPDATE_SETTINGS == action) {
       val playInfo = intent.getParcelableExtra<AudioRequest>(EXTRA_PLAY_INFO)
       val localAudioQueue = audioQueue
@@ -780,7 +808,25 @@ class AudioService : Service(), Player.Listener {
           localAudioQueue.getCurrentPlaybackAyah(),
           localAudioRequest,
           state.asPlayingPlaybackStatus(),
-          currentWord
+          currentWord,
+          progress = if (
+            localAudioRequest.isGapless() &&
+            localAudioRequest.start.sura == localAudioRequest.end.sura &&
+            gaplessSura == localAudioQueue.getCurrentSura()
+          ) {
+            val timings = gaplessSuraData.ayahTimings
+            val startMs = timings[localAudioRequest.start.ayah]
+            val endIndex = (localAudioRequest.end.ayah + 1).coerceAtMost(999)
+            val endMs = timings[endIndex]
+            val duration = endMs - startMs
+            if (duration > 0) {
+              ((player?.currentPosition ?: startMs) - startMs).toFloat()
+                .div(duration).coerceIn(0f, 1f)
+            } else 0f
+          } else 0f,
+          seekable = localAudioRequest.isGapless() &&
+            localAudioRequest.start.sura == localAudioRequest.end.sura &&
+            gaplessSura == localAudioQueue.getCurrentSura()
         )
       }
     }
@@ -1379,6 +1425,8 @@ class AudioService : Service(), Player.Listener {
     const val ACTION_REWIND = "com.quran.labs.androidquran.action.REWIND"
     const val ACTION_CONNECT = "com.quran.labs.androidquran.action.CONNECT"
     const val ACTION_UPDATE_SETTINGS = "com.quran.labs.androidquran.action.UPDATE_SETTINGS"
+    const val ACTION_SEEK_TO = "com.quran.labs.androidquran.action.SEEK_TO"
+    const val EXTRA_SEEK_PROGRESS = "com.quran.labs.androidquran.SEEK_PROGRESS"
 
     // pending notification request codes
     private const val REQUEST_CODE_MAIN = 0
