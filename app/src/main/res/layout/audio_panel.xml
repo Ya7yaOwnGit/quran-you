@@ -66,7 +66,7 @@
     <include layout="@layout/play_each_verse" />
     <include layout="@layout/playback_speed" />
 
-    <CheckBox
+    <com.google.android.material.checkbox.MaterialCheckBox
         android:id="@+id/restrict_to_range"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -74,7 +74,7 @@
         android:text="@string/play_restrict_range"
         />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/apply"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
