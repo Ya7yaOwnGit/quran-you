@@ -838,7 +838,7 @@ class AudioService : Service(), Player.Listener {
             val currentOrdinal = ayahOrdinal(
               localAudioQueue.getCurrentSura(), localAudioQueue.getCurrentAyah()
             )
-            val count = (endOrdinal - startOrdinal + 1).coerceAtLeast(1)
+            val count = (endOrdinal - startOrdinal).coerceAtLeast(1)
             ((currentOrdinal - startOrdinal).toFloat() / count).coerceIn(0f, 1f)
           },
           seekable = ayahOrdinal(localAudioRequest.end.sura, localAudioRequest.end.ayah) >=
