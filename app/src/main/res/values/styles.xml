@@ -76,6 +76,10 @@
     <item name="android:textStyle">bold</item>
   </style>
 
+  <style name="QuranSpinnerStyle" parent="Widget.AppCompat.Spinner">
+    <item name="android:popupBackground">@drawable/m3_dropdown_background</item>
+  </style>
+
   <style name="SherlockDropDownItem">
     <item name="android:textAppearance">@style/SherlockDropDownItemText</item>
     <item name="android:paddingLeft">8dp</item>
@@ -84,8 +88,8 @@
   </style>
 
   <style name="SherlockDropDownItemText">
-    <item name="android:textColor">@color/sherlock_primary_text_disable</item>
-    <item name="android:textSize">16sp</item>
+    <item name="android:textColor">?attr/colorOnSurface</item>
+    <item name="android:textSize">14sp</item>
     <item name="android:textStyle">normal</item>
   </style>
 
@@ -96,8 +100,8 @@
   </style>
 
   <style name="SherlockSpinnerItemText">
-    <item name="android:textColor">@color/sherlock_primary_text</item>
-    <item name="android:textSize">16sp</item>
+    <item name="android:textColor">?attr/colorOnSurface</item>
+    <item name="android:textSize">14sp</item>
     <item name="android:textStyle">normal</item>
   </style>
 
