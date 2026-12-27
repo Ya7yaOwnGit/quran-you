@@ -416,7 +416,7 @@ class AudioService : Service(), Player.Listener {
         val startMs = timings[startAyah]
         val endMs = if (endAyah + 1 < timings.size) timings[endAyah + 1] else timings[999]
         if (endMs > startMs) {
-          val targetPosition = (startMs + (endMs - startMs) * progress).toLong()
+          val targetPosition = startMs + ((endMs - startMs).toFloat() * progress).toLong()
           val targetAyah = (startAyah..endAyah)
             .findLast { timings[it] <= targetPosition } ?: startAyah
           localQueue.playAt(sura, targetAyah, true)
@@ -608,25 +608,13 @@ class AudioService : Service(), Player.Listener {
       // Notify once about the current state
       notifyAyahChanged()
 
-      // schedule next the update
-      if (nextUpdateDelay != null) {
-        serviceHandler.sendEmptyMessageDelayed(MSG_UPDATE_AUDIO_POS, nextUpdateDelay)
-      } else if (maxAyahs >= updatedAyah + 1) {
-        val timeDelta = gaplessSuraData.ayahTimings[updatedAyah + 1] - localPlayer.currentPosition
-        val t = timeDelta.coerceIn(100, 10000)
-        val tAccountingForSpeed = t / (audioRequest?.playbackSpeed ?: 1f)
-        if (DEBUG_TIMINGS) {
-          Timber.d(
-            "updateAudioPlayPosition before: %d, after %f, speed: %f",
-            t, tAccountingForSpeed, audioRequest?.playbackSpeed
-          )
-        }
-        serviceHandler.sendEmptyMessageDelayed(MSG_UPDATE_AUDIO_POS, tAccountingForSpeed.toLong())
-      } else if (maxAyahs == updatedAyah) {
-        serviceHandler.sendEmptyMessageDelayed(MSG_UPDATE_AUDIO_POS, 150)
+      // Refresh the seek timeline frequently while preserving word-highlight timing.
+      val uiUpdateDelay = if (nextUpdateDelay != null) {
+        minOf(nextUpdateDelay, 200L)
+      } else {
+        200L
       }
-      // if we're on the last ayah, don't do anything - let the file
-      // complete on its own to avoid getCurrentPosition() bugs.
+      serviceHandler.sendEmptyMessageDelayed(MSG_UPDATE_AUDIO_POS, uiUpdateDelay)
     }
   }
 
