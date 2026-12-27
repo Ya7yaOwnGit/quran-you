@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,7 +31,7 @@ internal fun StoppedAudioBar(
     verticalAlignment = Alignment.CenterVertically,
     modifier = modifier.height(IntrinsicSize.Min)
   ) {
-    IconButton(onClick = { eventSink(AudioBarUiEvent.StoppedPlaybackEvent.Play) }) {
+    FilledTonalIconButton(shape = RoundedCornerShape(14.dp), onClick = { eventSink(AudioBarUiEvent.StoppedPlaybackEvent.Play) }) {
       Icon(QuranIcons.PlayArrow, contentDescription = stringResource(R.string.audio_play))
     }
 
@@ -54,12 +54,12 @@ internal fun StoppedAudioBar(
     }
 
     if (state.enableRecording) {
-      IconButton(onClick = { eventSink(AudioBarUiEvent.StoppedPlaybackEvent.Record) }) {
+      FilledTonalIconButton(shape = RoundedCornerShape(14.dp), onClick = { eventSink(AudioBarUiEvent.StoppedPlaybackEvent.Record) }) {
         Icon(QuranIcons.Mic, contentDescription = stringResource(R.string.audio_recite))
       }
     }
 
-    IconButton(onClick = { eventSink(AudioBarUiEvent.StoppedPlaybackEvent.ShowSettings) }) {
+    FilledTonalIconButton(shape = RoundedCornerShape(14.dp), onClick = { eventSink(AudioBarUiEvent.StoppedPlaybackEvent.ShowSettings) }) {
       Icon(QuranIcons.Settings, contentDescription = stringResource(R.string.audio_options))
     }
   }
