@@ -22,7 +22,7 @@ class JuzView(
   private val percentage: Int
   private var textOffset = 0f
 
-  private lateinit var circleRect: RectF
+  private lateinit var progressRect: RectF
   private val circlePaint = Paint()
   private var overlayTextPaint: TextPaint? = null
   private val circleBackgroundPaint = Paint()
@@ -72,26 +72,22 @@ class JuzView(
 
   override fun setBounds(left: Int, top: Int, right: Int, bottom: Int) {
     super.setBounds(left, top, right, bottom)
-    radius = (right - left) / 2
-    val yOffset = (bottom - top - 2 * radius) / 2
-    circleY = radius + yOffset
-    circleRect = RectF(
-      left.toFloat(), (top + yOffset).toFloat(),
-      right.toFloat(), (top + yOffset + 2 * radius).toFloat()
-    )
+    radius = 0
+    circleY = (top + bottom) / 2
+    progressRect = RectF(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat())
   }
 
   override fun draw(canvas: Canvas) {
-    canvas.drawCircle(radius.toFloat(), circleY.toFloat(), radius.toFloat(), circleBackgroundPaint)
-    canvas.drawArc(
-      circleRect, -90f,
-      (3.6 * percentage).toFloat(), true, circlePaint
-    )
+    canvas.drawRect(progressRect, circleBackgroundPaint)
+    if (percentage > 0) {
+      val progressRight = progressRect.left + progressRect.width() * percentage / 100f
+      canvas.drawRect(progressRect.left, progressRect.top, progressRight, progressRect.bottom, circlePaint)
+    }
     overlayTextPaint?.let { textPaint ->
       if (overlayText != null) {
         canvas.drawText(
-          overlayText, circleRect.centerX(),
-          circleRect.centerY() + textOffset, textPaint
+          overlayText, progressRect.centerX(),
+          progressRect.centerY() + textOffset, textPaint
         )
       }
     }
