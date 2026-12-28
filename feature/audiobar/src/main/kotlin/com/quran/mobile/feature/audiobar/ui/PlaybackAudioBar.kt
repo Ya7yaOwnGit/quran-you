@@ -123,88 +123,6 @@ private fun ExpressivePlayPauseButton(
 }
 
 @Composable
-private fun WavySeekBar(
-  progress: Float,
-  enabled: Boolean,
-  isPlaying: Boolean,
-  onSeek: (Float) -> Unit
-) {
-  val waveTransition = rememberInfiniteTransition(label = "recitation-wave")
-  val animatedPhase by waveTransition.animateFloat(
-    initialValue = 0f,
-    targetValue = (2f * Math.PI).toFloat(),
-    animationSpec = infiniteRepeatable(
-      animation = tween(durationMillis = 1500, easing = LinearEasing),
-      repeatMode = RepeatMode.Restart
-    ),
-    label = "wave-phase"
-  )
-  val wavePhase = if (isPlaying) animatedPhase else 0f
-  var sliderValue by remember { mutableFloatStateOf(progress.coerceIn(0f, 1f)) }
-  var isDragging by remember { mutableStateOf(false) }
-  LaunchedEffect(progress) {
-    if (!isDragging) sliderValue = progress.coerceIn(0f, 1f)
-  }
-  val trackColor = MaterialTheme.colorScheme.surfaceVariant
-  val progressColor = MaterialTheme.colorScheme.primary
-  Box(
-    modifier = Modifier
-      .fillMaxWidth()
-      .height(34.dp),
-    contentAlignment = Alignment.Center
-  ) {
-    Canvas(
-      modifier = Modifier
-        .fillMaxWidth()
-        .height(18.dp)
-    ) {
-      val centerY = size.height / 2f
-      val amplitude = (2.2f + 0.7f * kotlin.math.sin(wavePhase)).dp.toPx()
-      val stroke = 3.dp.toPx()
-      fun wave(endFraction: Float): Path {
-        val path = Path()
-        val endX = size.width * endFraction.coerceIn(0f, 1f)
-        for (step in 0..120) {
-          val x = endX * step / 120f
-          val y = centerY + sin(x / size.width * 8f * Math.PI + wavePhase).toFloat() * amplitude
-          if (step == 0) path.moveTo(x, y) else path.lineTo(x, y)
-        }
-        return path
-      }
-      drawPath(
-        wave(1f),
-        color = trackColor,
-        style = Stroke(width = stroke, cap = StrokeCap.Round)
-      )
-      drawPath(
-        wave(sliderValue),
-        color = progressColor,
-        style = Stroke(width = stroke, cap = StrokeCap.Round)
-      )
-    }
-    Slider(
-      value = sliderValue,
-      onValueChange = {
-        isDragging = true
-        sliderValue = it
-      },
-      onValueChangeFinished = {
-        onSeek(sliderValue)
-        isDragging = false
-      },
-      enabled = enabled,
-      modifier = Modifier.fillMaxWidth(),
-      colors = SliderDefaults.colors(
-        activeTrackColor = Color.Transparent,
-        inactiveTrackColor = Color.Transparent,
-        disabledActiveTrackColor = Color.Transparent,
-        disabledInactiveTrackColor = Color.Transparent
-      )
-    )
-  }
-}
-
-@Composable
 internal fun AudioBar(
   state: AudioBarState.ActivePlayback,
   sink: (AudioBarUiEvent.CommonPlaybackEvent) -> Unit,
@@ -214,12 +132,6 @@ internal fun AudioBar(
 ) {
   CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     Column(modifier = modifier.fillMaxWidth()) {
-      WavySeekBar(
-        progress = state.progress,
-        enabled = state.seekable,
-        isPlaying = isPlaying,
-        onSeek = { sink(AudioBarUiEvent.CommonPlaybackEvent.SeekTo(it)) }
-      )
       Row(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
