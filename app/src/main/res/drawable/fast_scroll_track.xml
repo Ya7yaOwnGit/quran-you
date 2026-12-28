@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-  <size android:width="4dp" />
-  <corners android:radius="999dp" />
-  <solid android:color="@android:color/transparent" />
+<!-- taken and tweaked from
+https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:recyclerview/recyclerview/src/androidTest/res/drawable/fast_scroll_track_drawable.xml
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+  <solid android:color="@color/header_background" />
+  <size android:width="8dp" />
 </shape>

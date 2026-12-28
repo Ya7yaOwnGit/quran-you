@@ -2,13 +2,6 @@
 <resources>
 
   <style name="Quran" parent="Theme.Material3Expressive.DayNight">
-    <item name="android:scrollbarThumbVertical">@drawable/m3e_scrollbar_thumb</item>
-    <item name="android:scrollbarTrackVertical">@drawable/m3e_scrollbar_track</item>
-    <item name="android:scrollbarThumbHorizontal">@drawable/m3e_scrollbar_thumb_horizontal</item>
-    <item name="android:scrollbarTrackHorizontal">@drawable/m3e_scrollbar_track_horizontal</item>
-    <item name="android:scrollbarSize">4dp</item>
-    <item name="android:scrollbarFadeDuration">250</item>
-    <item name="android:scrollbarDefaultDelayBeforeFade">500</item>
 
     <item name="colorSurface">@color/surface</item>
     <item name="colorOnSurface">@color/title_color</item>
@@ -23,13 +16,6 @@
   </style>
 
   <style name="QuranToolBar" parent="Theme.Material3Expressive.DayNight.NoActionBar">
-    <item name="android:scrollbarThumbVertical">@drawable/m3e_scrollbar_thumb</item>
-    <item name="android:scrollbarTrackVertical">@drawable/m3e_scrollbar_track</item>
-    <item name="android:scrollbarThumbHorizontal">@drawable/m3e_scrollbar_thumb_horizontal</item>
-    <item name="android:scrollbarTrackHorizontal">@drawable/m3e_scrollbar_track_horizontal</item>
-    <item name="android:scrollbarSize">4dp</item>
-    <item name="android:scrollbarFadeDuration">250</item>
-    <item name="android:scrollbarDefaultDelayBeforeFade">500</item>
 
     <item name="colorSurface">@color/surface</item>
     <item name="colorOnSurface">@color/title_color</item>
@@ -45,13 +31,6 @@
   </style>
 
   <style name="QuranToolBarDayNight" parent="Theme.Material3Expressive.DayNight.NoActionBar">
-    <item name="android:scrollbarThumbVertical">@drawable/m3e_scrollbar_thumb</item>
-    <item name="android:scrollbarTrackVertical">@drawable/m3e_scrollbar_track</item>
-    <item name="android:scrollbarThumbHorizontal">@drawable/m3e_scrollbar_thumb_horizontal</item>
-    <item name="android:scrollbarTrackHorizontal">@drawable/m3e_scrollbar_track_horizontal</item>
-    <item name="android:scrollbarSize">4dp</item>
-    <item name="android:scrollbarFadeDuration">250</item>
-    <item name="android:scrollbarDefaultDelayBeforeFade">500</item>
 
     <item name="colorSurface">@color/surface</item>
     <item name="colorOnSurface">@color/title_color</item>
