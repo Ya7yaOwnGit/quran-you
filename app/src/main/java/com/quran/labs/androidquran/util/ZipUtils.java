@@ -15,77 +15,82 @@ import timber.log.Timber;
 public class ZipUtils {
 
   private static final int BUFFER_SIZE = 512;
-  private static final int MAX_FILES = 12000; // Max number of files
+  private static final int MAX_FILES = 12000;
 
   @VisibleForTesting
-  static int MAX_UNZIPPED_SIZE = 0x1f400000; // Max size of unzipped data, 500MB
+  static int MAX_UNZIPPED_SIZE = 0x1f400000; // 500MB
 
   /**
-   * Unzip a file given the file, an item, and the listener
-   * Does similar checks to those shown in rule 0's IDS04-J rule from:
-   * https://www.securecoding.cert.org/confluence/display/java
-   * @param zipFile the path to the zip file
-   * @param destDirectory the directory to extract the file in
-   * @param item any data object passed back to the listener
-   * @param listener a progress listener
-   * @param <T> the type of the item passed in
-   * @return a boolean representing whether we succeeded to unzip the file or not
+   * Unzip a file while rejecting unsafe paths and archives that exceed extraction limits.
    */
-  public static <T> boolean unzipFile(File zipFile,
-      File destDirectory, T item, ZipListener<T> listener){
+  public static <T> boolean unzipFile(
+      File zipFile, File destDirectory, T item, ZipListener<T> listener) {
     try {
       Timber.d("unzipping %s, size: %d", zipFile, zipFile.length());
+
+      if (!destDirectory.exists() && !destDirectory.mkdirs()) {
+        throw new IOException("Unable to create extraction directory");
+      }
+
+      String canonicalDirectory = destDirectory.getCanonicalPath();
+      String canonicalPrefix = canonicalDirectory.endsWith(File.separator)
+          ? canonicalDirectory : canonicalDirectory + File.separator;
 
       try (ZipFile zip = new ZipFile(zipFile, ZipFile.OPEN_READ)) {
         int numberOfFiles = zip.size();
         Enumeration<? extends ZipEntry> entries = zip.entries();
-
-        String canonicalPath = destDirectory.getCanonicalPath();
-
-        long total = 0;
+        long totalBytes = 0;
         int processedFiles = 0;
+
         while (entries.hasMoreElements()) {
-          processedFiles++;
           ZipEntry entry = entries.nextElement();
+          processedFiles++;
+          if (processedFiles > MAX_FILES) {
+            throw new IllegalStateException("Archive contains too many entries");
+          }
 
-          File currentEntryFile = new File(destDirectory, entry.getName());
-          if (currentEntryFile.getCanonicalPath().startsWith(canonicalPath)) {
-            if (entry.isDirectory()) {
-              if (!currentEntryFile.exists()) {
-                currentEntryFile.mkdirs();
-              }
-              continue;
-            } else if (currentEntryFile.exists()) {
-              // delete files that already exist
-              currentEntryFile.delete();
-            }
+          File output = new File(destDirectory, entry.getName());
+          String canonicalOutput = output.getCanonicalPath();
+          if (!canonicalOutput.startsWith(canonicalPrefix)) {
+            throw new IllegalStateException("Archive entry escapes extraction directory");
+          }
 
-            try ( InputStream is = zip.getInputStream(entry);  FileOutputStream ostream = new FileOutputStream(currentEntryFile)) {
-              int size;
-              byte[] buf = new byte[BUFFER_SIZE];
-              while (total + BUFFER_SIZE <= MAX_UNZIPPED_SIZE && (size = is.read(buf)) > 0) {
-                ostream.write(buf, 0, size);
-                total += size;
-              }
-            }
-
-            if (processedFiles >= MAX_FILES || total >= MAX_UNZIPPED_SIZE) {
-              throw new IllegalStateException("Invalid zip file.");
-            }
-
-            if (listener != null) {
-              listener.onProcessingProgress(item, processedFiles, numberOfFiles);
+          if (entry.isDirectory()) {
+            if (!output.exists() && !output.mkdirs()) {
+              throw new IOException("Unable to create extraction directory: " + output);
             }
           } else {
-            throw new IllegalStateException("Invalid zip file.");
+            File parent = output.getParentFile();
+            if (parent != null && !parent.exists() && !parent.mkdirs()) {
+              throw new IOException("Unable to create extraction directory: " + parent);
+            }
+
+            try (InputStream input = zip.getInputStream(entry);
+                 FileOutputStream outputStream = new FileOutputStream(output)) {
+              byte[] buffer = new byte[BUFFER_SIZE];
+              int size;
+              while ((size = input.read(buffer)) != -1) {
+                if (size == 0) {
+                  continue;
+                }
+                if (size > MAX_UNZIPPED_SIZE - totalBytes) {
+                  throw new IllegalStateException("Archive exceeds extraction size limit");
+                }
+                outputStream.write(buffer, 0, size);
+                totalBytes += size;
+              }
+            }
+          }
+
+          if (listener != null) {
+            listener.onProcessingProgress(item, processedFiles, numberOfFiles);
           }
         }
       }
 
       return true;
-    }
-    catch (IOException ioe) {
-      Timber.e(ioe, "Error unzipping file");
+    } catch (IOException | IllegalStateException | SecurityException exception) {
+      Timber.e(exception, "Error unzipping file");
       return false;
     }
   }

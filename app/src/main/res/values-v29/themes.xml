@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <style name="Quran" parent="Theme.Material3Expressive.DayNight">
+    <item name="android:scrollbarThumbVertical">@drawable/m3e_scrollbar_thumb</item>
+    <item name="android:scrollbarTrackVertical">@drawable/m3e_scrollbar_track</item>
+    <item name="android:scrollbarThumbHorizontal">@drawable/m3e_scrollbar_thumb_horizontal</item>
+    <item name="android:scrollbarTrackHorizontal">@drawable/m3e_scrollbar_track_horizontal</item>
+    <item name="android:scrollbarSize">4dp</item>
+    <item name="android:scrollbarFadeDuration">250</item>
+    <item name="android:scrollbarDefaultDelayBeforeFade">500</item>
 
     <item name="quranAccent">@color/accent_navy_gold</item>
     <item name="colorAccent">?attr/quranAccent</item>
@@ -11,6 +18,13 @@
   </style>
 
   <style name="QuranToolBar" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+    <item name="android:scrollbarThumbVertical">@drawable/m3e_scrollbar_thumb</item>
+    <item name="android:scrollbarTrackVertical">@drawable/m3e_scrollbar_track</item>
+    <item name="android:scrollbarThumbHorizontal">@drawable/m3e_scrollbar_thumb_horizontal</item>
+    <item name="android:scrollbarTrackHorizontal">@drawable/m3e_scrollbar_track_horizontal</item>
+    <item name="android:scrollbarSize">4dp</item>
+    <item name="android:scrollbarFadeDuration">250</item>
+    <item name="android:scrollbarDefaultDelayBeforeFade">500</item>
 
     <item name="android:windowBackground">@color/surface</item>
     <item name="quranAccent">@color/accent_navy_gold</item>
