@@ -1,13 +1,14 @@
 # Quran You website
 
-A responsive, app-like project landing page for Quran You.
+A responsive, app-like landing page for Quran You.
 
 ## Files
-- `index.html`: page structure and small navigation observer.
-- `styles.css`: Material 3 Expressive-inspired styling, responsive layouts, Saudi-green palette and Islamic geometric/mosque-inspired details.
+- `index.html`: page structure and section-aware navigation.
+- `styles.css`: Material 3 Expressive-inspired styling, responsive layouts, Saudi-green palette and mosque-inspired geometric details.
 - `manifest.webmanifest`: installable-site metadata.
-- `assets/quran-icon.png`: app icon.
-- `assets/GoogleSansFlex.ttf`: Google Sans Flex variable font (planned local asset). The page currently loads Google Sans Flex from Google Fonts until the local font asset is added.
+- `assets/quran-icon.png`: copied from the Android app's store icon.
 
-## Font
-Google Sans Flex is distributed under the SIL Open Font License 1.1. Source: https://github.com/google/fonts/tree/main/ofl/googlesansflex
+## Typography
+The page loads Google Sans Flex through the Google Fonts CSS API. The full upstream variable TTF is approximately 3.9 MB; the GitHub file-upload connection rejected its 5.3 MB base64 payload, so a local TTF/OTF has not been added yet. The font remains enabled through the CDN in the meantime.
+
+Google Sans Flex is licensed under the SIL Open Font License 1.1. See `assets/OFL.txt`.
