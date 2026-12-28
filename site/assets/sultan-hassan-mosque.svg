@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" role="img" aria-labelledby="title desc">
+<title id="title">Sultan Hassan Mosque, Cairo</title><desc id="desc">A stylized architectural illustration of the Mamluk mosque's monumental portal, stone facade, dome and minarets.</desc>
+<defs>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#e6d5ad"/><stop offset="1" stop-color="#a98b5b"/></linearGradient>
+ <linearGradient id="shadow" x2="1" y2="1"><stop stop-color="#173f2e"/><stop offset="1" stop-color="#0b241a"/></linearGradient>
+ <linearGradient id="dome" x2="0" y2="1"><stop stop-color="#d7bd82"/><stop offset="1" stop-color="#92754c"/></linearGradient>
+ <pattern id="mashrabiya" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 1 21 11 11 21 1 11Z" fill="none" stroke="#d7bd82" stroke-width="1" opacity=".42"/><circle cx="11" cy="11" r="2" fill="#d7bd82" opacity=".5"/></pattern>
+ <pattern id="brick" width="46" height="20" patternUnits="userSpaceOnUse"><path d="M0 0H46M0 10H46M23 0V10M0 10V20M46 10V20" fill="none" stroke="#806844" stroke-width="1" opacity=".35"/></pattern>
+</defs>
+<circle cx="450" cy="370" r="330" fill="#78b68c" opacity=".055"/><circle cx="450" cy="370" r="315" fill="none" stroke="#d7bd82" stroke-width="1" opacity=".28"/><circle cx="450" cy="370" r="294" fill="none" stroke="#d7bd82" stroke-width="1" opacity=".18" stroke-dasharray="3 12"/>
+<!-- skyline and dome -->
+<path d="M292 258 Q450 65 608 258Z" fill="url(#dome)" stroke="#d7bd82" stroke-width="3"/><path d="M315 250Q450 105 585 250" fill="none" stroke="#f1eadb" stroke-width="3" opacity=".55"/><path d="M450 65V35m-10 15 10-18 10 18" fill="none" stroke="#d7bd82" stroke-width="3"/><path d="M420 116v28m30-44v33m30-17v28" stroke="#8b7048" stroke-width="3" opacity=".6"/>
+<!-- left minaret -->
+<g fill="url(#stone)" stroke="#d7bd82" stroke-width="2"><path d="M145 580V214h22v-35h-22v-25h22v-24h-22v-36h22V75h-22V54h38v21h-12v19h20v36h-20v24h20v25h-20v35h20v366Z"/><path d="M132 214h50l-8 15h-34Z"/><path d="M135 156h44l-8 12h-28Z"/><path d="M137 94h40l-7 12h-26Z"/></g>
+<path d="M150 580V230h28v350" fill="url(#brick)" opacity=".8"/>
+<!-- right minaret -->
+<g fill="url(#stone)" stroke="#d7bd82" stroke-width="2"><path d="M713 580V240h20v-30h-20v-23h20v-25h-20v-32h20v-21h-20V87h38v22h-12v21h20v32h-20v25h20v23h-20v30h20v340Z"/><path d="M700 240h52l-8 14h-36Z"/><path d="M704 187h44l-7 12h-30Z"/><path d="M705 132h42l-7 12h-28Z"/></g>
+<path d="M718 580V256h29v324" fill="url(#brick)" opacity=".8"/>
+<!-- monumental facade -->
+<path d="M180 585V350l55-34 52 34v-28l163-98 163 98v28l52-34 55 34v235Z" fill="url(#stone)" stroke="#d7bd82" stroke-width="3"/>
+<path d="M190 360 450 218l260 142" fill="none" stroke="#f1eadb" stroke-width="4" opacity=".48"/>
+<path d="M180 585V350l55-34 52 34v-28l163-98 163 98v28l52-34 55 34v235Z" fill="url(#brick)" opacity=".6"/>
+<!-- portal frame -->
+<path d="M310 585V367Q310 247 450 247Q590 247 590 367V585Z" fill="#856b46" stroke="#f1eadb" stroke-width="3"/><path d="M329 585V369Q329 270 450 270Q571 270 571 369V585Z" fill="url(#shadow)" stroke="#d7bd82" stroke-width="3"/><path d="M346 585V370Q346 287 450 287Q554 287 554 370V585Z" fill="none" stroke="#d7bd82" stroke-width="2" opacity=".65"/>
+<path d="M367 585V381Q367 310 450 310Q533 310 533 381V585Z" fill="url(#mashrabiya)" opacity=".7"/>
+<!-- door -->
+<path d="M399 585V458Q399 405 450 405Q501 405 501 458V585Z" fill="#0b241a" stroke="#d7bd82" stroke-width="3"/><path d="M412 585V460Q412 418 450 418Q488 418 488 460V585Z" fill="none" stroke="#92754c" stroke-width="2"/><circle cx="480" cy="503" r="4" fill="#d7bd82"/>
+<!-- facade windows -->
+<g fill="#173f2e" stroke="#8d754d" stroke-width="2"><path d="M225 570V448Q225 417 251 417Q277 417 277 448V570Z"/><path d="M623 570V448Q623 417 649 417Q675 417 675 448V570Z"/><path d="M245 570V450Q245 432 251 432Q257 432 257 450V570Z" fill="url(#mashrabiya)"/><path d="M643 570V450Q643 432 649 432Q655 432 655 450V570Z" fill="url(#mashrabiya)"/></g>
+<!-- horizontal stone courses and base -->
+<path d="M178 588H722M185 604H715M195 619H705" stroke="#d7bd82" stroke-width="4" opacity=".8"/><path d="M155 620H745L770 645H130Z" fill="#9c8054" stroke="#d7bd82" stroke-width="2"/><path d="M125 648H775L795 665H105Z" fill="#d7bd82"/><path d="M105 666H795V683H105Z" fill="#8c7048"/>
+<!-- small geometric medallions -->
+<g fill="none" stroke="#d7bd82" stroke-width="2" opacity=".8"><path d="m450 175 16 16-16 16-16-16Z"/><circle cx="450" cy="191" r="27"/><path d="m210 286 12 12-12 12-12-12Zm480 0 12 12-12 12-12-12Z"/></g>
+<g fill="#d7bd82"><path d="m90 300 5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"/><path d="m810 300 5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"/></g>
+</svg>
