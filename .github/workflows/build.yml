@@ -1,4 +1,7 @@
 name: Pull Request
+
+permissions:
+  contents: write
 on:
   push:
     branches:
@@ -144,6 +147,36 @@ jobs:
           name: pr
           path: pr.txt
           retention-days: 1
+
+      - name: Prepare v0.1 release APK
+        if: github.event_name == 'push' && github.ref == 'refs/heads/redesign/md3e-monet-foundation'
+        run: cp app/build/outputs/apk/madani/debug/app-madani-debug.apk quran-you-0.1.apk
+
+      - name: Publish v0.1 pre-release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/redesign/md3e-monet-foundation'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1
+          name: Quran You v0.1
+          prerelease: true
+          draft: false
+          files: quran-you-0.1.apk
+          body: |
+            ## About
+            Quran You is an Android Quran reading application. v0.1 is its first public version.
+
+            ## What's New
+            - Material 3 Expressive-inspired interface redesign.
+            - Updated expressive navigation and menus.
+            - Restored custom accent-colored scrollbars.
+            - Removed the audio playback seek bar while keeping playback controls.
+
+            ## Changelog
+            - Hardened ZIP extraction against unsafe paths and excessive archive expansion.
+            - Refined the app's visual styling and navigation.
+            - Built and validated from the `redesign/md3e-monet-foundation` branch.
+
+            This is a pre-release debug build. Install with Android's package installer and review permissions before use.
 
 env:
   GRADLE_OPTS: -Dorg.gradle.jvmargs="-Xmx8G -XX:MaxMetaspaceSize=1G -XX:+HeapDumpOnOutOfMemoryError -XX:+UseParallelGC -Dfile.encoding=UTF-8"
