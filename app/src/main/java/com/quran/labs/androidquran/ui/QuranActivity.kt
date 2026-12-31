@@ -3,6 +3,8 @@ package com.quran.labs.androidquran.ui
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.RenderEffect
+import android.graphics.Shader
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -17,6 +19,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
+import androidx.preference.PreferenceManager
 import androidx.appcompat.view.ActionMode
 import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
@@ -288,10 +291,19 @@ class QuranActivity : AppCompatActivity(),
     val container = bottomNavigationContainer ?: return
     navigationHandler.removeCallbacks(showNavigationRunnable)
     container.animate().cancel()
+    val motionBlurEnabled = PreferenceManager.getDefaultSharedPreferences(this)
+      .getBoolean(getString(R.string.prefs_motion_blur), false)
+    if (motionBlurEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      // Directional blur is stronger on the horizontal axis than the vertical axis.
+      container.setRenderEffect(RenderEffect.createBlurEffect(10f, 3f, Shader.TileMode.CLAMP))
+    }
     container.animate()
       .translationY(if (visible) 0f else container.height.toFloat() + 24f * resources.displayMetrics.density)
       .alpha(if (visible) 1f else 0f)
       .setDuration(220L)
+      .withEndAction {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) container.setRenderEffect(null)
+      }
       .start()
   }
 
