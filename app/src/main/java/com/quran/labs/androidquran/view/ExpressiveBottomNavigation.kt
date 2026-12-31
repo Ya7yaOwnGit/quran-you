@@ -159,7 +159,7 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
 
   fun selectTab(id: Int, animate: Boolean = true) {
     if (items.none { it.tab.id == id }) return
-    if (supportsExpressiveMotion && animate && selectedId != id) {
+    if (animate && selectedId != id) {
       TransitionManager.beginDelayedTransition(this, AutoTransition().apply {
         duration = 300L
         interpolator = android.view.animation.OvershootInterpolator(0.55f)
