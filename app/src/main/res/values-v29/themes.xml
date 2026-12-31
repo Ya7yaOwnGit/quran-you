@@ -49,8 +49,12 @@
   </style>
 
   <style name="QuranDialog" parent="Theme.Material3Expressive.DayNight.Dialog">
+    <item name="colorSurface">@color/surface</item>
+    <item name="colorOnSurface">@color/title_color</item>
+    <item name="colorPrimary">@color/accent_navy_gold</item>
     <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
+    <item name="materialAlertDialogTheme">@style/QuranDialogTheme</item>
     <item name="android:forceDarkAllowed">false</item>
   </style>
 </resources>
