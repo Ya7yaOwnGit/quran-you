@@ -307,6 +307,37 @@ class QuranActivity : AppCompatActivity(),
       .start()
   }
 
+  override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
+    val accessibilityManager = getSystemService(android.content.Context.ACCESSIBILITY_SERVICE)
+      as? android.view.accessibility.AccessibilityManager
+    if (accessibilityManager?.isTouchExplorationEnabled == true) {
+      setBottomNavigationVisible(true)
+      return super.dispatchTouchEvent(event)
+    }
+    when (event.actionMasked) {
+      android.view.MotionEvent.ACTION_DOWN -> {
+        gestureDownX = event.x
+        gestureDownY = event.y
+        lastGestureY = event.y
+      }
+      android.view.MotionEvent.ACTION_MOVE -> {
+        val dx = event.x - gestureDownX
+        val dy = event.y - gestureDownY
+        if (kotlin.math.abs(dy) > 8f * resources.displayMetrics.density && kotlin.math.abs(dy) > kotlin.math.abs(dx)) {
+          if (event.y < lastGestureY) setBottomNavigationVisible(false) else setBottomNavigationVisible(true)
+          navigationHandler.removeCallbacks(showNavigationRunnable)
+          navigationHandler.postDelayed(showNavigationRunnable, 850L)
+        }
+        lastGestureY = event.y
+      }
+      android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+        navigationHandler.removeCallbacks(showNavigationRunnable)
+        navigationHandler.postDelayed(showNavigationRunnable, 850L)
+      }
+    }
+    return super.dispatchTouchEvent(event)
+  }
+
   // also covers a restore after process death, which skips QuranDataActivity
   private fun checkBookmarkMigration() {
     lifecycleScope.launch {
