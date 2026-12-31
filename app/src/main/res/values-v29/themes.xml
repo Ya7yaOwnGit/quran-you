@@ -14,6 +14,8 @@
     <item name="colorOnSurface">@color/title_color</item>
     <item name="colorOnSurfaceVariant">@color/sura_details_color</item>
     <item name="colorPrimary">@color/accent_navy_gold</item>
+    <item name="colorSecondaryContainer">@color/accent_container</item>
+    <item name="colorOnSecondaryContainer">@color/on_accent_container</item>
     <item name="materialAlertDialogTheme">@style/QuranDialogTheme</item>
 
     <item name="colorAccent">?attr/quranAccent</item>
@@ -37,6 +39,8 @@
     <item name="colorOnSurface">@color/title_color</item>
     <item name="colorOnSurfaceVariant">@color/sura_details_color</item>
     <item name="colorPrimary">@color/accent_navy_gold</item>
+    <item name="colorSecondaryContainer">@color/accent_container</item>
+    <item name="colorOnSecondaryContainer">@color/on_accent_container</item>
     <item name="materialAlertDialogTheme">@style/QuranDialogTheme</item>
 
     <item name="quranAccent">?attr/colorPrimary</item>
@@ -52,6 +56,8 @@
     <item name="colorSurface">@color/surface</item>
     <item name="colorOnSurface">@color/title_color</item>
     <item name="colorPrimary">@color/accent_navy_gold</item>
+    <item name="colorSecondaryContainer">@color/accent_container</item>
+    <item name="colorOnSecondaryContainer">@color/on_accent_container</item>
     <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="materialAlertDialogTheme">@style/QuranDialogTheme</item>
