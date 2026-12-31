@@ -69,6 +69,31 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
             onTabSelected?.invoke(tab.id)
           }
         }
+        setOnTouchListener { view, event ->
+          when (event.actionMasked) {
+            android.view.MotionEvent.ACTION_DOWN -> {
+              view.animate().cancel()
+              view.animate()
+                .scaleX(0.96f)
+                .scaleY(0.96f)
+                .translationY(-dp(2).toFloat())
+                .setDuration(90L)
+                .start()
+            }
+            android.view.MotionEvent.ACTION_UP,
+            android.view.MotionEvent.ACTION_CANCEL -> {
+              view.animate().cancel()
+              view.animate()
+                .scaleX(1f)
+                .scaleY(1f)
+                .translationY(0f)
+                .setInterpolator(android.view.animation.OvershootInterpolator(0.8f))
+                .setDuration(280L)
+                .start()
+            }
+          }
+          false
+        }
       }
       val content = LinearLayout(context).apply {
         orientation = HORIZONTAL
