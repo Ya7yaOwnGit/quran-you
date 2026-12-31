@@ -55,7 +55,8 @@ class AudioBarWrapper @JvmOverloads constructor(
 
       Card(
         shape = RoundedCornerShape(24.dp),
-        border = CardDefaults.outlinedCardBorder(),
+        colors = CardDefaults.cardColors(containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerLow),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
       ) {
         AudioBar(

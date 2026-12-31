@@ -102,7 +102,7 @@ private fun ExpressivePlayPauseButton(
   IconButton(
     onClick = onClick,
     modifier = Modifier
-      .size(64.dp)
+      .size(52.dp)
       .clip(
         RoundedCornerShape(
           topStart = corner.value.dp,
@@ -117,7 +117,7 @@ private fun ExpressivePlayPauseButton(
       imageVector = if (isPlaying) QuranIcons.Pause else QuranIcons.PlayArrow,
       contentDescription = contentDescription,
       tint = MaterialTheme.colorScheme.onPrimaryContainer,
-      modifier = Modifier.size(30.dp)
+      modifier = Modifier.size(26.dp)
     )
   }
 }
@@ -133,13 +133,13 @@ internal fun AudioBar(
   CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     Column(modifier = modifier.fillMaxWidth()) {
       Row(
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
       ) {
         FilledTonalIconButton(
-          modifier = Modifier.weight(1f),
-          shape = RoundedCornerShape(14.dp),
+          modifier = Modifier.weight(1f).height(44.dp),
+          shape = RoundedCornerShape(16.dp),
           onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Stop) }
         ) {
           Icon(QuranIcons.Stop, contentDescription = stringResource(R.string.audio_stop))
