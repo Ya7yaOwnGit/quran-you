@@ -2,8 +2,11 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
                   xmlns:app="http://schemas.android.com/apk/res-auto"
                   android:key="@string/prefs_advanced_path"
-                  android:title="@string/prefs_category_advanced"
-    >
+                  android:title="@string/prefs_category_advanced">
+  <PreferenceCategory
+      android:title="@string/prefs_category_advanced"
+      android:layout="@layout/preference_category_expressive"
+      app:iconSpaceReserved="false">
   <Preference
       android:key="@string/prefs_import"
       android:summary="@string/prefs_import_summary"
@@ -27,4 +30,5 @@
       android:summary="@string/prefs_app_location_summary"
       android:title="@string/prefs_app_location_title"
       app:iconSpaceReserved="false"/>
+  </PreferenceCategory>
 </PreferenceScreen>

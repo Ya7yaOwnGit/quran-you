@@ -7,7 +7,8 @@
   <PreferenceCategory
       android:key="@string/prefs_display_category_key"
       android:title="@string/prefs_category_display_settings"
-      app:iconSpaceReserved="false">
+      app:iconSpaceReserved="false"
+      android:layout="@layout/preference_category_expressive">
 
     <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="false"
@@ -72,7 +73,8 @@
   <PreferenceCategory
       android:key="@string/prefs_reading_category_key"
       android:title="@string/prefs_category_reading"
-      app:iconSpaceReserved="false">
+      app:iconSpaceReserved="false"
+      android:layout="@layout/preference_category_expressive">
 
     <Preference
         android:key="@string/prefs_page_type"
@@ -116,7 +118,8 @@
   <PreferenceCategory
       android:key="@string/prefs_category_dual_screen_key"
       android:title="@string/prefs_category_dual_screen"
-      app:iconSpaceReserved="false">
+      app:iconSpaceReserved="false"
+      android:layout="@layout/preference_category_expressive">
 
     <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="@bool/use_tablet_interface_by_default"
@@ -141,7 +144,8 @@
 
   <PreferenceCategory
       android:title="@string/prefs_category_translation"
-      app:iconSpaceReserved="false">
+      app:iconSpaceReserved="false"
+      android:layout="@layout/preference_category_expressive">
 
     <Preference
         android:key="@string/prefs_translation_manager_key"
@@ -183,7 +187,8 @@
   <PreferenceCategory
       android:key="@string/prefs_download_category_key"
       android:title="@string/prefs_category_download"
-      app:iconSpaceReserved="false">
+      app:iconSpaceReserved="false"
+      android:layout="@layout/preference_category_expressive">
 
     <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
         android:defaultValue="false"
@@ -213,7 +218,8 @@
   <PreferenceCategory
       android:key="@string/prefs_advanced_path"
       android:title="@string/prefs_category_advanced"
-      app:iconSpaceReserved="false">
+      app:iconSpaceReserved="false"
+      android:layout="@layout/preference_category_expressive">
 
     <Preference
         android:key="key_prefs_advanced"
