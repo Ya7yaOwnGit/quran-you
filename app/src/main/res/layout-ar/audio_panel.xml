@@ -4,13 +4,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fadeScrollbars="false"
+    android:background="?attr/colorSurface"
     >
   <LinearLayout
       android:orientation="vertical"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:paddingLeft="12dp"
-      android:paddingRight="12dp"
+      android:paddingLeft="20dp"
+      android:paddingRight="20dp"
+      android:paddingTop="16dp"
+      android:paddingBottom="20dp"
       >
     <TextView
         android:layout_width="match_parent"

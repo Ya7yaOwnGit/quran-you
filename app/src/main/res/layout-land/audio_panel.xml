@@ -3,19 +3,23 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingLeft="12dp"
+    android:background="?attr/colorSurface"
+    android:paddingLeft="16dp"
     android:paddingRight="12dp"
     >
   <ScrollView
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       android:fadeScrollbars="false"
+      android:background="?attr/colorSurface"
       >
     <LinearLayout
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="20dp"
         >
       <LinearLayout
           android:layout_width="match_parent"
