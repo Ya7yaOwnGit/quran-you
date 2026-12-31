@@ -47,7 +47,7 @@
         android:scaleType="center"
         android:padding="0dp"
         android:contentDescription="@string/menu_search"
-        android:elevation="4dp" />
+        android:elevation="2dp" />
     <FrameLayout
         android:id="@+id/bottom_navigation_container"
         android:layout_width="match_parent"
