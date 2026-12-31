@@ -2,6 +2,7 @@ package com.quran.mobile.feature.notes
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,9 +49,6 @@ import com.quran.data.model.SuraAyah
 import com.quran.data.model.note.Note
 import com.quran.data.model.note.NoteRange
 import com.quran.labs.androidquran.common.ui.core.QuranTheme
-import com.quran.labs.androidquran.common.ui.core.darkOnTertiaryContainer
-import com.quran.labs.androidquran.common.ui.core.darkTertiaryContainer
-import com.quran.labs.androidquran.common.ui.core.lightTertiaryContainer
 import com.quran.mobile.feature.notes.presenter.NotesEvent
 import com.quran.mobile.feature.notes.presenter.NotesState
 import com.quran.mobile.feature.notes.sheet.PreviewQuranNaming
@@ -74,6 +72,8 @@ class NotesScreenTest {
   private val note = Note("example", "**Review** this", listOf(range), Clock.System.now() - 2.hours)
   private var notes by mutableStateOf<List<Note>?>(null)
   private var search by mutableStateOf(TextFieldState())
+  private var highlightBackground by mutableStateOf(Color.Unspecified)
+  private var highlightForeground by mutableStateOf(Color.Unspecified)
 
   @Test fun `each heading level is bold at its note size`() {
     val body = (1..6).joinToString("\n") { "#".repeat(it) + " Title$it" }
@@ -209,7 +209,7 @@ class NotesScreenTest {
     val text = layoutFor("Read Ṣabr").layoutInput.text
     assertThat(text.text).isEqualTo("Read Ṣabr and sabr and")
     assertThat(text.spanStyles.map { it.start until it.end }).containsExactly(5..12, 14..21).inOrder()
-    assertThat(text.spanStyles.map { it.item.background }.distinct()).containsExactly(lightTertiaryContainer)
+    assertThat(text.spanStyles.map { it.item.background }.distinct()).containsExactly(highlightBackground)
 
     compose.runOnIdle { search = TextFieldState() }
     assertThat(layoutFor("Read Ṣabr").layoutInput.text.spanStyles).isEmpty()
@@ -224,8 +224,8 @@ class NotesScreenTest {
     assertThat(text.text).isEqualTo("• Read • Listen • Listen".isolated(7, 16))
     assertThat(text.spanStyles.map { text.text.substring(it.start, it.end) }).containsExactly("Listen", "Listen")
     for (span in text.spanStyles) {
-      assertThat(span.item.background).isEqualTo(darkTertiaryContainer)
-      assertThat(span.item.color).isEqualTo(darkOnTertiaryContainer)
+      assertThat(span.item.background).isEqualTo(highlightBackground)
+      assertThat(span.item.color).isEqualTo(highlightForeground)
     }
   }
 
@@ -443,6 +443,8 @@ class NotesScreenTest {
     notes = initial
     compose.setContent {
       QuranTheme {
+        highlightBackground = MaterialTheme.colorScheme.tertiaryContainer
+        highlightForeground = MaterialTheme.colorScheme.onTertiaryContainer
         val state = NotesState(
           notes,
           search = search,
