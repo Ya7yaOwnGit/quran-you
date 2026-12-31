@@ -157,6 +157,8 @@ class QuranActivity : AppCompatActivity(),
         leftMargin = insets.left
         rightMargin = insets.right
       }
+      // The destination dock overlays the page list. Only its bottom safe area
+      // follows the system navigation inset, so it does not reserve a blank row.
       findViewById<View>(R.id.bottom_navigation_container).setPadding(
         16.dp,
         8.dp,
@@ -281,47 +283,13 @@ class QuranActivity : AppCompatActivity(),
   }
 
   private fun setBottomNavigationVisible(visible: Boolean) {
-    if (isBottomNavigationVisible == visible) return
-    isBottomNavigationVisible = visible
+    // The dock is intentionally persistent. Hiding it left an empty reserved
+    // layout slot and made the navigation feel detached from the content.
     val container = bottomNavigationContainer ?: return
     navigationHandler.removeCallbacks(showNavigationRunnable)
     container.animate().cancel()
-    container.animate()
-      .translationY(if (visible) 0f else container.height.toFloat() + 24f * resources.displayMetrics.density)
-      .alpha(if (visible) 1f else 0f)
-      .setDuration(220L)
-      .start()
-  }
-
-  override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
-    val accessibilityManager = getSystemService(android.content.Context.ACCESSIBILITY_SERVICE)
-      as? android.view.accessibility.AccessibilityManager
-    if (accessibilityManager?.isTouchExplorationEnabled == true) {
-      setBottomNavigationVisible(true)
-      return super.dispatchTouchEvent(event)
-    }
-    when (event.actionMasked) {
-      android.view.MotionEvent.ACTION_DOWN -> {
-        gestureDownX = event.x
-        gestureDownY = event.y
-        lastGestureY = event.y
-      }
-      android.view.MotionEvent.ACTION_MOVE -> {
-        val dx = event.x - gestureDownX
-        val dy = event.y - gestureDownY
-        if (kotlin.math.abs(dy) > 8f * resources.displayMetrics.density && kotlin.math.abs(dy) > kotlin.math.abs(dx)) {
-          if (event.y < lastGestureY) setBottomNavigationVisible(false) else setBottomNavigationVisible(true)
-          navigationHandler.removeCallbacks(showNavigationRunnable)
-          navigationHandler.postDelayed(showNavigationRunnable, 850L)
-        }
-        lastGestureY = event.y
-      }
-      android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
-        navigationHandler.removeCallbacks(showNavigationRunnable)
-        navigationHandler.postDelayed(showNavigationRunnable, 850L)
-      }
-    }
-    return super.dispatchTouchEvent(event)
+    container.translationY = 0f
+    container.alpha = 1f
   }
 
   // also covers a restore after process death, which skips QuranDataActivity
