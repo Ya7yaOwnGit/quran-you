@@ -169,7 +169,12 @@ class QuranAdvancedSettingsFragment : PreferenceFragmentCompat() {
       )
       recyclerView.updateLayoutParams<ViewGroup.LayoutParams> {
         // top, left, right are handled by QuranActivity
-        view.setPadding(0, 0, 0, insets.bottom)
+        view.setPadding(
+          (16 * resources.displayMetrics.density).toInt(),
+          (8 * resources.displayMetrics.density).toInt(),
+          (16 * resources.displayMetrics.density).toInt(),
+          insets.bottom + (16 * resources.displayMetrics.density).toInt()
+        )
       }
 
       windowInsets
