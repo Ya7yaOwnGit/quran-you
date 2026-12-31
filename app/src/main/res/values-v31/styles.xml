@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <style name="QuranDialogTheme">
-    <item name="android:windowBackgroundBlurRadius">20dp</item>
+  <style name="QuranDialogTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+    <item name="colorAccent">?attr/quranAccent</item>
     <item name="android:backgroundDimAmount">0.26</item>
+    <item name="android:windowBackgroundBlurRadius">20dp</item>
   </style>
 </resources>
