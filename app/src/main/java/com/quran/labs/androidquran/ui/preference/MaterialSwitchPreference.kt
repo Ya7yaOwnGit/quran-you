@@ -26,6 +26,11 @@ class MaterialSwitchPreference @JvmOverloads constructor(
     super.onBindViewHolder(holder)
     val switch = holder.findViewById(R.id.switchWidget) as? MaterialSwitch ?: return
     switch.setOnCheckedChangeListener(null)
+    switch.thumbIcon = androidx.core.content.ContextCompat.getDrawable(
+      switch.context,
+      R.drawable.switch_thumb_icon
+    )
+    switch.thumbIconSize = (16f * switch.resources.displayMetrics.density + 0.5f).toInt()
     switch.isChecked = isChecked
     switch.isEnabled = isEnabled
     switch.contentDescription = title
