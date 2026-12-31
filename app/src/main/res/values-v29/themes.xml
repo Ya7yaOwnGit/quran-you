@@ -9,7 +9,7 @@
     <item name="android:scrollbarFadeDuration">180</item>
     <item name="android:scrollbarDefaultDelayBeforeFade">650</item>
 
-    <item name="quranAccent">@color/accent_navy_gold</item>
+    <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorSurface">@color/surface</item>
     <item name="colorOnSurface">@color/title_color</item>
     <item name="colorOnSurfaceVariant">@color/sura_details_color</item>
@@ -39,7 +39,7 @@
     <item name="colorPrimary">@color/accent_navy_gold</item>
     <item name="materialAlertDialogTheme">@style/QuranDialogTheme</item>
 
-    <item name="quranAccent">@color/accent_navy_gold</item>
+    <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="windowActionModeOverlay">true</item>
     <item name="spinnerStyle">@style/QuranSpinnerStyle</item>
@@ -49,7 +49,7 @@
   </style>
 
   <style name="QuranDialog" parent="Theme.Material3Expressive.DayNight.Dialog">
-    <item name="quranAccent">@color/accent_navy_gold</item>
+    <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="android:forceDarkAllowed">false</item>
   </style>
