@@ -283,13 +283,16 @@ class QuranActivity : AppCompatActivity(),
   }
 
   private fun setBottomNavigationVisible(visible: Boolean) {
-    // The dock is intentionally persistent. Hiding it left an empty reserved
-    // layout slot and made the navigation feel detached from the content.
+    if (isBottomNavigationVisible == visible) return
+    isBottomNavigationVisible = visible
     val container = bottomNavigationContainer ?: return
     navigationHandler.removeCallbacks(showNavigationRunnable)
     container.animate().cancel()
-    container.translationY = 0f
-    container.alpha = 1f
+    container.animate()
+      .translationY(if (visible) 0f else container.height.toFloat() + 24f * resources.displayMetrics.density)
+      .alpha(if (visible) 1f else 0f)
+      .setDuration(220L)
+      .start()
   }
 
   // also covers a restore after process death, which skips QuranDataActivity
