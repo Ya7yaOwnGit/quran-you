@@ -4,6 +4,8 @@
   <color name="toolbar_text">#ffe7e1ec</color>
   <color name="toolbar_icon_tint">#ffe7e1ec</color>
   <color name="accent_navy_gold">#ffc8b8ff</color>
+  <color name="accent_container">#ff484257</color>
+  <color name="on_accent_container">#ffe9e0f7</color>
   <color name="header_background">#ff282530</color>
   <color name="header_text_color">@color/sura_number_color</color>
   <color name="sura_number_color">#ffcbc4d5</color>
