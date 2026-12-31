@@ -28,6 +28,14 @@
         app:iconSpaceReserved="false"
         app:useSimpleSummaryProvider="true" />
 
+    <com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
+        android:defaultValue="false"
+        android:key="@string/prefs_motion_blur"
+        android:persistent="true"
+        android:summary="@string/prefs_motion_blur_summary"
+        android:title="@string/prefs_motion_blur_title"
+        app:iconSpaceReserved="false" />
+
     <Preference
         android:key="@string/prefs_page_theme"
         android:title="@string/prefs_page_theme_title"

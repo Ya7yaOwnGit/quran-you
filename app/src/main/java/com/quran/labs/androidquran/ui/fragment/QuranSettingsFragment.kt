@@ -17,6 +17,8 @@ import com.quran.labs.androidquran.ui.preference.MaterialSwitchPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceGroup
+import androidx.preference.ListPreference
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.quran.data.source.PageProvider
 import com.quran.labs.androidquran.QuranAdvancedPreferenceActivity
 import com.quran.labs.androidquran.QuranApplication
@@ -75,11 +77,25 @@ class QuranSettingsFragment : PreferenceFragmentCompat() {
     }
 
     // handle theme preference
-    val themePref: Preference? = findPreference(Constants.PREF_APP_THEME)
-    themePref?.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
-      ThemeUtil.setTheme(newValue as String)
+    val themePref = findPreference<ListPreference>(Constants.PREF_APP_THEME)
+    themePref?.setOnPreferenceClickListener {
+      val values = resources.getStringArray(R.array.theme_values)
+      val labels = resources.getStringArray(R.array.themes)
+      val selected = values.indexOf(themePref.value).coerceAtLeast(0)
+      MaterialAlertDialogBuilder(requireContext())
+        .setTitle(R.string.appearance)
+        .setSingleChoiceItems(labels, selected) { dialog, which ->
+          val value = values[which]
+          themePref.value = value
+          themePref.summary = labels[which]
+          ThemeUtil.setTheme(value)
+          dialog.dismiss()
+        }
+        .setNegativeButton(android.R.string.cancel, null)
+        .show()
       true
     }
+    themePref?.summary = themePref?.entry
     updatePageThemeSummary()
 
     // handle translation manager click
