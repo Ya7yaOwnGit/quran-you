@@ -121,7 +121,7 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
     inactiveIconColor = inactive
     rippleColor = ripple
     // Keep only the selected destination pill. The dock itself floats directly over content.
-    background = null
+    this.background = null
     items.forEach { item ->
       item.icon.imageTintList = ColorStateList.valueOf(if (item.tab.id == selectedId) iconColor else inactiveIconColor)
       item.label.setTextColor(iconColor)
@@ -133,8 +133,8 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
     if (items.none { it.tab.id == id }) return
     if (animate && selectedId != id) {
       TransitionManager.beginDelayedTransition(this, AutoTransition().apply {
-        duration = 240L
-        interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+        duration = 300L
+        interpolator = android.view.animation.OvershootInterpolator(0.55f)
       })
     }
     selectedId = id

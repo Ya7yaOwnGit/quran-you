@@ -146,16 +146,16 @@ internal fun AudioBar(
         }
 
         FilledTonalIconButton(
-          modifier = Modifier.weight(1f),
-          shape = RoundedCornerShape(14.dp),
+          modifier = Modifier.weight(1f).height(44.dp),
+          shape = RoundedCornerShape(16.dp),
           onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.Rewind) }
         ) {
           Icon(QuranIcons.FastRewind, contentDescription = stringResource(R.string.audio_previous_ayah))
         }
 
         FilledTonalIconButton(
-          modifier = Modifier.weight(1f),
-          shape = RoundedCornerShape(14.dp),
+          modifier = Modifier.weight(1f).height(44.dp),
+          shape = RoundedCornerShape(16.dp),
           onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.FastForward) }
         ) {
           Icon(QuranIcons.FastForward, contentDescription = stringResource(R.string.audio_next_ayah))
@@ -187,8 +187,8 @@ internal fun AudioBar(
         }
 
         FilledTonalIconButton(
-          modifier = Modifier.weight(1f),
-          shape = RoundedCornerShape(14.dp),
+          modifier = Modifier.weight(1f).height(44.dp),
+          shape = RoundedCornerShape(16.dp),
           onClick = { sink(AudioBarUiEvent.CommonPlaybackEvent.ShowSettings) }
         ) {
           Icon(QuranIcons.Settings, contentDescription = stringResource(R.string.audio_options))
