@@ -155,7 +155,7 @@
   <!-- Quran Preference Activity -->
   <string name="appearance">App theme</string>
   <string name="prefs_motion_blur_title">Motion blur (beta)</string>
-  <string name="prefs_motion_blur_summary">Add a subtle directional blur to moving interface elements. Available on Android 12 and newer.</string>
+  <string name="prefs_motion_blur_summary">Add a subtle directional blur as the navigation dock moves. Requires Android 12 or newer.</string>
   <string name="prefs_volume_key_navigation_title">Volume key navigation</string>
   <string name="prefs_volume_key_navigation_summary">Navigate between pages using volume keys</string>
   <string name="prefs_category_reading">Reading Preferences</string>

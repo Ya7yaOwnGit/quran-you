@@ -2,6 +2,7 @@ package com.quran.labs.androidquran.ui.fragment
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Build
 import android.util.TypedValue
 import android.widget.TextView
 import android.view.LayoutInflater
@@ -96,6 +97,8 @@ class QuranSettingsFragment : PreferenceFragmentCompat() {
       true
     }
     themePref?.summary = themePref?.entry
+    findPreference<Preference>(getString(R.string.prefs_motion_blur))?.isEnabled =
+      Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     updatePageThemeSummary()
 
     // handle translation manager click
