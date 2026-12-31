@@ -10,6 +10,7 @@ class ZipUtilsTest {
 
   companion object {
     private const val TEST_MAX_UNZIPPED_SIZE = 5 * 1024 * 1024 // 5 mb
+    private const val DEFAULT_MAX_UNZIPPED_SIZE = 0x1f400000 // 500MB
     private const val CLI_ROOT_DIRECTORY = "src/test/resources"
   }
 
@@ -25,6 +26,7 @@ class ZipUtilsTest {
 
   @After
   fun cleanup() {
+    ZipUtils.MAX_UNZIPPED_SIZE = DEFAULT_MAX_UNZIPPED_SIZE
     removeDirectory(destinationDirectory)
   }
 
@@ -41,45 +43,39 @@ class ZipUtilsTest {
 
   @Test
   fun testFileWithSmallMaxUnzipSize() {
-    // max size is 500mb - make it 5mb for the test
+    // The extractor reports rejected archives with false instead of leaking an exception.
     ZipUtils.MAX_UNZIPPED_SIZE = TEST_MAX_UNZIPPED_SIZE
-    var e: RuntimeException? = null
-    try {
-      // thanks to https://github.com/commonsguy/cwac-security for this zip file
-      ZipUtils.unzipFile(File(CLI_ROOT_DIRECTORY, "zip_file_100mb.zip"),
-        destinationDirectory, null, listener)
-    } catch (ise: IllegalStateException) {
-      e = ise
-    }
+    val success = ZipUtils.unzipFile(
+      File(CLI_ROOT_DIRECTORY, "zip_file_100mb.zip"),
+      destinationDirectory,
+      null,
+      listener
+    )
 
-    assertThat(e).isNotNull()
+    assertThat(success).isFalse()
   }
 
   @Test
   fun testNormalFile() {
-    var e: RuntimeException? = null
-    try {
-      // thanks to https://github.com/commonsguy/cwac-security for this zip file
-      ZipUtils.unzipFile(File(CLI_ROOT_DIRECTORY, "zip_file_100mb.zip"),
-        destinationDirectory, null, listener)
-    } catch (ise: IllegalStateException) {
-      e = ise
-    }
+    val success = ZipUtils.unzipFile(
+      File(CLI_ROOT_DIRECTORY, "zip_file_100mb.zip"),
+      destinationDirectory,
+      null,
+      listener
+    )
 
-    assertThat(e).isNull()
+    assertThat(success).isTrue()
   }
 
   @Test
   fun testZipFileWritesOutside() {
-    var e: RuntimeException? = null
-    try {
-      // thanks to https://github.com/commonsguy/cwac-security for this zip file
-      ZipUtils.unzipFile(File(CLI_ROOT_DIRECTORY, "zip_file_writes_outside.zip"),
-        destinationDirectory, null, listener)
-    } catch (ise: IllegalStateException) {
-      e = ise
-    }
+    val success = ZipUtils.unzipFile(
+      File(CLI_ROOT_DIRECTORY, "zip_file_writes_outside.zip"),
+      destinationDirectory,
+      null,
+      listener
+    )
 
-    assertThat(e).isNotNull()
+    assertThat(success).isFalse()
   }
 }
