@@ -138,10 +138,10 @@ class QuranSettingsFragment : PreferenceFragmentCompat() {
     recyclerView.addOnChildAttachStateChangeListener(
       object : RecyclerView.OnChildAttachStateChangeListener {
         override fun onChildViewAttachedToWindow(view: View) {
-          view.findViewById<TextView>(android.R.id.title)?.setTextSize(
-            TypedValue.COMPLEX_UNIT_SP,
-            14f
-          )
+          val title = view.findViewById<TextView>(android.R.id.title)
+          if (title?.tag != "preference_category_header") {
+            title?.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+          }
           view.findViewById<TextView>(android.R.id.summary)?.setTextSize(
             TypedValue.COMPLEX_UNIT_SP,
             12f
