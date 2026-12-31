@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.RippleDrawable
+import android.os.Build
 import android.transition.AutoTransition
 import android.transition.TransitionManager
 import android.util.AttributeSet
@@ -35,6 +36,8 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
     val label: TextView
   )
 
+  // Keep expressive touch/selection motion off on Android 10 and older.
+  private val supportsExpressiveMotion = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
   private val items = mutableListOf<TabItem>()
   private var selectedId: Int = View.NO_ID
   private var barColor: Int = Color.LTGRAY
@@ -69,7 +72,7 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
             onTabSelected?.invoke(tab.id)
           }
         }
-        setOnTouchListener { view, event ->
+        if (supportsExpressiveMotion) setOnTouchListener { view, event ->
           when (event.actionMasked) {
             android.view.MotionEvent.ACTION_DOWN -> {
               view.animate().cancel()
@@ -156,7 +159,7 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
 
   fun selectTab(id: Int, animate: Boolean = true) {
     if (items.none { it.tab.id == id }) return
-    if (animate && selectedId != id) {
+    if (supportsExpressiveMotion && animate && selectedId != id) {
       TransitionManager.beginDelayedTransition(this, AutoTransition().apply {
         duration = 300L
         interpolator = android.view.animation.OvershootInterpolator(0.55f)
