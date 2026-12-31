@@ -234,7 +234,7 @@ class QuranActivity : AppCompatActivity(),
       if (isDark) com.google.android.material.R.attr.colorOnPrimary
       else com.google.android.material.R.attr.colorOnSurfaceVariant
     )
-    navigation.elevation = 3f * resources.displayMetrics.density
+    navigation.elevation = 1.5f * resources.displayMetrics.density
     navigation.setPalette(
       barColor,
       selectedPill,
