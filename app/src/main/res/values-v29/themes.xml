@@ -10,6 +10,12 @@
     <item name="android:scrollbarDefaultDelayBeforeFade">650</item>
 
     <item name="quranAccent">@color/accent_navy_gold</item>
+    <item name="colorSurface">@color/surface</item>
+    <item name="colorOnSurface">@color/title_color</item>
+    <item name="colorOnSurfaceVariant">@color/sura_details_color</item>
+    <item name="colorPrimary">@color/accent_navy_gold</item>
+    <item name="materialAlertDialogTheme">@style/QuranDialogTheme</item>
+
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="spinnerStyle">@style/QuranSpinnerStyle</item>
     <item name="spinnerDropDownItemStyle">@style/SherlockDropDownItem</item>
@@ -27,6 +33,12 @@
     <item name="android:scrollbarDefaultDelayBeforeFade">650</item>
 
     <item name="android:windowBackground">@color/surface</item>
+    <item name="colorSurface">@color/surface</item>
+    <item name="colorOnSurface">@color/title_color</item>
+    <item name="colorOnSurfaceVariant">@color/sura_details_color</item>
+    <item name="colorPrimary">@color/accent_navy_gold</item>
+    <item name="materialAlertDialogTheme">@style/QuranDialogTheme</item>
+
     <item name="quranAccent">@color/accent_navy_gold</item>
     <item name="colorAccent">?attr/quranAccent</item>
     <item name="windowActionModeOverlay">true</item>
