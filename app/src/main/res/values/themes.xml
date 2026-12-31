@@ -16,7 +16,7 @@
     <item name="colorPrimary">@color/accent_navy_gold</item>
     <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
-    <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
+    <item name="materialAlertDialogTheme">@style/QuranDialogTheme</item>
     <item name="spinnerStyle">@style/QuranSpinnerStyle</item>
     <item name="spinnerDropDownItemStyle">@style/SherlockDropDownItem</item>
     <item name="spinnerItemStyle">@style/SherlockSpinnerItem</item>
@@ -38,7 +38,7 @@
     <item name="android:windowBackground">?attr/colorSurface</item>
     <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
-    <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
+    <item name="materialAlertDialogTheme">@style/QuranDialogTheme</item>
     <item name="spinnerStyle">@style/QuranSpinnerStyle</item>
     <item name="spinnerDropDownItemStyle">@style/SherlockDropDownItem</item>
     <item name="spinnerItemStyle">@style/SherlockSpinnerItem</item>
@@ -61,7 +61,7 @@
     <item name="actionModeBackground">?attr/colorSurface</item>
     <item name="quranAccent">?attr/colorPrimary</item>
     <item name="colorAccent">?attr/quranAccent</item>
-    <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
+    <item name="materialAlertDialogTheme">@style/QuranDialogTheme</item>
     <item name="iconTint">?attr/colorOnSurface</item>
     <item name="windowActionModeOverlay">true</item>
     <item name="spinnerStyle">@style/QuranSpinnerStyle</item>
@@ -82,7 +82,7 @@
   </style>
 
   <style name="QuranDialog" parent="Theme.Material3Expressive.DayNight.Dialog">
-    <item name="materialAlertDialogTheme">@style/ThemeOverlay.Material3.MaterialAlertDialog</item>
+    <item name="materialAlertDialogTheme">@style/QuranDialogTheme</item>
     <item name="quranAccent">@color/accent_navy_gold</item>
     <item name="colorAccent">?attr/quranAccent</item>
   </style>

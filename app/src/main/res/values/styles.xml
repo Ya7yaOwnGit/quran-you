@@ -28,7 +28,7 @@
 
   <style name="QuranDialogTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
     <item name="colorAccent">?attr/quranAccent</item>
-    <item name="android:backgroundDimAmount">0.3</item>
+    <item name="android:backgroundDimAmount">0.26</item>
   </style>
 
   <style name="TranslationText">
