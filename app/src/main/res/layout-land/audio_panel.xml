@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="?attr/colorSurface"
     android:paddingLeft="16dp"
-    android:paddingRight="12dp"
+    android:paddingRight="16dp"
     >
   <ScrollView
       android:layout_width="match_parent"
