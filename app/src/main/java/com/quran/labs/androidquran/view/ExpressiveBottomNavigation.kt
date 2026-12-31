@@ -146,7 +146,7 @@ class ExpressiveBottomNavigation @JvmOverloads constructor(
     inactiveIconColor = inactive
     rippleColor = ripple
     // Keep only the selected destination pill. The dock itself floats directly over content.
-    this.background = null
+    this.background = rounded(barColor)
     items.forEach { item ->
       item.icon.imageTintList = ColorStateList.valueOf(if (item.tab.id == selectedId) iconColor else inactiveIconColor)
       item.label.setTextColor(iconColor)
