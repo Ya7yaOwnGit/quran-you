@@ -17,6 +17,7 @@ import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.observers.DisposableObserver
 import java.util.concurrent.TimeUnit
+import timber.log.Timber
 
 @QuranPageScope
 class QuranPagePresenter @Inject constructor(
@@ -78,7 +79,10 @@ class QuranPagePresenter @Inject constructor(
             screen?.setAyahCoordinatesData(coordinates)
           }
 
-          override fun onError(e: Throwable) {}
+          override fun onError(e: Throwable) {
+            Timber.e(e, "Failed to load Quran page images")
+            screen?.setPageDownloadError(R.string.download_error_general)
+          }
 
           override fun onComplete() {}
         })
