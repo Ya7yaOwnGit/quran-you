@@ -70,17 +70,28 @@ class QuranDataPresenter @Inject internal constructor(
               .andThen(pageCheckResult(pages))
               .subscribeOn(Schedulers.io())
               .observeOn(AndroidSchedulers.mainThread())
-              .subscribe(Consumer {
-                if (it.havePages() && it.patchParam == null) {
-                  // only cache cases where no downloads are needed - otherwise, caching
-                  // is risky since after coming back to the app, the downloads could be
-                  // done, though the cached data suggests otherwise.
-                  cachedPageType = pageType
-                  this.lastCachedResult = it
-                }
-                activity?.onPagesChecked(it)
+              .doFinally {
+                // Clear the in-flight marker on both success and failure. Without this,
+                // a failed migration or filesystem check leaves the activity stuck and
+                // prevents a retry from starting another validation pass.
                 checkPagesDisposable = null
-              })
+              }
+              .subscribe(
+                Consumer {
+                  if (it.havePages() && it.patchParam == null) {
+                    // only cache cases where no downloads are needed - otherwise, caching
+                    // is risky since after coming back to the app, the downloads could be
+                    // done, though the cached data suggests otherwise.
+                    cachedPageType = pageType
+                    this.lastCachedResult = it
+                  }
+                  activity?.onPagesChecked(it)
+                },
+                Consumer { error ->
+                  Timber.e(error, "Failed to validate Quran data")
+                  activity?.onPageCheckFailed(error)
+                }
+              )
       scheduleAudioUpdater()
     }
   }
