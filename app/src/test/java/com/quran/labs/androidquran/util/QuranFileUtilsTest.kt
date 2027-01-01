@@ -79,7 +79,7 @@ class QuranFileUtilsTest {
   @Test
   fun `all expected padded page files are accepted`() {
     val quranFileUtils = quranFileUtils(ayahInfoDirectory = "new_madani/databases")
-    val width = quranFileUtils.screenInfoForTestWidth()
+    val width = testWidth()
     val directory = quranFileUtils.getQuranImagesDirectory(width)
     directory.mkdirs()
 
