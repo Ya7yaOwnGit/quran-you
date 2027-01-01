@@ -68,7 +68,7 @@ class QuranPageLoader @Inject internal constructor(
     // getQuranPage normally returns a Response, but a bitmap allocation failure
     // can leave it null. Convert that case into the same recoverable UI error
     // used for other page-loading failures instead of force-unwrapping it.
-    val result = response ?: Response(Response.ERROR_DOWNLOADING_ERROR)
+    val result = response ?: Response(Response.ERROR_FILE_NOT_FOUND)
     if (ranOutOfMemory && result.bitmap == null) {
       Timber.w("unable to decode page %d after memory fallback", pageNumber)
     }
