@@ -80,8 +80,8 @@ class QuranPagePresenter @Inject constructor(
           }
 
           override fun onError(e: Throwable) {
-            Timber.e(e, "Failed to load Quran page images")
-            screen?.setPageDownloadError(R.string.download_error_general)
+            Timber.e(e, "Failed to load ayah coordinates")
+            screen?.setAyahCoordinatesError()
           }
 
           override fun onComplete() {}
@@ -117,7 +117,10 @@ class QuranPagePresenter @Inject constructor(
             }
           }
 
-          override fun onError(e: Throwable) {}
+          override fun onError(e: Throwable) {
+            Timber.e(e, "Failed to load Quran page images")
+            screen?.setPageDownloadError(R.string.download_error_general)
+          }
 
           override fun onComplete() {}
         })
