@@ -137,21 +137,21 @@ class QuranFileUtils @Inject constructor(
     Timber.d("haveAllImages: for width %s, directory is: %s", widthParam, quranDirectory)
     if (quranDirectory.isDirectory) {
       Timber.d("haveAllImages: media state is mounted and directory exists")
-      val fileList = quranDirectory.list()
-      if (fileList == null) {
-        Timber.d("haveAllImages: null fileList, checking page by page...")
-        for (i in 1..totalPages) {
-          val name = getPageFileName(i)
-          if (!File(quranDirectory, name).exists() && !File(quranDirectory, i.toString()).exists()) {
-            Timber.d("haveAllImages: couldn't find page %d", i)
-            return false
-          }
+      // Count-based checks can mistake metadata or unrelated files for page images.
+      // Verify every expected page so a partial extraction cannot open the reader.
+      for (page in 1..totalPages) {
+        val paddedName = getPageFileName(page)
+        val paddedFile = File(quranDirectory, paddedName)
+        val legacyFile = File(quranDirectory, page.toString())
+        val pageFile = when {
+          paddedFile.isFile && paddedFile.length() > 0L -> paddedFile
+          legacyFile.isFile && legacyFile.length() > 0L -> legacyFile
+          else -> null
         }
-      } else if (fileList.size < totalPages) {
-        // ideally, we should loop for each page and ensure
-        // all pages are there, but this will do for now.
-        Timber.d("haveAllImages: found %d files instead of 604.", fileList.size)
-        return false
+        if (pageFile == null) {
+          Timber.w("haveAllImages: missing or empty page %d in %s", page, quranDirectory)
+          return false
+        }
       }
       return true
     } else {
