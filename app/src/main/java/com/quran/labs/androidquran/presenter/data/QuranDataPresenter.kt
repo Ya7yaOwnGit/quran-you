@@ -32,7 +32,6 @@ import dev.zacsweers.metro.Inject
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Single
-import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.functions.Consumer
 import io.reactivex.rxjava3.schedulers.Schedulers
 import kotlinx.coroutines.runBlocking
@@ -52,7 +51,7 @@ class QuranDataPresenter @Inject internal constructor(
 ) : Presenter<QuranDataActivity> {
 
   private var activity: QuranDataActivity? = null
-  private var checkPagesDisposable: Disposable? = null
+  private var isCheckingPages = false
   private var cachedPageType: String? = null
   private var lastCachedResult: QuranDataStatus? = null
 
@@ -62,11 +61,11 @@ class QuranDataPresenter @Inject internal constructor(
   fun checkPages() {
     if (quranFileUtils.getQuranBaseDirectory(appContext) == null) {
       activity?.onStorageNotAvailable()
-    } else if (checkPagesDisposable == null) {
+    } else if (!isCheckingPages) {
+      isCheckingPages = true
       val pages = quranInfo.numberOfPages
       val pageType = quranSettings.pageType
-      checkPagesDisposable =
-          migrateLegacyBookmarks()
+      migrateLegacyBookmarks()
               .andThen(pageCheckResult(pages))
               .subscribeOn(Schedulers.io())
               .observeOn(AndroidSchedulers.mainThread())
@@ -74,7 +73,7 @@ class QuranDataPresenter @Inject internal constructor(
                 // Clear the in-flight marker on both success and failure. Without this,
                 // a failed migration or filesystem check leaves the activity stuck and
                 // prevents a retry from starting another validation pass.
-                checkPagesDisposable = null
+                isCheckingPages = false
               }
               .subscribe(
                 Consumer {
