@@ -188,6 +188,17 @@ class QuranPagePresenterTest {
   }
 
   @Test
+  fun `should show a recoverable error when page loading throws`() {
+    fakeQuranPageLoader.loadPagesResult = Observable.error(RuntimeException("Image read failed"))
+
+    presenter.bind(fakeScreen)
+
+    assertThat(fakeScreen.pageDownloadErrors).containsExactly(
+      com.quran.labs.androidquran.R.string.download_error_general
+    )
+  }
+
+  @Test
   fun `should hide page download error when downloading images`() {
     // Act: bind() triggers download automatically
     presenter.bind(fakeScreen)
