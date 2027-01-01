@@ -288,7 +288,12 @@ class QuranDataActivity : AppCompatActivity(), SimpleDownloadListener, OnRequest
           .cancelUniqueWork(WorkerConstants.CLEANUP_PREFIX + pageType)
     }
     quranSettings.removeShouldFetchPages()
-    runListView()
+
+    // A successful archive extraction is not enough to guarantee that every page
+    // is present and that any legacy data/patch migration has completed. Re-run
+    // the normal page check before opening the reader. This also verifies the
+    // extracted files on devices with stricter or unreliable storage behavior.
+    quranDataPresenter.checkPages()
   }
 
   override fun handleDownloadFailure(errId: Int) {
