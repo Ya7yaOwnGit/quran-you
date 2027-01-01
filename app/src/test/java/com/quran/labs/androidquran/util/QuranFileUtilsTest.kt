@@ -89,6 +89,32 @@ class QuranFileUtilsTest {
     assertThat(quranFileUtils.haveAllImages(width, 2, false)).isTrue()
   }
 
+  @Test
+  fun `legacy numeric page filenames remain supported`() {
+    val quranFileUtils = quranFileUtils(ayahInfoDirectory = "new_madani/databases")
+    val width = testWidth()
+    val directory = quranFileUtils.getQuranImagesDirectory(width)
+    directory.mkdirs()
+
+    File(directory, QuranFileUtils.getPageFileName(1)).writeBytes(byteArrayOf(1))
+    File(directory, "2").writeBytes(byteArrayOf(1))
+
+    assertThat(quranFileUtils.haveAllImages(width, 2, false)).isTrue()
+  }
+
+  @Test
+  fun `empty page files are rejected`() {
+    val quranFileUtils = quranFileUtils(ayahInfoDirectory = "new_madani/databases")
+    val width = testWidth()
+    val directory = quranFileUtils.getQuranImagesDirectory(width)
+    directory.mkdirs()
+
+    File(directory, QuranFileUtils.getPageFileName(1)).writeBytes(byteArrayOf(1))
+    File(directory, QuranFileUtils.getPageFileName(2)).writeBytes(byteArrayOf())
+
+    assertThat(quranFileUtils.haveAllImages(width, 2, false)).isFalse()
+  }
+
   private fun testWidth(): String {
     val pageProvider: PageProvider = FakePageProvider()
     val display = context.getSystemService(DisplayManager::class.java)
