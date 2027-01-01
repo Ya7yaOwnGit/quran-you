@@ -61,6 +61,44 @@ class QuranFileUtilsTest {
     assertThat(quranFileUtils.hasArabicSearchDatabase()).isFalse()
   }
 
+  @Test
+  fun `extra files cannot hide a missing page after extraction`() {
+    val quranFileUtils = quranFileUtils(ayahInfoDirectory = "new_madani/databases")
+    val width = testWidth()
+    val directory = quranFileUtils.getQuranImagesDirectory(width)
+    directory.mkdirs()
+
+    File(directory, QuranFileUtils.getPageFileName(1)).writeBytes(byteArrayOf(1))
+    File(directory, ".nomedia").writeText("")
+    File(directory, ".v12").writeText("")
+    File(directory, "unrelated-metadata").writeText("")
+
+    assertThat(quranFileUtils.haveAllImages(width, 2, false)).isFalse()
+  }
+
+  @Test
+  fun `all expected padded page files are accepted`() {
+    val quranFileUtils = quranFileUtils(ayahInfoDirectory = "new_madani/databases")
+    val width = quranFileUtils.screenInfoForTestWidth()
+    val directory = quranFileUtils.getQuranImagesDirectory(width)
+    directory.mkdirs()
+
+    File(directory, QuranFileUtils.getPageFileName(1)).writeBytes(byteArrayOf(1))
+    File(directory, QuranFileUtils.getPageFileName(2)).writeBytes(byteArrayOf(1))
+
+    assertThat(quranFileUtils.haveAllImages(width, 2, false)).isTrue()
+  }
+
+  private fun testWidth(): String {
+    val pageProvider: PageProvider = FakePageProvider()
+    val display = context.getSystemService(DisplayManager::class.java)
+      .getDisplay(Display.DEFAULT_DISPLAY)!!
+    val quranScreenInfo = QuranScreenInfo(
+      context, display, pageProvider.getPageSizeCalculator(DisplaySize(0, 0))
+    )
+    return quranScreenInfo.widthParam
+  }
+
   private fun quranFileUtils(ayahInfoDirectory: String): QuranFileUtils {
     val pageProvider = object : PageProvider by FakePageProvider() {
       override fun getDatabaseDirectoryName(): String = "databases"
