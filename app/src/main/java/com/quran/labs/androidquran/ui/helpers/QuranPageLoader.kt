@@ -23,19 +23,20 @@ class QuranPageLoader @Inject internal constructor(
 
   private fun loadImage(pageNumber: Int): Response {
     var response: Response? = null
-    var oom: OutOfMemoryError? = null
+    var ranOutOfMemory = false
     try {
       response = QuranDisplayHelper.getQuranPage(
-          okHttpClient, appContext, imageWidth, pageNumber, quranFileUtils
+        okHttpClient, appContext, imageWidth, pageNumber, quranFileUtils
       )
-    } catch (me: OutOfMemoryError) {
-      Timber.w("out of memory exception loading page $pageNumber, $imageWidth")
-      oom = me
+    } catch (oom: OutOfMemoryError) {
+      // A large page decode should not terminate the entire reader. Try the
+      // alternate tablet width when available, then surface a normal page error.
+      Timber.w(oom, "out of memory loading page %d at width %s", pageNumber, imageWidth)
+      ranOutOfMemory = true
     }
 
-    if (response == null ||
-        response.bitmap == null &&
-        response.errorCode != Response.ERROR_SD_CARD_NOT_FOUND
+    if ((response == null || response.bitmap == null) &&
+      response?.errorCode != Response.ERROR_SD_CARD_NOT_FOUND
     ) {
       if (quranScreenInfo.isDualPageMode) {
         Timber.w("tablet got bitmap null, trying alternate width...")
@@ -48,22 +49,31 @@ class QuranPageLoader @Inject internal constructor(
           }
         }
 
-        response = QuranDisplayHelper.getQuranPage(
+        try {
+          response = QuranDisplayHelper.getQuranPage(
             okHttpClient, appContext, param, pageNumber, quranFileUtils
-        )
+          )
+        } catch (oom: OutOfMemoryError) {
+          Timber.w(oom, "out of memory loading page %d at alternate width %s", pageNumber, param)
+          ranOutOfMemory = true
+          response = null
+        }
 
-        if (response.bitmap == null) {
-          Timber.w("bitmap still null, giving up... [%d]", response.errorCode)
+        if (response?.bitmap == null) {
+          Timber.w("bitmap still null, giving up... [%d]", response?.errorCode ?: 0)
         }
       }
-      Timber.w("got response back as null... [%d]", response?.errorCode)
     }
 
-    if ((response == null || response.bitmap == null) && oom != null) {
-      throw oom
+    // getQuranPage normally returns a Response, but a bitmap allocation failure
+    // can leave it null. Convert that case into the same recoverable UI error
+    // used for other page-loading failures instead of force-unwrapping it.
+    val result = response ?: Response(Response.ERROR_DOWNLOADING_ERROR)
+    if (ranOutOfMemory && result.bitmap == null) {
+      Timber.w("unable to decode page %d after memory fallback", pageNumber)
     }
-    response!!.setPageData(pageNumber)
-    return response
+    result.setPageData(pageNumber)
+    return result
   }
 
   override fun loadPages(pages: Array<Int>): Observable<Response> {
