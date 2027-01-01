@@ -338,6 +338,16 @@ class QuranDataActivity : AppCompatActivity(), SimpleDownloadListener, OnRequest
     runListViewWithoutPages()
   }
 
+  fun onPageCheckFailed(error: Throwable) {
+    hideMigrationDialog()
+    Timber.e(error, "Unable to verify downloaded Quran data")
+    if (!isFinishing && !isDestroyed) {
+      // Reuse the established retry/cancel flow rather than launching the reader
+      // with data whose extraction or migration could not be verified.
+      showFatalErrorDialog(R.string.download_error_general)
+    }
+  }
+
   fun onPagesChecked(quranDataStatus: QuranDataStatus) {
     hideMigrationDialog()
 
